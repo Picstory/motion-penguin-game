@@ -953,10 +953,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-4<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-5<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-4</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-5</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -3406,40 +3406,8 @@ function drawGroundCrayon(ctx,W,H,horizon,color,phase){
   }
   ctx.restore();
 }
-/* 흙길: 원근 방향으로 눕힌 모래 결이 길과 함께 흘러온다 */
-function drawTrackCrayon(ctx,W,H,phase,color){
-  var gap=7, firstRow=Math.ceil(phase/gap);
-  ctx.save(); ctx.lineCap="round";
-  for (var r=0;r<26;r++){
-    var rowId=firstRow+r, z=rowId*gap-phase;
-    if (z>VIEW_Z) break;
-    if (z<0) continue;
-    var buckets=[[],[],[]];
-    for (var col=0;col<7;col++){
-      var sd=rowId*211+col*29;
-      if (pseudoRand(sd+3)<0.2) continue;
-      var x=-0.92+col*0.31+(pseudoRand(sd+5)-0.5)*0.14;
-      var pr=project(x,z,W,H), pr2=project(x,z+6,W,H);
-      var ex=pr.x+(pr2.x-pr.x)*0.34, ey=pr.y+(pr2.y-pr.y)*0.34; /* 짧은 결 — 긴 대각선은 끌린 자국처럼 보임 */
-      var b=pseudoRand(sd+11)<0.42?0:(pseudoRand(sd+11)<0.8?1:2);
-      buckets[b].push([pr.x,pr.y,ex,ey]);
-    }
-    var probe=project(0,z,W,H);
-    var styles=[[shadeHex(color,-52),0.24],[shadeHex(color,26),0.26],
-                ["rgb(255,248,225)",0.24]];
-    for (var bi=0;bi<3;bi++){
-      if (!buckets[bi].length) continue;
-      ctx.strokeStyle=styles[bi][0]; ctx.globalAlpha=styles[bi][1];
-      ctx.lineWidth=Math.max(1,H*0.014*probe.p);
-      ctx.beginPath();
-      buckets[bi].forEach(function(sg){
-        ctx.moveTo(sg[0],sg[1]); ctx.lineTo(sg[2],sg[3]);
-      });
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
-}
+/* 길 위에는 결·줄무늬를 긋지 않는다 — 중앙 해칭이 잔상 선처럼 보임.
+   길은 단색 면 + 양쪽 가장자리 선만 (drawAntarctic 참고) */
 var CRAYON_INK="#4a3826";
 
 /* ================= 캐릭터 그리기 (뒷모습 3/4, 크레용) ================= */
@@ -4101,11 +4069,18 @@ function drawGrassTuft(ctx,x,y,bs,seed){
                i%2?"#2e8f3e":"#57b84a",Math.max(1.8,bs*0.022),seed+i*11);
   }
 }
+/* 풀밭에 반쯤 묻힌 작은 돌 하나 — 크고 둥근 타원이 규칙적으로 반복되면 잔상처럼 보임 */
 function drawRock(ctx,x,y,bs,seed){
-  crayonEllipse(ctx,x,y-bs*0.07,bs*0.20,bs*0.12,"#9aa3ad",CRAYON_INK,seed,Math.max(1.5,bs*0.018));
-  crayonEllipse(ctx,x-bs*0.06,y-bs*0.13,bs*0.09,bs*0.045,"#c3ccd6",null,seed+7,1.2,-0.3);
-  crayonEllipse(ctx,x+bs*0.08,y-bs*0.03,bs*0.10,bs*0.04,"#5cb84a",null,seed+13,1.2);
-  crayonEllipse(ctx,x+bs*0.24,y-bs*0.035,bs*0.11,bs*0.07,"#8a939e",CRAYON_INK,seed+19,Math.max(1.2,bs*0.014));
+  var rw=bs*(0.10+pseudoRand(seed+3)*0.06), rh=rw*(0.42+pseudoRand(seed+5)*0.2);
+  crayonEllipse(ctx,x,y-rh*0.55,rw,rh,"#9aa3ad",CRAYON_INK,seed,Math.max(1.2,bs*0.013));
+  crayonEllipse(ctx,x-rw*0.3,y-rh*0.95,rw*0.42,rh*0.34,"#c3ccd6",null,seed+7,1.1,-0.3);
+  /* 돌 앞뒤로 풀잎이 덮어 묻힌 느낌 */
+  for (var gi=0;gi<5;gi++){
+    var gx=x+(pseudoRand(seed+gi*7+11)-0.5)*rw*2.4;
+    var gh=bs*(0.05+pseudoRand(seed+gi*7+13)*0.06);
+    crayonLine(ctx,gx,y+bs*0.008,gx+(pseudoRand(seed+gi*7+17)-0.5)*bs*0.05,y-gh,
+               gi%2?"#2e8f3e":"#57b84a",Math.max(1.4,bs*0.016),seed+gi*11+21);
+  }
 }
 
 function drawAntarctic(){
@@ -4257,63 +4232,60 @@ function drawAntarctic(){
       ctx.stroke();
     }
     ctx.restore();
-    drawRock(ctx,W*0.94,H*0.90,H*0.55,1860);
-    drawGrassTuft(ctx,W*0.86,H*0.97,H*0.8,1870);
-  } else {
-    /* 꽃밭 패치 */
-    [[0.10,0.62,"#ffb3c8"],[0.90,0.58,"#fff3b0"],[0.16,0.86,"#c39bff"],[0.84,0.88,"#ffb3c8"]]
-    .forEach(function(patch,i){
-      ctx.save(); ctx.globalAlpha=0.5;
-      crayonEllipse(ctx,W*patch[0],H*patch[1],W*0.11,H*0.075,patch[2],null,1800+i*13,2);
-      ctx.restore();
-    });
   }
-  /* 흙길 트랙 */
+  /* 화면에 고정된 꽃밭 타원·돌 장식은 두지 않는다 — 스크롤 없이 남아 잔상처럼 보임.
+     꽃·돌은 아래 길가 장식으로만 월드와 함께 흘러간다 */
+  /* 흙길 트랙: 단색에 가까운 면 + 양쪽 가장자리 선만.
+     중앙 해칭·가로 밴드·조약돌 같은 스크롤 줄무늬는 잔상 선으로 보여 전부 제거 */
   var tNearL=project(-1.12,0,W,H), tNearR=project(1.12,0,W,H);
   var tFarL=project(-1.12,VIEW_Z,W,H), tFarR=project(1.12,VIEW_Z,W,H);
-  var trackPts=[[tFarL.x,tFarL.y],[tFarR.x,tFarR.y],[tNearR.x,H+26],[tNearL.x,H+26]];
-  crayonShape(ctx,trackPts,pika?"#eec27f":"#f0cd8a",CRAYON_INK,1900,Math.max(2.5,H*0.007),1.2);
-  drawTrackCrayon(ctx,W,H,phase,pika?"#eec27f":"#f0cd8a");
-  var bandGap=26, bandOff=phase%bandGap;
-  for (var z=bandGap-bandOff; z<VIEW_Z; z+=bandGap){
-    var bl2=project(-1.12,z,W,H), br2=project(1.12,z,W,H);
-    crayonLine(ctx,bl2.x,bl2.y,br2.x,br2.y,"rgba(146,110,52,.35)",
-               Math.max(1,3.5*bl2.p),1950+Math.round((z+phase)/bandGap)*13);
-  }
-  /* 길 위 조약돌 */
-  for (var pi=0;pi<18;pi++){
-    var pz=((pi*17-(phase%306))+306)%306;
-    if (pz>VIEW_Z) continue;
-    var pp0=project((pseudoRand(pi*11+3)-0.5)*1.8,pz,W,H);
-    crayonEllipse(ctx,pp0.x,pp0.y,Math.max(1.5,H*0.016*pp0.p),Math.max(1,H*0.009*pp0.p),
-                  pi%3?"#d9b380":"#b98d55",null,2050+pi*7,1.2);
-  }
-  /* 길가 꽃·풀·돌 (양쪽 빽빽하게 흘러감) */
-  for (var ei=0;ei<15;ei++){
-    var ez=((ei*14-(phase%210))+210)%210;
-    if (ez>VIEW_Z) continue;
+  var trackGrad=ctx.createLinearGradient(0,tFarL.y,0,H);
+  trackGrad.addColorStop(0,pika?"#f4d194":"#f6d99e");
+  trackGrad.addColorStop(1,pika?"#e9ba72":"#ecc37e");
+  ctx.beginPath();
+  ctx.moveTo(tFarL.x,tFarL.y); ctx.lineTo(tFarR.x,tFarR.y);
+  ctx.lineTo(tNearR.x,H+26); ctx.lineTo(tNearL.x,H+26);
+  ctx.closePath();
+  ctx.fillStyle=trackGrad; ctx.fill();
+  crayonLine(ctx,tFarL.x,tFarL.y,tNearL.x,H+26,"#a8743a",Math.max(2.5,H*0.007),1900);
+  crayonLine(ctx,tFarR.x,tFarR.y,tNearR.x,H+26,"#a8743a",Math.max(2.5,H*0.007),1913);
+  /* 길가 꽃·풀 (월드 좌표에 묶여 불규칙하게 흘러감).
+     절대 인덱스 해시로 간격·위치·크기·종류를 흔들고 빈 자리도 둬서
+     규칙 패턴이 안 보이게 한다. 돌은 아주 드물게만(작고 묻힌 돌) */
+  var edgeGap=13, edgeFirst=Math.floor(phase/edgeGap)-1;
+  for (var ej=0;ej<18;ej++){
+    var ek=edgeFirst+ej;
     [-1,1].forEach(function(side,si){
-      var ep=project(side*1.24,ez+si*7,W,H);
-      var ebs=H*ep.p;
+      var esd=ek*271+si*104729;
+      if (pseudoRand(esd+3)<0.30) return;            /* 빈 자리 */
+      var ez=ek*edgeGap+pseudoRand(esd+5)*edgeGap*0.9-phase;
+      if (ez<-4||ez>VIEW_Z) return;
+      var ep=project(side*(1.22+pseudoRand(esd+7)*0.38),ez,W,H);
+      var ebs=H*ep.p*(0.65+pseudoRand(esd+9)*0.7);
       if (ebs<5) return;
-      var kind2=(ei+si)%3;
-      if (kind2===0) drawFlowerPatch(ctx,ep.x,ep.y,ebs,2100+ei*31+si*7);
-      else if (kind2===1) drawGrassTuft(ctx,ep.x,ep.y,ebs,2200+ei*31+si*7);
-      else drawRock(ctx,ep.x,ep.y,ebs*0.8,2300+ei*31+si*7);
+      var pick2=pseudoRand(esd+11);
+      if (pick2<0.42) drawFlowerPatch(ctx,ep.x,ep.y,ebs,2100+esd);
+      else if (pick2<0.93) drawGrassTuft(ctx,ep.x,ep.y,ebs,2200+esd);
+      else drawRock(ctx,ep.x,ep.y,ebs,2300+esd);
     });
   }
-  /* 옆 장식: 나무·덤불·버섯·울타리·꽃밭 */
-  for (var d=0;d<22;d++){
-    var dz=((d*17-(phase%374))+374)%374;
-    if (dz>VIEW_Z) continue;
-    var dside=d%2?1:-1;
-    if (pika&&dside>0&&d%4===1) continue; /* 강 쪽은 비움 */
-    var dp=project(dside*(1.55+pseudoRand(d*3)*0.85),dz,W,H);
-    var dbs=H*dp.p;
+  /* 옆 장식: 나무·덤불·버섯·울타리·꽃밭 — 월드 좌표에 묶고 해시로
+     간격·쪽·위치·크기·종류를 흔들어 반복 패턴이 안 보이게 한다 */
+  var sideGap=16, sideFirst=Math.floor(phase/sideGap)-1;
+  for (var dj=0;dj<16;dj++){
+    var d=sideFirst+dj, dsd=d*389;
+    if (pseudoRand(dsd+3)<0.22) continue;            /* 빈 자리 */
+    var dz=d*sideGap+pseudoRand(dsd+5)*sideGap*0.95-phase;
+    if (dz<-4||dz>VIEW_Z) continue;
+    var dside=pseudoRand(dsd+7)<0.5?-1:1;
+    if (pika&&dside>0&&pseudoRand(dsd+9)<0.75) continue; /* 강 쪽은 대체로 비움 */
+    var dp=project(dside*(1.5+pseudoRand(dsd+11)*1.15),dz,W,H);
+    var dbs=H*dp.p*(0.75+pseudoRand(dsd+13)*0.6);
     if (dbs<5) continue;
-    var dkind=d%5;
+    var dpick=pseudoRand(dsd+15);
+    var dkind=dpick<0.30?0:(dpick<0.52?1:(dpick<0.68?2:(dpick<0.82?3:4)));
     if (dkind===0){
-      drawCrayonTree(ctx,dp.x,dp.y,dbs*0.62,2400+d*37,pika?(d%2):(d%3===0?1:0));
+      drawCrayonTree(ctx,dp.x,dp.y,dbs*0.62,2400+d*37,pseudoRand(dsd+17)<(pika?0.5:0.34)?1:0);
     } else if (dkind===1){
       [[-0.16,-0.08,0.17],[0,-0.16,0.21],[0.16,-0.08,0.17]].forEach(function(b,i){
         crayonEllipse(ctx,dp.x+b[0]*dbs,dp.y+b[1]*dbs,b[2]*dbs,b[2]*dbs*0.85,
@@ -4322,8 +4294,9 @@ function drawAntarctic(){
       drawFlowerPatch(ctx,dp.x,dp.y+dbs*0.02,dbs*0.8,2560+d*37);
     } else if (dkind===2){
       if (pika){
-        drawRock(ctx,dp.x,dp.y,dbs,2600+d*37);
+        if (pseudoRand(dsd+19)<0.3) drawRock(ctx,dp.x,dp.y,dbs,2600+d*37);
         drawGrassTuft(ctx,dp.x-dbs*0.2,dp.y,dbs,2640+d*37);
+        drawFlowerPatch(ctx,dp.x+dbs*0.18,dp.y,dbs*0.7,2660+d*37);
       } else {
         /* 버섯 */
         crayonRect(ctx,dp.x-dbs*0.055,dp.y-dbs*0.16,dbs*0.11,dbs*0.16,"#fff3cf",
@@ -4352,7 +4325,7 @@ function drawAntarctic(){
                    "#a8743a",Math.max(2,dbs*0.035),2736+d*37);
       }
     } else {
-      if (!pika&&d%10===4){
+      if (!pika&&pseudoRand(dsd+21)<0.28){
         /* 초록 파이프 */
         crayonRect(ctx,dp.x-dbs*0.10,dp.y-dbs*0.24,dbs*0.20,dbs*0.24,"#35a83d",
                    CRAYON_INK,2800+d*37,Math.max(1.5,dbs*0.014));
@@ -4458,15 +4431,8 @@ function drawAntarctic(){
       ctx.fill();
     }
   }
-  /* 앞쪽 모서리 풀·꽃 프레임 */
-  drawGrassTuft(ctx,W*0.035,H*1.005,H*1.05,3100);
-  drawGrassTuft(ctx,W*0.115,H*1.01,H*0.8,3130);
-  drawFlowerPatch(ctx,W*0.07,H*0.995,H*0.75,3160);
-  if (!pika){
-    drawGrassTuft(ctx,W*0.965,H*1.005,H*1.05,3190);
-    drawGrassTuft(ctx,W*0.885,H*1.01,H*0.8,3220);
-    drawFlowerPatch(ctx,W*0.93,H*0.995,H*0.75,3250);
-  }
+  /* 하단 가장자리에 고정된 풀·꽃 프레임은 두지 않는다 — 잔상 테두리로 보임.
+     꽃은 길가 장식으로만 월드와 함께 스크롤한다 */
 
   /* 점수 팝업 */
   ctx.textAlign="center";
