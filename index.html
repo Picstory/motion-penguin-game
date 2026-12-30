@@ -953,10 +953,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-7<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-8<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-7</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-8</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -2822,7 +2822,9 @@ function updateStateChip(){
 
 /* ================= 남극탐험 게임 로직 =================
    유사 3D: 장애물이 z(앞쪽 거리)에서 다가옴. 펭귄 x는 -1..1 자유 좌우. */
-var VIEW_Z=170;
+/* 전방 시야 거리: 예전 170의 약 2.7배. 장애물이 지평선 근처에서 아주 작게
+   등장해 원근으로 점점 커지며 다가온다 (간격 310보다 길어 다음 장애물까지 미리 보임) */
+var VIEW_Z=460;
 var game={
   phase:"ready",           // ready | playing | clear | over
   score:0, stage:1, rest:1800, timeLeft:80,
@@ -3073,8 +3075,8 @@ function updateGame(dt){
     var inZone=(o.z<=1.5 && o.z>=-depth);
     if (!o.resolved && inZone){
       var dx=Math.abs(game.penguinX-o.x);
-      /* 펭귄 몸 반너비(0.17)를 더한 겹침 판정: 화면에서 몸이 닿으면 닿은 것으로 본다 */
-      var overlap=dx < (o.w/2+0.17);
+      /* 캐릭터 몸 반너비(0.10, 축소된 크기에 맞춤)를 더한 겹침 판정: 화면에서 몸이 닿으면 닿은 것으로 본다 */
+      var overlap=dx < (o.w/2+0.10);
       if (spec.kind==="collect"){
         if (overlap){
           o.resolved=true; o.hit=true;
@@ -3091,7 +3093,7 @@ function updateGame(dt){
           applyHit(o,"respawn");
         } else if (spec.kind==="trip"){
           applyHit(o,"trip");
-        } else if (dx < o.w/2+0.03){
+        } else if (dx < o.w/2+0.02){
           applyHit(o,"sink");   /* 몸 중심이 구덩이 위: 빠짐 */
         } else {
           applyHit(o,"trip");   /* 가장자리에 걸침: 넘어짐 */
@@ -3128,7 +3130,7 @@ function pseudoRand(n){ var x=Math.sin(n*127.1)*43758.5453; return x-Math.floor(
 /* 원근 투영: z=0 펭귄 위치(화면 하단), z=VIEW_Z 지평선 */
 function project(x,z,W,H){
   var horizon=H*0.36, groundY=H*0.94;
-  var p=22/(z+22);                       // 1(가까움) ~ 0.11(멀리)
+  var p=22/(z+22);                       // 1(가까움) ~ 0.046(지평선): 먼 곳은 작고 천천히, 가까우면 빠르게 커짐
   var y=horizon+(groundY-horizon)*p;
   var half=W*0.46*p+W*0.02;
   return {x:W/2+x*half, y:y, p:p, half:half};
@@ -3387,7 +3389,7 @@ function drawGroundCrayon(ctx,W,H,horizon,color,phase){
   ctx.fillRect(-26,horizon,W+52,H-horizon+26);
   var gap=9, firstRow=Math.ceil(phase/gap);
   ctx.save(); ctx.lineCap="round";
-  for (var r=0;r<22;r++){
+  for (var r=0;r<54;r++){
     var rowId=firstRow+r, z=rowId*gap-phase;
     if (z>VIEW_Z) break;
     if (z<0) continue;
@@ -3395,6 +3397,7 @@ function drawGroundCrayon(ctx,W,H,horizon,color,phase){
     for (var col=0;col<19;col++){
       var sd=rowId*197+col*23;
       if (pseudoRand(sd+3)<0.24) continue;
+      if (z>200 && col%2) continue;   /* 먼 곳은 단순하게 (성능) */
       var x=-2.7+col*0.3+(pseudoRand(sd+5)-0.5)*0.16;
       if (Math.abs(x)<1.2) continue;                 /* 길 위는 길 결이 따로 */
       var pr=project(x,z,W,H);
@@ -3773,6 +3776,15 @@ function drawObstacle(ctx,o,W,H){
     ctx.rotate(Math.sin(now/55)*0.05);
   var lw=Math.max(1.2,u*0.012);
   var seed=o.seed*3+7;
+  if (s<0.09){
+    /* 먼 장애물: 실루엣만 단순하게 (작게 보일 때부터 종류 색으로 구분, 성능 유지) */
+    var fk=obstacleSpec(o.type).kind;
+    var fc=fk==="collect"?"#f2b705":(fk==="sink"?"#5a3a20":(fk==="respawn"?"#a0522d":"#6b7a5e"));
+    ctx.beginPath(); ctx.ellipse(0,u*0.012,w*0.55,Math.max(1,w*0.09),0,0,Math.PI*2);
+    ctx.fillStyle="rgba(74,56,38,.28)"; ctx.fill();
+    crayonEllipse(ctx,0,-u*0.10,Math.max(2.5,w*0.5),Math.max(2,u*0.11),fc,CRAYON_INK,seed,1);
+    ctx.restore(); return;
+  }
   function shadow(rx){
     ctx.beginPath(); ctx.ellipse(0,u*0.012,rx,Math.max(1.5,rx*0.16),0,0,Math.PI*2);
     ctx.fillStyle="rgba(74,56,38,.28)"; ctx.fill();
@@ -4354,8 +4366,8 @@ function drawAntarctic(){
     }
     crayonShape(ctx,riverPts.concat(riverPts2),"#35b6e8",CRAYON_INK,1800,Math.max(2,H*0.006),0.08);
     ctx.save(); ctx.lineCap="round"; ctx.strokeStyle="rgba(255,255,255,.8)";
-    for (var wi=0;wi<9;wi++){
-      var wz=((wi*21-(phase%189))+189)%189;
+    for (var wi=0;wi<20;wi++){
+      var wz=((wi*24-(phase%480))+480)%480;
       if (wz>VIEW_Z) continue;
       var wp=project(2.05+pseudoRand(wi*7)*0.4,wz,W,H);
       ctx.lineWidth=Math.max(1.5,4.5*wp.p);
@@ -4386,7 +4398,7 @@ function drawAntarctic(){
      절대 인덱스 해시로 간격·위치·크기·종류를 흔들고 빈 자리도 둬서
      규칙 패턴이 안 보이게 한다. 돌은 아주 드물게만(작고 묻힌 돌) */
   var edgeGap=13, edgeFirst=Math.floor(phase/edgeGap)-1;
-  for (var ej=0;ej<18;ej++){
+  for (var ej=0;ej<38;ej++){
     var ek=edgeFirst+ej;
     [-1,1].forEach(function(side,si){
       var esd=ek*271+si*104729;
@@ -4405,7 +4417,7 @@ function drawAntarctic(){
   /* 옆 장식: 나무·덤불·버섯·울타리·꽃밭 — 월드 좌표에 묶고 해시로
      간격·쪽·위치·크기·종류를 흔들어 반복 패턴이 안 보이게 한다 */
   var sideGap=16, sideFirst=Math.floor(phase/sideGap)-1;
-  for (var dj=0;dj<16;dj++){
+  for (var dj=0;dj<30;dj++){
     var d=sideFirst+dj, dsd=d*389;
     if (pseudoRand(dsd+3)<0.22) continue;            /* 빈 자리 */
     var dz=d*sideGap+pseudoRand(dsd+5)*sideGap*0.95-phase;
@@ -4473,8 +4485,8 @@ function drawAntarctic(){
   }
   if (!pika){
     /* 떠 있는 벽돌·물음표 블록 */
-    for (var bl=0;bl<6;bl++){
-      var bz=((bl*53-(phase%318))+318)%318;
+    for (var bl=0;bl<8;bl++){
+      var bz=((bl*61-(phase%488))+488)%488;
       if (bz>VIEW_Z) continue;
       var bside=bl%2?1:-1;
       var bp0=project(bside*1.6,bz,W,H);
@@ -4531,35 +4543,38 @@ function drawAntarctic(){
 
   /* 캐릭터 (뒷모습) */
   var pp=project(game.penguinX,0,W,H);
-  var charSize=Math.min(H*0.33,W*0.46);
+  /* 캐릭터 축소: 예전 크기의 약 58% (키가 화면 높이의 약 22%)로 줄이고
+     발 위치를 화면 맨 아래쪽으로 내려 앞쪽 길·장애물이 위로 보이게 한다 */
+  var charSize=Math.min(H*0.19,W*0.27);
+  var charGroundY=H*0.97;
   var textH=Math.min(H,W*0.85);
   if (game.respawn>0){
     var ringP=project(0,0,W,H);
     ctx.beginPath();
-    ctx.ellipse(ringP.x,H*0.94,charSize*0.62,charSize*0.16,0,0,Math.PI*2);
+    ctx.ellipse(ringP.x,charGroundY,charSize*0.62,charSize*0.16,0,0,Math.PI*2);
     ctx.strokeStyle=pika?"rgba(242,183,5,.95)":"rgba(226,59,46,.9)";
     ctx.lineWidth=Math.max(3,H*0.008);
     ctx.setLineDash([10,8]); ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.save();
   if (game.invuln>0 && Math.floor(performance.now()/130)%2===0) ctx.globalAlpha=0.35;
-  drawCharacter(ctx,pp.x,H*0.94,charSize,
+  drawCharacter(ctx,pp.x,charGroundY,charSize,
     clamp((input.lateral-game.penguinX)*2.2,-1,1),
     game.tumble, idlePhase, game.jumpH);
   ctx.restore();
   /* 빠짐: 구덩이 덮개 + 파편 */
   if (game.sink>0){
     var sinkD=sinkDepth01();
-    crayonEllipse(ctx,pp.x,H*0.94+charSize*0.05,charSize*0.58,charSize*0.17,
+    crayonEllipse(ctx,pp.x,charGroundY+charSize*0.05,charSize*0.58,charSize*0.17,
                   pika?"#3a2a18":"#8a3a10",CRAYON_INK,3000,Math.max(2,H*0.006));
-    crayonEllipse(ctx,pp.x,H*0.94+charSize*0.03,charSize*0.44,charSize*0.12,
+    crayonEllipse(ctx,pp.x,charGroundY+charSize*0.03,charSize*0.44,charSize*0.12,
                   pika?"#241a10":"#f06414",null,3010,2);
     ctx.fillStyle=pika?"rgba(169,124,80,.95)":"rgba(255,176,32,.95)";
     for (var sd=0;sd<7;sd++){
       var sAng=sd/7*Math.PI*2+performance.now()/300;
       ctx.beginPath();
       ctx.arc(pp.x+Math.cos(sAng)*charSize*0.52,
-              H*0.94-Math.abs(Math.sin(sAng))*charSize*0.22*sinkD,
+              charGroundY-Math.abs(Math.sin(sAng))*charSize*0.22*sinkD,
               Math.max(2,charSize*0.035),0,Math.PI*2);
       ctx.fill();
     }
