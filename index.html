@@ -953,10 +953,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-3<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-4<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-3</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-4</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -3179,7 +3179,7 @@ function crayonPath(ctx,pts,seed,amt){
   for (var i=0;i<n;i++){
     var a=pts[i], b=pts[(i+1)%n];
     var dist=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    var steps=Math.max(2,Math.min(10,Math.round(dist/18)));
+    var steps=6; /* 고정 분할: 오브젝트가 커져도 떨림 위치가 바뀌지 않음(지글거림 방지) */
     for (var j=0;j<steps;j++){
       var t=j/steps;
       /* 떨림은 변 가운데서 크고 꼭짓점에서 작게 — 시드 고정이라 프레임마다 동일 */
@@ -3207,27 +3207,17 @@ function crayonShape(ctx,pts,fill,stroke,seed,lineW,angle){
   cx0/=pts.length; cy0/=pts.length;
   var bw=Math.max(1,maxx-minx), bh=Math.max(1,maxy-miny);
   var diag=Math.hypot(bw,bh);
-  var amt=Math.max(0.7,Math.min(5,(lineW||3)*0.5+diag*0.004));
+  var amt=Math.max(0.4,diag*0.007); /* 크기에 비례 — 확대돼도 같은 결 */
   if (fill&&isHex(fill)){
-    /* ① 밑칠: 중심에서 살짝 키워 어긋나게 — 가장자리로 색이 삐져나온다 */
-    if (diag>30){
-      var grow=1+Math.max(0.012,Math.min(0.07,5/diag));
-      var spill=pts.map(function(pt){
-        return [cx0+(pt[0]-cx0)*grow+amt*0.8, cy0+(pt[1]-cy0)*grow+amt*0.6];
-      });
-      ctx.save(); ctx.globalAlpha=0.36;
-      crayonPath(ctx,spill,seed+101,amt*1.15);
-      ctx.fillStyle=shadeHex(fill,16); ctx.fill(); ctx.restore();
-    }
-    /* ② 바탕: 투명도 없이 꽉 칠한 면 */
+    /* 바탕: 투명도 없이 꽉 칠한 면 (어긋난 반투명 밑칠은 잔상처럼 보여 제거) */
     crayonPath(ctx,pts,seed,amt);
     ctx.fillStyle=shadeHex(fill,9); ctx.fill();
     /* ③ 해칭: 이 오브젝트 안에서만, 오브젝트 좌표에 고정 */
     if (diag>=18){
       var ang0=(angle!=null)?angle:
         CRAYON_ANGLES[Math.floor(pseudoRand(seed*3+7)*CRAYON_ANGLES.length)];
-      var spacing=Math.max(6.5,Math.min(30,diag*0.085));
-      var count=Math.max(8,Math.min(210,Math.round(bw*bh*0.62/(spacing*spacing))));
+      var spacing=diag*0.09; /* 크기 비례 간격: 확대돼도 스트로크 수·위치 동일 */
+      var count=Math.max(8,Math.min(170,Math.round(bw*bh*0.62/(spacing*spacing))));
       /* 명도 버킷별로 모아 한 번에 긋는다 (프레임 성능) */
       var buckets=[[],[],[],[]];
       for (var i=0;i<count;i++){
@@ -3278,10 +3268,9 @@ function crayonShape(ctx,pts,fill,stroke,seed,lineW,angle){
   }
   if (stroke){
     var ink=inkFor(fill,stroke);
+    /* 윤곽은 한 번만 불투명하게 (겹친 반투명 윤곽은 잔상 자국으로 보임) */
     ctx.save(); ctx.lineJoin="round"; ctx.lineCap="round"; ctx.strokeStyle=ink;
-    ctx.globalAlpha=0.30; ctx.lineWidth=(lineW||3)*1.75;
-    crayonPath(ctx,pts,seed+55,amt*1.25); ctx.stroke();
-    ctx.globalAlpha=0.95; ctx.lineWidth=lineW||3;
+    ctx.globalAlpha=1; ctx.lineWidth=lineW||3;
     crayonPath(ctx,pts,seed,amt); ctx.stroke();
     ctx.restore();
   }
@@ -3320,7 +3309,7 @@ function crayonRect(ctx,x,y,w,h,fill,stroke,seed,lineW,angle){
 /* 굵은 크레용 선(팔·다리·줄기): 평행한 결 세 가닥 + 가끔 끊기는 자국 */
 function crayonLine(ctx,x1,y1,x2,y2,color,width,seed){
   var dist=Math.hypot(x2-x1,y2-y1);
-  var steps=Math.max(2,Math.min(14,Math.round(dist/Math.max(6,width*1.3))));
+  var steps=8; /* 고정 분할로 프레임 간 동일 */
   var px=dist>0?-(y2-y1)/dist:0, py=dist>0?(x2-x1)/dist:0;
   var strands=isHex(color)?
     [[-0.24,shadeHex(color,-30),0.48,0.5],[0,color,0.94,0.64],[0.24,shadeHex(color,32),0.48,0.5]]:
@@ -3366,7 +3355,7 @@ function drawSkyCrayon(ctx,W,H,horizon,color,phase){
       var pick=pseudoRand(sd+13);
       ctx.strokeStyle=pick<0.42?shadeHex(color,-40):
                       (pick<0.82?shadeHex(color,38):"rgb(255,255,255)");
-      ctx.globalAlpha=pick<0.82?0.30:0.34;
+      ctx.globalAlpha=pick<0.82?0.20:0.24;
       ctx.lineWidth=H*0.016*(0.65+pseudoRand(sd+17)*0.7);
       ctx.beginPath();
       ctx.moveTo(sx,sy);
@@ -3401,8 +3390,8 @@ function drawGroundCrayon(ctx,W,H,horizon,color,phase){
       buckets[b].push([pr.x,pr.y,pr.x+lean*0.4,pr.y-len*0.55,pr.x+lean,pr.y-len]);
     }
     var probe=project(0,z,W,H);
-    var styles=[[shadeHex(color,-44),0.5],[shadeHex(color,30),0.46],
-                ["rgb(255,244,180)",0.34]];
+    var styles=[[shadeHex(color,-44),0.34],[shadeHex(color,30),0.32],
+                ["rgb(255,244,180)",0.24]];
     for (var bi=0;bi<3;bi++){
       if (!buckets[bi].length) continue;
       ctx.strokeStyle=styles[bi][0]; ctx.globalAlpha=styles[bi][1];
@@ -3431,13 +3420,13 @@ function drawTrackCrayon(ctx,W,H,phase,color){
       if (pseudoRand(sd+3)<0.2) continue;
       var x=-0.92+col*0.31+(pseudoRand(sd+5)-0.5)*0.14;
       var pr=project(x,z,W,H), pr2=project(x,z+6,W,H);
-      var ex=pr.x+(pr2.x-pr.x)*0.6, ey=pr.y+(pr2.y-pr.y)*0.6;
+      var ex=pr.x+(pr2.x-pr.x)*0.34, ey=pr.y+(pr2.y-pr.y)*0.34; /* 짧은 결 — 긴 대각선은 끌린 자국처럼 보임 */
       var b=pseudoRand(sd+11)<0.42?0:(pseudoRand(sd+11)<0.8?1:2);
       buckets[b].push([pr.x,pr.y,ex,ey]);
     }
     var probe=project(0,z,W,H);
-    var styles=[[shadeHex(color,-52),0.42],[shadeHex(color,26),0.4],
-                ["rgb(255,248,225)",0.36]];
+    var styles=[[shadeHex(color,-52),0.24],[shadeHex(color,26),0.26],
+                ["rgb(255,248,225)",0.24]];
     for (var bi=0;bi<3;bi++){
       if (!buckets[bi].length) continue;
       ctx.strokeStyle=styles[bi][0]; ctx.globalAlpha=styles[bi][1];
@@ -3459,34 +3448,46 @@ var CRAYON_INK="#4a3826";
 function drawMarioBody(ctx,s,runPhase,jumpH){
   var air=jumpH>0||hitActive();
   var swing=air?0:Math.sin(runPhase);
-  var squash=air?1.04:1+Math.sin(runPhase*2)*0.035;
+  var squash=air?1.04:1+Math.sin(runPhase*2)*0.05;
   ctx.save();
   ctx.scale(2-squash,squash);
-  /* 짧은 다리 + 큰 신발 (들린 발은 밑창이 보임) */
+  /* 짧은 다리 + 큰 신발: 좌우 교대로 크게 들리고, 들린 발은 밑창이 또렷이 보임 */
   [[-1,swing],[1,-swing]].forEach(function(leg,i){
-    var lift=air?0.20:Math.max(0,leg[1])*0.17;
-    var fx=leg[0]*s*0.20+(air?leg[0]*s*0.07:leg[1]*s*0.05);
+    var lift=air?0.24:Math.max(0,leg[1])*0.30;
+    var fx=air?leg[0]*s*0.13:leg[0]*s*0.22+leg[1]*s*0.06; /* 점프 땐 두 발 모음 */
     var fy=-lift*s;
-    crayonLine(ctx,leg[0]*s*0.15,-s*0.36,fx,fy-s*0.09,"#2456c8",s*0.20,300+i*17);
-    crayonEllipse(ctx,fx,fy-s*0.055,s*0.185,s*0.10,"#8a5220",CRAYON_INK,330+i*17,s*0.026);
-    if (lift>0.05){
-      crayonEllipse(ctx,fx,fy-s*0.05,s*0.15,s*0.078,"#e8b878",CRAYON_INK,338+i*17,s*0.02);
-      crayonLine(ctx,fx-s*0.10,fy-s*0.075,fx+s*0.10,fy-s*0.075,"#b98d55",s*0.028,344+i*17);
-      crayonLine(ctx,fx-s*0.11,fy-s*0.03,fx+s*0.11,fy-s*0.03,"#b98d55",s*0.028,348+i*17);
+    crayonLine(ctx,leg[0]*s*0.15,-s*0.36,fx,fy-s*0.10,"#2456c8",s*0.21,300+i*17);
+    crayonEllipse(ctx,fx,fy-s*0.06,s*0.20,s*0.11,"#8a5220",CRAYON_INK,330+i*17,s*0.028);
+    if (lift>0.04){
+      /* 신발 밑창 (뒤에서 보이는 면) */
+      crayonEllipse(ctx,fx,fy-s*0.055,s*0.165,s*0.088,"#e8b878",CRAYON_INK,338+i*17,s*0.022);
+      crayonLine(ctx,fx-s*0.11,fy-s*0.085,fx+s*0.11,fy-s*0.085,"#b98d55",s*0.03,344+i*17);
+      crayonLine(ctx,fx-s*0.12,fy-s*0.03,fx+s*0.12,fy-s*0.03,"#b98d55",s*0.03,348+i*17);
     } else {
-      crayonEllipse(ctx,fx-s*0.05,fy-s*0.10,s*0.09,s*0.04,"#a86a30",null,338+i*17,s*0.014);
+      crayonEllipse(ctx,fx-s*0.05,fy-s*0.11,s*0.10,s*0.045,"#a86a30",null,338+i*17,s*0.014);
     }
   });
-  /* 팔: 빨간 소매 + 큰 흰 장갑 (점프 땐 양팔 번쩍) */
-  [[-1,swing],[1,-swing]].forEach(function(arm,i){
-    var hx,hy;
-    if (air){ hx=arm[0]*s*0.60; hy=-s*1.08; }
-    else { hx=arm[0]*s*0.54; hy=-s*0.46+arm[1]*s*0.16; }
-    crayonLine(ctx,arm[0]*s*0.30,-s*0.70,hx,hy,"#e8382a",s*0.18,360+i*19);
-    crayonEllipse(ctx,hx,hy,s*0.14,s*0.14,"#fff8e6",CRAYON_INK,390+i*19,s*0.026);
-    [[-0.07,-0.11],[0.01,-0.14],[0.08,-0.10]].forEach(function(f,fi){
-      crayonEllipse(ctx,hx+f[0]*s,hy+f[1]*s,s*0.052,s*0.062,"#fff8e6",CRAYON_INK,396+i*19+fi*3,s*0.018);
-    });
+  /* 팔: 다리와 반대쪽으로 앞뒤 스윙. 뒤로 갈 땐 낮고 바깥쪽·크게,
+     앞으로 갈 땐 높고 몸쪽·작게 — 흰 장갑은 주먹 옆면(손바닥 아님) */
+  [[-1,-swing],[1,swing]].forEach(function(arm,i){
+    var hx,hy,hs;
+    if (air){ hx=arm[0]*s*0.62; hy=-s*1.12; hs=1; }
+    else {
+      var back=arm[1]; /* +1 뒤(카메라 쪽) / -1 앞 */
+      hx=arm[0]*s*(0.50+back*0.10);
+      hy=-s*0.52+back*s*0.22;
+      hs=1+back*0.18;
+    }
+    crayonLine(ctx,arm[0]*s*0.30,-s*0.72,hx,hy,"#e8382a",s*0.18,360+i*19);
+    /* 장갑 커프 */
+    crayonEllipse(ctx,hx-arm[0]*s*0.03,hy-s*0.10*hs,s*0.105*hs,s*0.07*hs,
+                  "#fff8e6",CRAYON_INK,384+i*19,s*0.02,arm[0]*0.5);
+    /* 주먹 옆면: 덩어리 하나 + 손가락 굽은 선 하나 (발바닥 같은 돌기 없음) */
+    crayonEllipse(ctx,hx,hy,s*0.125*hs,s*0.15*hs,"#fff8e6",CRAYON_INK,390+i*19,s*0.026,arm[0]*0.18);
+    crayonLine(ctx,hx+arm[0]*s*0.07*hs,hy-s*0.10*hs,hx+arm[0]*s*0.10*hs,hy+s*0.02*hs,
+               "#c9b894",s*0.02,396+i*19);
+    crayonLine(ctx,hx-arm[0]*s*0.02*hs,hy+s*0.06*hs,hx+arm[0]*s*0.08*hs,hy+s*0.10*hs,
+               "#d8cbb2",s*0.02,408+i*19);
   });
   /* 통통한 몸통: 파란 멜빵 뒷면 + 빨간 셔츠 */
   crayonShape(ctx,[[-s*0.35,-s*0.84],[s*0.35,-s*0.84],[s*0.42,-s*0.22],
@@ -3538,7 +3539,7 @@ function drawPikachuBody(ctx,s,runPhase,jumpH){
   var air=jumpH>0||hitActive();
   var swing=air?0:Math.sin(runPhase);
   var wag=Math.sin(runPhase*0.9)*0.16+(air?0.3:0);
-  var squash=air?1.04:1+Math.sin(runPhase*2)*0.04;
+  var squash=air?1.04:1+Math.sin(runPhase*2)*0.055;
   ctx.save();
   ctx.scale(2-squash,squash);
   /* 번개 꼬리 (등 뒤에서 크게 흔들림) */
@@ -3552,8 +3553,8 @@ function drawPikachuBody(ctx,s,runPhase,jumpH){
   ctx.restore();
   /* 긴 발 + 발바닥 패드 */
   [[-1,swing],[1,-swing]].forEach(function(leg,i){
-    var lift=air?0.18:Math.max(0,leg[1])*0.15;
-    var fx=leg[0]*s*0.24+(air?leg[0]*s*0.05:leg[1]*s*0.05);
+    var lift=air?0.22:Math.max(0,leg[1])*0.26;
+    var fx=air?leg[0]*s*0.14:leg[0]*s*0.24+leg[1]*s*0.05; /* 점프 땐 두 발 모음 */
     var fy=-lift*s;
     crayonEllipse(ctx,fx,fy-s*0.05,s*0.20,s*0.09,"#ffd83d",CRAYON_INK,624+i*13,s*0.026);
     if (lift>0.05){
@@ -3568,11 +3569,15 @@ function drawPikachuBody(ctx,s,runPhase,jumpH){
   crayonLine(ctx,-s*0.30,-s*0.68,s*0.26,-s*0.74,"#8a5a2b",s*0.10,652);
   crayonLine(ctx,-s*0.34,-s*0.44,s*0.22,-s*0.50,"#8a5a2b",s*0.10,660);
   crayonEllipse(ctx,-s*0.18,-s*0.72,s*0.14,s*0.07,"rgba(255,255,255,.4)",null,664,s*0.014,-0.4);
-  /* 짧은 팔 (점프 땐 번쩍) */
-  [[-1,swing],[1,-swing]].forEach(function(arm,i){
-    var hx=arm[0]*s*0.55, hy=air?-s*1.02:-s*0.40+arm[1]*s*0.15;
+  /* 짧은 팔: 다리와 반대로 앞뒤 스윙, 끝은 작은 손(패드 없음) */
+  [[-1,-swing],[1,swing]].forEach(function(arm,i){
+    var hx,hy;
+    if (air){ hx=arm[0]*s*0.58; hy=-s*1.05; }
+    else { hx=arm[0]*s*(0.52+arm[1]*0.09); hy=-s*0.44+arm[1]*s*0.20; }
     crayonLine(ctx,arm[0]*s*0.34,-s*0.62,hx,hy,"#f7c948",s*0.14,670+i*15);
-    crayonEllipse(ctx,hx,hy,s*0.095,s*0.095,"#ffd83d",CRAYON_INK,678+i*15,s*0.022);
+    crayonEllipse(ctx,hx,hy,s*0.085,s*0.105,"#ffd83d",CRAYON_INK,678+i*15,s*0.022,arm[0]*0.2);
+    crayonLine(ctx,hx+arm[0]*s*0.05,hy-s*0.05,hx+arm[0]*s*0.07,hy+s*0.04,
+               "#d99a00",s*0.018,684+i*15);
   });
   /* 뾰족한 귀 뒷면 (검은 끝, 달릴 때 펄럭) */
   [[-1],[1]].forEach(function(a,i){
@@ -3635,9 +3640,9 @@ function drawCharacter(ctx,cx,groundY,size,tilt,tumble,runPhase,jumpH){
     ctx.rotate(Math.sin((RESPAWN_DUR-game.respawn)*10)*0.22*
       clamp(game.respawn/RESPAWN_DUR,0,1));
   } else {
-    ctx.rotate(tilt*0.14);
+    ctx.rotate(tilt*0.14+(jumpH>0?0:Math.sin(runPhase)*0.045)); /* 달리기 좌우 기울기 */
   }
-  var bob=(jumpH>0||hitActive())?0:Math.abs(Math.sin(runPhase))*size*0.065;
+  var bob=(jumpH>0||hitActive())?0:Math.abs(Math.sin(runPhase))*size*0.10;
   ctx.translate(0,-bob);
   if (activeCharacter==="pikachu") drawPikachuBody(ctx,size,runPhase,jumpH);
   else drawMarioBody(ctx,size,runPhase,jumpH);
@@ -4105,6 +4110,9 @@ function drawRock(ctx,x,y,bs,seed){
 
 function drawAntarctic(){
   var size=fitCanvas(gameCanvas), W=size.w, H=size.h, ctx=gtx;
+  /* 매 프레임 완전히 지우고 불투명하게 다시 그린다 (잔상 방지) */
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
+  ctx.clearRect(0,0,W,H);
   var horizon=H*0.36;
   var pika=activeCharacter==="pikachu";
   var phase=game.snowPhase;
@@ -4124,7 +4132,7 @@ function drawAntarctic(){
   ctx.save(); ctx.lineCap="round";
   for (var row=0;row<7;row++){
     var sy=H*(0.035+row*0.045);
-    ctx.strokeStyle=row%2?"rgba(255,255,255,.38)":"rgba(20,110,190,.30)";
+    ctx.strokeStyle=row%2?"rgba(255,255,255,.22)":"rgba(20,110,190,.18)";
     ctx.lineWidth=Math.max(3,H*0.015);
     for (var seg=0;seg<4;seg++){
       var sx0=W*(seg*0.27+pseudoRand(row*17+seg)*0.07)-((phase*0.5)%(W*0.27));
@@ -4269,8 +4277,8 @@ function drawAntarctic(){
   var bandGap=26, bandOff=phase%bandGap;
   for (var z=bandGap-bandOff; z<VIEW_Z; z+=bandGap){
     var bl2=project(-1.12,z,W,H), br2=project(1.12,z,W,H);
-    crayonLine(ctx,bl2.x,bl2.y,br2.x,br2.y,"rgba(146,110,52,.45)",
-               Math.max(1,3.5*bl2.p),1950+Math.round(z));
+    crayonLine(ctx,bl2.x,bl2.y,br2.x,br2.y,"rgba(146,110,52,.35)",
+               Math.max(1,3.5*bl2.p),1950+Math.round((z+phase)/bandGap)*13);
   }
   /* 길 위 조약돌 */
   for (var pi=0;pi<18;pi++){
@@ -4520,6 +4528,8 @@ function drawStick(ctx,pts,scale,color){
 }
 function drawSwim(){
   var size=fitCanvas(gameCanvas), W=size.w, H=size.h, ctx=gtx;
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
+  ctx.clearRect(0,0,W,H);
   var pxPerM=W/16, scroll=state.distance*pxPerM;
   var grad=ctx.createLinearGradient(0,0,0,H);
   grad.addColorStop(0,"#0b3a4a"); grad.addColorStop(0.55,"#0a5a72"); grad.addColorStop(1,"#083344");
@@ -6330,7 +6340,7 @@ function frame(now){
   lastFrame=now;
   if (receiverActive){ drawTvFrame(now); return; }
   totalElapsed+=dt;
-  idlePhase+=dt*(2+state.speed*1.7);
+  idlePhase+=dt*(state.speed>0.2?3.2+state.speed*2.3:2.2); /* 속도 비례 달리기 주기 */
 
   if (state.source==="demo"){
     processPose(demoPose(dt),now);
@@ -6422,7 +6432,7 @@ window.__motionGame={game:game,state:state,input:input,
   setCharacter:setCharacter, CHARACTERS:CHARACTERS,
   character:function(){ return activeCharacter; },
   selectedCharacter:function(){ return selectedCharacter; },
-  applyHit:applyHit,
+  applyHit:applyHit, setIdlePhase:function(v){idlePhase=v;}, idlePhase:function(){return idlePhase;},
   OBSTACLE_SPEC:OBSTACLE_SPEC};
 requestAnimationFrame(frame);
 </script>
