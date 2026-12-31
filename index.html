@@ -592,6 +592,18 @@
   /* TV 송출 버튼 상태 */
   #castBtn.casting{background:#0f3d36;border-color:var(--accent2);color:#a7f3e8}
   #castStopBtn{border-color:#7f1d1d;color:#fda4af}
+  /* TV 연결 승인 배너 (처음 한 번만) */
+  .tv-approve{position:fixed;left:50%;transform:translateX(-50%);z-index:80;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:min(520px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--accent);
+    border-radius:18px;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55);text-align:center}
+  .tv-approve[hidden]{display:none}
+  .tv-approve .t{font-size:17px;font-weight:800;margin-bottom:6px}
+  .tv-approve .d{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+  .tv-approve .btns{display:flex;gap:10px;justify-content:center}
+  .tv-approve button{font:inherit;font-weight:800;border-radius:12px;padding:11px 26px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--ink)}
+  .tv-approve #tvApproveYes{background:var(--accent);border-color:var(--accent);color:#1a1200}
   /* 송출 모달 */
   .cast-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
     background:rgba(3,7,16,.72);padding:16px}
@@ -967,8 +979,9 @@
   <div class="tv-waiting" id="tvWaiting">
     <div class="t" id="tvWaitingTitle">👑 프린세스 피치 러닝</div>
     <div class="d" id="tvWaitingText">폰에서 연결을 기다리는 중입니다.<br>
-      폰 창에서 <b>‘TV로 송출’ → 유선(HDMI · DeX)</b> 패널의 🟢 연결을 확인하세요.<br>
-      폰 화면과 이 창은 <b>같은 Chrome</b>이어야 동기화됩니다. 이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.</div>
+      폰 Chrome에서 같은 게임 주소를 열어두면 자동으로 연결됩니다.<br>
+      창 복제·이동·코드 입력은 필요 없습니다. 카메라 영상은 전송되지 않고 게임 상태만 받습니다.<br>
+      이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.</div>
   </div>
   <div id="tvConnBadge" hidden>🟢 폰과 연결됨 · 게임 화면 수신 중</div>
   <button id="tvFsBtn" type="button">⛶ 전체화면</button>
@@ -1019,10 +1032,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-12<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-13<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-12</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-13</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -1230,7 +1243,7 @@
     <button class="tbtn" id="pipToggle" aria-pressed="true">카메라 미리보기</button>
     <button class="tbtn" id="debugToggle" aria-pressed="true">디버그</button>
     <button class="tbtn" id="castBtn" aria-haspopup="dialog">📺 TV로 송출</button>
-    <button class="tbtn" id="receiverTopBtn" title="DeX(TV) 쪽 창에서 누르세요. 주소 변경이나 새 창 없이 이 화면이 즉시 TV 수신 화면(게임 화면만)이 됩니다.">📺 이 화면을 TV 수신 화면으로</button>
+    <button class="tbtn" id="receiverTopBtn" title="DeX 또는 TV 브라우저에서 누르세요. 이 화면이 TV 수신 화면(게임 화면만)이 되고 폰과 자동으로 연결됩니다. 창 복제·이동·코드 입력 없음.">📺 이 화면을 TV 수신 화면으로</button>
     <button class="tbtn" id="castStopBtn" hidden>송출 끊기</button>
     <button class="tbtn" id="tvOnlyTopBtn" title="미러링 중 폰 화면이 그대로 TV에 나갈 때, 게임 화면만 화면 가득 표시합니다">🖥️ TV 전용 화면</button>
     <button class="tbtn" id="fsBtn" aria-pressed="false">⛶ 전체화면</button>
@@ -1421,38 +1434,35 @@
       </div>
     </section>
 
-    <section class="panel wide" aria-label="LG 스마트 TV 연결 안내">
-      <h2>📺 LG 스마트 TV(webOS)로 화면 보내기</h2>
-      <p class="desc">오른쪽 위 <b style="color:var(--ink)">‘TV로 송출’ → WiFi 무선</b>을 누르면 두 경로가 나옵니다. TV에서 <b style="color:var(--ink)">미라캐스트(Screen Share)를 켜둔 상태</b>이므로 <b style="color:var(--ink)">1순위는 Smart View 미러링</b>입니다. Google Cast(2순위)로 연결되면 TV에는 게임 화면만 나가고 폰은 개발자 화면 그대로 쓸 수 있지만, 미러링은 폰 화면이 그대로 나가므로, 연결된 뒤에는 위쪽 <b style="color:var(--ink)">‘TV 전용 화면’</b> 버튼을 <b style="color:var(--ink)">한 번만 누르면</b> 개발자 패널·버튼·슬라이더가 전부 숨고 게임 화면만 TV에 가득 나갑니다. 그 안에서 큰 <b style="color:var(--ink)">‘게임 시작’</b> 버튼으로 바로 시작하고, 개발자 화면 확인은 구석의 ‘✕ 개발자 화면’(화면을 탭하면 다시 표시)으로 모드를 끄고 하세요.</p>
+    <section class="panel wide" aria-label="TV 연결 안내">
+      <h2>📺 TV로 화면 보내기 — 자동 연결 (기본)</h2>
+      <p class="desc"><b style="color:var(--ink)">창을 복제하거나 DeX로 옮길 필요가 없습니다.</b> 폰과 TV(DeX) 양쪽에서 같은 게임 주소를 열고, TV 쪽에서 버튼 한 번만 누르면 자동으로 연결됩니다. 순서는 거꾸로 해도 됩니다. <b style="color:var(--ink)">카메라 영상은 전송되지 않습니다</b> — 캐릭터 위치·점수·하트 같은 게임 상태만 보내 TV가 게임 화면을 그립니다. 폰은 개발자 화면 그대로 플레이·조작합니다.</p>
       <div class="tv-cols">
         <div class="tv-card">
-          <h3>🪞 무선 1순위 — Smart View 미러링 (미라캐스트)</h3>
+          <h3>📺 자동 연결 — 3단계면 끝</h3>
           <ol>
-            <li>갤럭시 화면 <b>위에서 아래로 쓸어</b> 빠른 설정창 열기</li>
-            <li><b>Smart View</b> 탭</li>
-            <li>목록에서 <b>LG TV</b> 선택 (폰과 TV가 같은 WiFi여야 합니다)</li>
-            <li>TV 화면에서 <b>연결 허용</b></li>
-            <li>연결되면 이 화면의 <b>‘TV 전용 화면’</b> 버튼을 눌러 게임 화면만 TV에 크게 표시</li>
-            <li><b>한계:</b> 미러링은 폰 화면이 그대로 TV에 나가므로 플레이 중에는 개발자 패널을 따로 볼 수 없습니다. 개발자 화면 확인은 연결 전/후에 하거나, TV 전용 화면을 끄면(구석의 ‘✕ 개발자 화면’) 다시 볼 수 있습니다</li>
+            <li><b>폰 Chrome</b>에서 게임 주소 열기 — 송신 대기가 자동으로 시작됩니다 (아무것도 누르지 않음)</li>
+            <li><b>DeX 또는 TV 브라우저(아무 브라우저)</b>에서 같은 주소 열고 <b>‘📺 이 화면을 TV 수신 화면으로’</b> 버튼 한 번 누르기</li>
+            <li>자동 연결 <b>🟢</b> — 처음 한 번만 폰에서 <b>‘허용’</b>을 누르면 다음부터는 자동입니다. 창 복제·이동·코드 입력 없음. 끊기면 자동으로 다시 연결됩니다</li>
           </ol>
         </div>
         <div class="tv-card">
-          <h3>📶 무선 2순위 — Google Cast 기기 검색</h3>
+          <h3>🪞 대안 — Smart View 미러링 (미라캐스트)</h3>
+          <ol>
+            <li>갤럭시 화면 <b>위에서 아래로 쓸어</b> 빠른 설정창 열기</li>
+            <li><b>Smart View</b> 탭 후 목록에서 <b>LG TV</b> 선택 (폰과 TV가 같은 WiFi여야 합니다)</li>
+            <li>TV 화면에서 <b>연결 허용</b></li>
+            <li>연결되면 이 화면의 <b>‘TV 전용 화면’</b> 버튼을 눌러 게임 화면만 TV에 크게 표시</li>
+            <li><b>한계:</b> 미러링은 폰 화면이 그대로 TV에 나가므로 플레이 중에는 개발자 패널을 따로 볼 수 없습니다</li>
+          </ol>
+        </div>
+        <div class="tv-card">
+          <h3>📶 대안 — Google Cast 기기 검색</h3>
           <ol>
             <li>휴대폰과 LG TV를 <b>같은 WiFi</b>에 연결하고 TV 전원을 켜세요</li>
             <li><b>‘TV로 송출’ → WiFi 무선 → Google Cast 기기 검색</b>을 누르면 검색이 시작됩니다</li>
             <li><b>‘기기 선택’</b>을 눌러 Chrome 기기 목록에서 <b>LG TV</b>를 고르면 게임 화면만 TV에 나갑니다. 폰은 개발자 화면 그대로예요</li>
-            <li>지원 연식: <b>2024년형부터 Google Cast 내장</b>, <b>2023년형 C3/G3 OLED는 펌웨어 업데이트로 지원</b>, <b>2022년형 이전은 미지원</b>이라 위 Smart View 미러링을 쓰세요</li>
-          </ol>
-        </div>
-        <div class="tv-card">
-          <h3>🔌 유선 — USB-C HDMI + DeX (가장 안정적)</h3>
-          <ol>
-            <li>USB-C → <b>HDMI 어댑터</b>로 휴대폰과 LG TV를 연결해 TV에 <b>DeX 바탕화면</b>이 뜨는지 확인한 뒤, <b>폰 Chrome</b>에서 공유 링크를 여세요 (개발자 화면). <b>키보드나 주소 입력은 필요 없습니다</b></li>
-            <li>폰의 <b>‘TV로 송출’ → 유선(HDMI · DeX)</b> 패널에서 <b>‘수신 창 열기’</b>를 누르세요. 안 열리면 Chrome 메뉴(<b>⋮</b>)에서 <b>탭 복제</b> 또는 <b>새 창</b>으로 같은 페이지를 하나 더 여세요</li>
-            <li><b>최근 앱</b> 버튼에서 그 Chrome 창을 <b>‘DeX에서 열기’</b>로 넘기거나 창을 DeX 화면으로 이동한 뒤, DeX 쪽 창에서 <b>‘📺 이 화면을 TV 수신 화면으로’</b>를 탭하세요 (폰 화면을 DeX 터치패드로 쓸 수 있습니다)</li>
-            <li>폰 창 유선 패널에 <b>🟢 연결</b>이 뜨는지 확인하세요 (TV 쪽에도 🟢 배지가 뜹니다)</li>
-            <li>플레이하세요. TV에는 <b>게임 화면만</b> 나가고, 폰은 개발자 화면 그대로 플레이·조작합니다. 두 창은 <b>같은 Chrome</b>이어야 동기화되고, 카메라는 https 주소에서만 열립니다</li>
+            <li>지원 연식: <b>2024년형부터 Google Cast 내장</b>, <b>2023년형 C3/G3 OLED는 펌웨어 업데이트로 지원</b>, <b>2022년형 이전은 미지원</b>이라 위 자동 연결이나 Smart View 미러링을 쓰세요</li>
           </ol>
         </div>
       </div>
@@ -1503,21 +1513,31 @@
       </div>
     </section>
   </div>
-  <div class="privacy">🔒 <b>개인정보 안내</b> — 카메라 영상은 이 기기 안에서만 처리되며 서버로 전송되지 않습니다. 포즈 인식 모델 파일만 처음 한 번 인터넷에서 내려받습니다.</div>
+  <div class="privacy">🔒 <b>개인정보 안내</b> — 카메라 영상은 이 기기 안에서만 처리되며 서버로 전송되지 않습니다. TV 자동 연결 때도 영상은 보내지 않고 캐릭터 위치·점수 같은 게임 상태만 전송합니다. 포즈 인식 모델 파일만 처음 한 번 인터넷에서 내려받습니다.</div>
+  </div>
+</div>
+<div class="tv-approve" id="tvApprove" hidden role="alertdialog" aria-label="TV 연결 승인">
+  <div class="t">📺 TV 연결 요청</div>
+  <div class="d">같은 네트워크의 TV(DeX) 화면이 연결을 요청했습니다.<br>
+    허용하면 게임 상태만 전송됩니다 (카메라 영상은 전송되지 않습니다).<br>
+    처음 한 번만 묻고, 다음부터는 자동으로 연결됩니다.</div>
+  <div class="btns">
+    <button id="tvApproveYes" type="button">허용</button>
+    <button id="tvApproveNo" type="button">거부</button>
   </div>
 </div>
 <div class="cast-modal" id="castModal" hidden role="dialog" aria-modal="true" aria-label="TV로 송출 연결 방식 선택">
   <div class="cast-panel">
     <h2>📺 LG 스마트 TV로 송출</h2>
-    <p class="cast-desc">연결 방식을 고르세요. <b style="color:var(--ink)">유선(HDMI)으로 연결해 TV에 DeX가 떠 있으면 유선 방식</b>이 가장 안정적이고, 폰은 개발자 화면, TV는 게임 화면만으로 분리됩니다. DeX 쪽 창에서 이 팝업을 열었다면 유선 패널 맨 위의 <b style="color:var(--ink)">‘이 화면을 TV 수신 화면으로’</b>를 누르세요. 무선은 Smart View 미러링이 1순위입니다.</p>
+    <p class="cast-desc">기본은 <b style="color:var(--ink)">자동 연결</b>입니다. ① 폰 Chrome에서 게임 주소를 열어두면 송신 대기가 자동으로 시작되고, ② DeX 또는 TV 브라우저(아무 브라우저)에서 같은 주소를 열어 <b style="color:var(--ink)">‘이 화면을 TV 수신 화면으로’</b>를 한 번 누르면, ③ 자동으로 연결됩니다 🟢 (처음 한 번만 폰에서 ‘허용’). 창 복제·이동·코드 입력은 없고, 카메라 영상은 전송되지 않습니다. 미러링·Cast는 대안입니다.</p>
     <div class="cast-choices">
-      <button class="cast-choice" id="castWifiBtn" type="button" aria-pressed="false">
-        <span class="ico">📶</span><span class="t">WiFi 무선</span>
-        <span class="d">1순위 Smart View 미러링(미라캐스트) 단계 안내와, 2순위 Google Cast 기기 검색을 보여줍니다.</span>
-      </button>
       <button class="cast-choice" id="castWiredBtn" type="button" aria-pressed="false">
-        <span class="ico">🔌</span><span class="t">유선 (HDMI · DeX)</span>
-        <span class="d">TV의 DeX 별도 화면에 게임 전용 창을 열어 게임 화면만 분리합니다. 폰은 개발자 화면 그대로예요.</span>
+        <span class="ico">📺</span><span class="t">TV 자동 연결 (기본)</span>
+        <span class="d">DeX·TV 브라우저에서 같은 주소 열고 수신 버튼 한 번. 폰은 개발자 화면, TV는 게임 화면만.</span>
+      </button>
+      <button class="cast-choice" id="castWifiBtn" type="button" aria-pressed="false">
+        <span class="ico">📶</span><span class="t">WiFi 무선 (대안)</span>
+        <span class="d">Smart View 미러링 단계 안내와 Google Cast 기기 검색을 보여줍니다.</span>
       </button>
     </div>
     <div class="wifi-paths" id="wifiPaths" hidden>
@@ -1572,66 +1592,55 @@
       </section>
     </div>
     <div class="wired-paths" id="wiredPaths" hidden>
-      <section class="wifi-path primary" aria-label="유선 DeX 별도 화면 송출">
+      <section class="wifi-path primary" aria-label="TV 자동 연결">
         <div class="wifi-path-head">
-          <span class="wifi-rank">유선</span>
-          <h3>🔌 DeX 별도 화면 — TV에는 게임만</h3>
+          <span class="wifi-rank">기본</span>
+          <h3>📺 TV 자동 연결 — TV에는 게임만</h3>
           <span class="wifi-ready">폰 = 개발자 화면</span>
         </div>
-        <p class="wifi-desc">HDMI로 연결하면 TV는 미러링이 아니라 <b>DeX 바탕화면(별도 화면)</b>이 됩니다.
-          <b>키보드나 주소 입력은 필요 없습니다.</b> 아래 <b>‘수신 창 열기’</b>로 같은 게임 창을 하나 더 열어 DeX로 넘기거나,
-          안 열리면 <b>‘키보드 없이 연결하기’</b> 순서를 따라 하세요. DeX 쪽 창에서 수신 버튼을 누르면 그 화면이 즉시 TV 수신 화면이 되고,
-          폰이 게임 상태를 실시간으로 보내 TV에 게임 화면만 그립니다.</p>
+        <p class="wifi-desc"><b>창 복제·이동·코드 입력이 필요 없습니다.</b>
+          폰은 이 주소를 열어두기만 하면 송신 대기가 자동으로 시작됩니다.
+          DeX 또는 TV 브라우저(아무 브라우저)에서 같은 주소를 열고 아래 수신 버튼을 한 번 누르면 자동으로 연결되고,
+          폰이 게임 상태를 실시간으로 보내 TV에 게임 화면만 그립니다.
+          <b>카메라 영상은 전송되지 않습니다.</b> 끊기면 자동으로 다시 연결됩니다.</p>
         <div class="dex-receiver-box">
-          <p>🖥️ <b>DeX(TV) 쪽 창에서 보고 계신가요?</b> 아래 버튼을 누르면 이 화면이 게임 화면만 나오는 수신 화면으로 바뀝니다.
-            폰 쪽 창에서는 누르지 마세요 — 폰은 개발자 화면 그대로 둡니다.</p>
+          <p>🖥️ <b>DeX 또는 TV 브라우저에서 보고 계신가요?</b> 아래 버튼을 한 번 누르면 이 화면이 게임 화면만 나오는 수신 화면이 되고 폰과 자동 연결됩니다.
+            폰 화면에서는 누르지 마세요 — 폰은 개발자 화면 그대로 둡니다.</p>
           <button id="dexReceiverBtn" type="button">📺 이 화면을 TV 수신 화면으로</button>
         </div>
         <div class="dex-app-notice" id="dexEmbeddedNotice" hidden role="note">
-          ℹ️ <b>‘수신 창 열기’를 먼저 눌러보세요.</b>
-          공유 링크 주소로 같은 게임 창을 하나 더 여는 시도입니다. 열리면 그 창을 DeX로 넘긴 뒤 수신 버튼을 누르고,
-          안 열리면 아래 <b>‘키보드 없이 연결하기’</b> 순서를 따라 하세요. 어느 쪽도 주소를 입력할 필요가 없습니다.
+          ℹ️ <b>이 화면(공유 링크·앱 안)에서는 송신 대기를 자동으로 시작하지 않습니다.</b>
+          폰 <b>Chrome</b>에서 게임 주소를 열면 송신 대기가 자동 시작됩니다.
+          이 화면을 TV 수신 화면으로 쓰는 것은 위 버튼으로 가능합니다.
         </div>
-        <div class="dex-app-notice" id="dexAppNotice" hidden role="alert">
-          ⚠️ <b>앱 안 화면은 폰 Chrome과 동기화되지 않습니다.</b>
-          수신 버튼 자체는 동작하지만, 앱 안 화면과 Chrome 화면은 서로 신호를 주고받을 수 없습니다.
-          <b>폰과 DeX 모두 Chrome 브라우저로 이 게임을 열어주세요.</b>
-          <ol>
-            <li>폰 <b>Chrome</b>에서 공유 링크 열기 (개발자 화면)</li>
-            <li>Chrome 메뉴(<b>⋮</b>)에서 <b>탭 복제</b> 또는 <b>새 창</b>으로 같은 페이지 하나 더 열기</li>
-            <li><b>최근 앱</b>에서 그 Chrome 창을 <b>‘DeX에서 열기’</b>로 넘기거나 DeX 화면으로 이동하기</li>
-            <li>DeX 쪽 창에서 <b>‘📺 이 화면을 TV 수신 화면으로’</b> 탭하기 (폰 화면을 DeX 터치패드로 사용 가능)</li>
-            <li>폰 창에서 <b>🟢 연결</b> 확인 후 플레이</li>
-          </ol>
-          <p style="margin:10px 0 0">지금 앱에서 바로 보려면, 미러링(Smart View) 연결 후 아래 <b>‘TV 전용 화면’</b>을 쓰세요. 게임 화면만 TV에 크게 나갑니다. (플레이 중에는 폰에서 개발자 패널을 따로 볼 수 없습니다)</p>
+        <div class="dex-app-notice" id="dexAppNotice" hidden role="note">
+          ℹ️ <b>앱 안 화면에서는 송신 대기를 자동으로 시작하지 않습니다.</b>
+          폰 <b>Chrome</b>에서 게임 주소를 열어두세요. 이 화면을 TV 수신 화면으로 쓰는 것은 위 버튼으로 가능합니다.
+          지금 앱에서 바로 보려면 미러링(Smart View) 연결 후 아래 <b>‘TV 전용 화면’</b>을 쓰세요. 게임 화면만 TV에 크게 나갑니다. (플레이 중에는 폰에서 개발자 패널을 따로 볼 수 없습니다)
           <div class="dex-actions">
             <button id="dexAppTvOnlyBtn" type="button">🖥️ TV 전용 화면 (미러링용 · 게임만 크게)</button>
           </div>
         </div>
-        <div class="dex-screen-info" id="dexScreenInfo" role="status">연결된 화면을 확인하는 중입니다…</div>
-        <div class="dex-actions" id="dexAutoRow">
-          <button id="dexOpenBtn" type="button">🖥️ 수신 창 열기 (같은 게임 창 하나 더)</button>
-          <button id="dexDetectBtn" type="button">연결된 화면 다시 찾기</button>
-        </div>
         <div class="dex-sync-status" id="dexSyncStatus" role="status"></div>
-        <h4 class="dex-manual-title">키보드 없이 연결하기 <span>(수동 · 주소 입력 없음)</span></h4>
+        <div class="dex-actions" id="dexAutoRow">
+          <button id="dexOpenBtn" type="button">🔄 연결 다시 시도</button>
+        </div>
+        <h4 class="dex-manual-title">연결 순서 <span>(3단계 · 순서 거꾸로 해도 됨)</span></h4>
         <ol class="dex-steps" id="dexSteps">
-          <li><span class="step-no">1</span><span>HDMI로 연결해 TV에 <b>DeX 바탕화면</b>이 떠 있는지 확인하고, <b>폰 Chrome</b>에서 공유 링크 열기 (개발자 화면)</span></li>
-          <li><span class="step-no">2</span><span>Chrome 메뉴(<b>⋮</b>)에서 <b>탭 복제</b> 또는 <b>새 창</b>으로 같은 페이지 하나 더 열기 (주소 입력 없음)</span></li>
-          <li><span class="step-no">3</span><span><b>최근 앱</b> 버튼 → 그 Chrome 창의 아이콘/메뉴에서 <b>‘DeX에서 열기’</b>를 고르거나, 창을 <b>DeX 화면으로 이동</b>하기</span></li>
-          <li><span class="step-no">4</span><span>DeX 쪽 창에서 <b>‘📺 이 화면을 TV 수신 화면으로’</b> 버튼 탭하기 (폰 화면을 <b>DeX 터치패드</b>로 사용할 수 있습니다). 수신 화면이 되면 창 안의 <b>⛶ 전체화면</b> 버튼으로 키우기</span></li>
-          <li><span class="step-no">5</span><span>폰 창으로 돌아와 이 유선 패널에 <b>🟢 TV 수신 창과 연결됐습니다</b>가 뜨는지 확인하고 플레이하기 — 폰은 <b>개발자 화면 그대로</b>(카메라·모션 판정·버튼), TV에는 <b>게임 화면만</b> 나갑니다</span></li>
+          <li><span class="step-no">1</span><span><b>폰 Chrome</b>에서 게임 주소 열기 — 송신 대기 자동 시작 (아무것도 누르지 않음). TV 브라우저로 볼 때는 폰과 <b>같은 WiFi</b>에 연결</span></li>
+          <li><span class="step-no">2</span><span><b>DeX 또는 TV 브라우저(아무 브라우저)</b>에서 같은 주소 열고 <b>‘📺 이 화면을 TV 수신 화면으로’</b> 버튼 한 번 누르기</span></li>
+          <li><span class="step-no">3</span><span>처음 한 번만 폰에서 <b>‘허용’</b> 누르기 (다음부터 자동) → <b>🟢</b> 확인 후 플레이 — TV에는 <b>게임 화면만</b>, 폰은 <b>개발자 화면 그대로</b>. 수신 화면의 <b>⛶ 전체화면</b> 버튼으로 키울 수 있습니다</span></li>
         </ol>
-        <p class="dex-note">폰 화면과 수신 창이 <b>같은 Chrome</b>의 창이어야 동기화됩니다. 카메라는 https 주소에서만 열립니다.
+        <p class="dex-note">같은 Chrome의 다른 창·탭이면 기존 방식(BroadcastChannel)으로도 자동 동기화됩니다.
           수신 화면에서 개발자 화면으로 돌아오려면 수신 화면 왼쪽 위 <b>‘✕ 개발자 화면으로 돌아가기’</b>를 누르세요.</p>
       </section>
-      <section class="wifi-path" aria-label="유선 두 번째 화면 송출 시도">
+      <section class="wifi-path" aria-label="두 번째 화면 송출 시도">
         <div class="wifi-path-head">
           <span class="wifi-rank second">대안</span>
           <h3>📺 HDMI 두 번째 화면으로 송출 시도</h3>
         </div>
         <p class="wifi-desc">브라우저가 두 번째 디스플레이 송출(Presentation API)을 지원하면 기기 목록에서 TV를 골라 게임 화면만 보낼 수 있습니다.
-          DeX 환경에서는 응답이 없을 수 있어, 그 경우 위 DeX 방식을 쓰세요.</p>
+          응답이 없으면 위 자동 연결을 쓰세요.</p>
         <div class="dex-actions">
           <button id="dexPresentBtn" type="button">두 번째 화면 송출 시도</button>
           <button id="dexTvOnlyBtn" type="button">TV 전용 화면 (미러링용)</button>
@@ -1664,7 +1673,7 @@
       <button id="castDisconnectBtn" type="button" hidden>송출 끊기</button>
       <button id="castCloseBtn" type="button">닫기</button>
     </div>
-    <p class="cast-note">유선 DeX 방식: 폰 Chrome(개발자 화면) 창과 DeX로 넘긴 같은 Chrome 창(‘이 화면을 TV 수신 화면으로’ 탭)이 같은 Chrome일 때 동기화됩니다. 키보드나 주소 입력은 필요 없습니다. 앱 안 화면은 Chrome과 동기화되지 않습니다. Google Cast는 2024년형 이상 내장 모델(2023년형 C3/G3는 펌웨어 업데이트)에서만 됩니다. iPhone은 완성 후 별도 빌드 예정입니다.</p>
+    <p class="cast-note">자동 연결: 폰 Chrome에서 주소를 열어두면 송신 대기가 자동 시작되고, DeX·TV 브라우저에서 같은 주소를 열어 수신 버튼을 한 번 누르면 연결됩니다. 창 복제·이동·코드 입력은 없고 카메라 영상은 전송되지 않습니다. Google Cast는 2024년형 이상 내장 모델(2023년형 C3/G3는 펌웨어 업데이트)에서만 됩니다. iPhone은 완성 후 별도 빌드 예정입니다.</p>
   </div>
 </div>
 
@@ -1675,19 +1684,14 @@ var $ = function(id){ return document.getElementById(id); };
 var TV_MODE = /[?&]tv=1(?:&|$)/.test(location.search) ||
   location.hash.slice(1).split("&").some(function(t){ return t==="tv" || t==="tv=1"; });
 /* 앱 내 화면 판정: Muse 앱 웹뷰는 이 페이지를 blob: URL로 서빙한다.
-   blob: 환경에서 window.open으로 수신 창을 열면 blob 파일 미리보기
-   ("This file type cannot be previewed")로 빠져 막다른 화면이 된다.
-   http/https가 아니면 수신 창 열기·주소 복사를 하지 않고 안내로 대체한다. */
+   이런 환경에서는 TV 송신 대기를 자동 시작하지 않는다(폰 Chrome 우선). */
 var IN_APP_VIEW = !(location.protocol === "http:" || location.protocol === "https:");
 if (IN_APP_VIEW) document.documentElement.dataset.inAppView = "1";
 /* 공유 링크는 muse.ai 래퍼 안 iframe(cf 서브도메인)에서 실행된다.
-   iframe 내부 location에는 공유 토큰이 없어, window.open·PresentationRequest로
-   연 수신 주소는 인증에 실패해 "unauthorized" 막다른 화면이 된다.
-   그래서 이런 환경에서는 내부 주소(cf/blob)를 절대 열지 않는다. 대신
-   document.referrer가 공유 링크(muse.ai/s/...)이면 그 주소로 같은 게임 창을
-   하나 더 열어 DeX로 넘기는 시도를 하고, 안 되면 탭 복제/새 창 → 최근 앱에서
-   DeX로 이동 → 수신 버튼의 키보드 없는 수동 흐름을 안내한다.
-   두 창의 iframe은 같은 오리진이라 BroadcastChannel/localStorage 동기화는 동작한다. */
+   iframe 내부 주소로는 PresentationRequest 수신 주소가 unauthorized가 되므로
+   그런 환경에서는 Presentation 송출을 시도하지 않고, TV 송신 대기도
+   자동 시작하지 않는다(폰 Chrome 송신 대기를 가로채지 않기 위해).
+   수신 모드 전환과 WebRTC 자동 연결 수신은 이런 환경에서도 동작한다. */
 var IN_IFRAME = false;
 try{ IN_IFRAME = window.self !== window.top; }catch(e){ IN_IFRAME = true; }
 var EMBEDDED_VIEW = IN_APP_VIEW || IN_IFRAME ||
@@ -6785,10 +6789,16 @@ function drawTvFrame(now){
   var receiving = tvConnected && tvView && (now-tvLastMsgAt<3000);
   var ackFresh = tvLastAckAt && (now-tvLastAckAt<3500);
   if (receiving || ackFresh) tvEverConnected=true;
-  var view = receiving ? tvView : tvDemoView(now);
-  /* 양쪽 연결 표시: 수신 중 🟢 / 응답만 있으면 연결됨 / 끊기면 연결 끊김 */
-  var uiState = receiving ? "receiving" : ackFresh ? "connected" :
-    tvEverConnected ? "lost" : "waiting";
+  var view = receiving ? (interpolatedTvView(now) || tvView) : tvDemoView(now);
+  /* 양쪽 연결 표시: 수신 중 🟢 / 응답만 있으면 연결됨 / 끊기면 자동 재연결 */
+  var rtcTrying = (typeof rtcReceiverState!=="undefined") &&
+    (rtcReceiverState==="loading"||rtcReceiverState==="connecting"||rtcReceiverState==="retry");
+  var uiState = receiving ? "receiving" :
+    (typeof rtcReceiverDenied!=="undefined"&&rtcReceiverDenied) ? "denied" :
+    (typeof rtcReceiverPendingApproval!=="undefined"&&rtcReceiverPendingApproval) ? "pending-approval" :
+    ackFresh ? "connected" :
+    tvEverConnected ? "lost" :
+    rtcTrying ? ("connecting"+Math.min(rtcReceiverAttempts,99)) : "waiting";
   if (uiState!==tvConnUiState){
     tvConnUiState=uiState;
     $("tvWaiting").hidden = uiState==="receiving";
@@ -6799,15 +6809,30 @@ function drawTvFrame(now){
       $("tvWaitingTitle").textContent="🟢 폰과 연결됐습니다";
       $("tvWaitingText").innerHTML="게임 화면을 기다리는 중입니다.<br>폰에서 게임을 시작하면 이 화면에 나옵니다.";
     } else if (uiState==="lost"){
-      $("tvWaitingTitle").textContent="🔴 연결 끊김";
-      $("tvWaitingText").innerHTML="폰과의 신호가 끊겼습니다.<br>"+
-        "폰 창 유선 패널에 🟢가 뜨는지 확인하세요.<br>"+
-        "다시 연결되면 자동으로 게임 화면이 돌아옵니다. 이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.";
+      $("tvWaitingTitle").textContent="🔴 연결 끊김 — 자동 재연결 중";
+      $("tvWaitingText").innerHTML="폰과의 신호가 끊겨 자동으로 다시 연결하고 있습니다.<br>"+
+        "폰 Chrome에서 게임 주소가 열려 있는지 확인하세요.<br>"+
+        "다시 연결되면 게임 화면이 자동으로 돌아옵니다. 이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.";
+    } else if (uiState==="pending-approval"){
+      $("tvWaitingTitle").textContent="📺 폰에서 ‘허용’을 눌러주세요";
+      $("tvWaitingText").innerHTML="폰 화면에 뜬 <b>TV 연결 요청</b>에서 <b>‘허용’</b>을 눌러주세요. 처음 한 번만 묻습니다.<br>"+
+        "카메라 영상은 전송되지 않고 게임 상태만 받습니다.";
+    } else if (uiState==="denied"){
+      $("tvWaitingTitle").textContent="🚫 연결이 거부됐습니다";
+      $("tvWaitingText").innerHTML="폰에서 연결을 거부했습니다.<br>"+
+        "다시 연결하려면 왼쪽 위 버튼으로 개발자 화면에 돌아갔다가 수신 버튼을 다시 눌러주세요.";
+    } else if (uiState.indexOf("connecting")===0){
+      $("tvWaitingTitle").textContent="📡 폰을 찾는 중…";
+      $("tvWaitingText").innerHTML="폰과 자동으로 연결하고 있습니다"+
+        (rtcReceiverAttempts>1?(" (시도 "+rtcReceiverAttempts+"회)"):"")+".<br>"+
+        "폰 Chrome에서 같은 게임 주소를 열어두세요. 창 복제·이동·코드 입력은 필요 없습니다. TV 브라우저면 폰과 <b>같은 WiFi</b>인지 확인하세요.<br>"+
+        "카메라 영상은 전송되지 않고 게임 상태만 받습니다.";
     } else if (uiState==="waiting"){
       $("tvWaitingTitle").textContent=themeOf(selectedCharacter).title;
       $("tvWaitingText").innerHTML="폰에서 연결을 기다리는 중입니다.<br>"+
-        "폰 창에서 <b>‘TV로 송출’ → 유선(HDMI · DeX)</b> 패널의 🟢 연결을 확인하세요.<br>"+
-        "폰 화면과 이 창은 <b>같은 Chrome</b>이어야 동기화됩니다. 이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.";
+        "폰 Chrome에서 같은 게임 주소를 열어두면 자동으로 연결됩니다.<br>"+
+        "창 복제·이동·코드 입력은 필요 없습니다. 카메라 영상은 전송되지 않고 게임 상태만 받습니다.<br>"+
+        "이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.";
     }
   }
   renderGame($("tvGame").getContext("2d"), view, $("tvGame"));
@@ -6819,7 +6844,7 @@ if (navigator.presentation && navigator.presentation.receiver){
       tvConnected=true;
       conn.onmessage=function(e){
         if (!receiverActive) return;
-        try{ tvView=JSON.parse(e.data); tvLastMsgAt=performance.now(); tvConnected=true; }
+        try{ receiveTvState(JSON.parse(e.data)); }
         catch(err){}
       };
       conn.onclose=function(){ tvConnected=false; };
@@ -6836,9 +6861,71 @@ if (navigator.presentation && navigator.presentation.receiver){
    수신 창은 1초마다 hello를 보내 폰이 연결을 알아차리게 한다. */
 var TV_CHANNEL="motion-game-tv-v1";
 var TV_STATE_KEY="motionGameTvState", TV_HELLO_KEY="motionGameTvHello", TV_ACK_KEY="motionGameTvAck";
+/* 수신 프레임 큐 + 보간: 약 30fps로 오는 상태를 70ms 지연 버퍼로
+   프레임 사이를 이어 그려 TV 화면이 끊기지 않게 한다. */
+var tvFrameQueue=[];
 function receiveTvState(view){
   if (!receiverActive || !view || view.v!==1) return;
-  tvView=view; tvLastMsgAt=performance.now(); tvConnected=true;
+  var now=performance.now();
+  if (now-tvLastMsgAt>1000) tvFrameQueue.length=0;
+  tvView=view; tvLastMsgAt=now; tvLastAckAt=now; tvConnected=true;
+  tvFrameQueue.push({at:now,view:view});
+  if (tvFrameQueue.length>12) tvFrameQueue.splice(0,tvFrameQueue.length-12);
+}
+function lerpNum(a,b,t){
+  return (typeof a==="number"&&typeof b==="number"&&isFinite(a)&&isFinite(b))
+    ? a+(b-a)*t : b;
+}
+function lerpTvView(a,b,t){
+  var out=JSON.parse(JSON.stringify(b));
+  ["speed","distance","elapsed","cadence","lateral","deadzone","idlePhase","calibProgress"]
+    .forEach(function(k){ out[k]=lerpNum(a[k],b[k],t); });
+  if (a.game&&b.game&&out.game){
+    ["rest","timeLeft","penguinX","jumpH","jumpV","tumble","sink","respawn","invuln",
+     "shake","bannerT","snowPhase","traveled","totalTraveled"]
+      .forEach(function(k){ out.game[k]=lerpNum(a.game[k],b.game[k],t); });
+    out.game.score=Math.round(lerpNum(a.game.score,b.game.score,t));
+    if (a.game.obstacles&&out.game.obstacles){
+      var byKey={};
+      a.game.obstacles.forEach(function(o){ byKey[o.type+"|"+o.seed]=o; });
+      out.game.obstacles.forEach(function(o){
+        var p=byKey[o.type+"|"+o.seed];
+        if (p){ o.x=lerpNum(p.x,o.x,t); o.z=lerpNum(p.z,o.z,t); }
+      });
+    }
+    if (a.game.popups&&out.game.popups){
+      out.game.popups.forEach(function(p,i){
+        var q=a.game.popups[i];
+        if (q&&q.text===p.text){
+          p.x=lerpNum(q.x,p.x,t); p.y=lerpNum(q.y,p.y,t); p.t=lerpNum(q.t,p.t,t);
+        }
+      });
+    }
+  }
+  if (a.go&&b.go&&out.go) out.go.gestureProgress=lerpNum(a.go.gestureProgress,b.go.gestureProgress,t);
+  if (a.landmarks&&b.landmarks&&out.landmarks&&a.landmarks.length===b.landmarks.length){
+    out.landmarks=out.landmarks.map(function(p,i){
+      var q=a.landmarks[i];
+      return [lerpNum(q[0],p[0],t),lerpNum(q[1],p[1],t)];
+    });
+  }
+  return out;
+}
+function interpolatedTvView(now){
+  var q=tvFrameQueue;
+  if (!q.length) return null;
+  if (q.length===1) return q[0].view;
+  var target=now-70;
+  var a=null,b=null;
+  for (var i=0;i<q.length;i++){
+    if (q[i].at<=target) a=q[i];
+    else { b=q[i]; break; }
+  }
+  if (!a) return q[0].view;
+  if (!b) return a.view;
+  var span=b.at-a.at;
+  if (!(span>0)) return b.view;
+  return lerpTvView(a.view,b.view,clamp((target-a.at)/span,0,1));
 }
 var tvChannel=null, tvHelloTimer=null, receiverStorageReady=false;
 function tvHello(){
@@ -6895,22 +6982,27 @@ function enterReceiverMode(){
   dexSyncEnabled=false; dexReceiverConnected=false;
   if (dexChannel){ try{ dexChannel.close(); }catch(e){} dexChannel=null; }
   dexChannelReady=false;
+  stopRtcSender();
+  rtcReceiverDenied=false; rtcReceiverPendingApproval=false;
   tvView=null; tvConnected=false; tvLastMsgAt=0; tvLastAckAt=0;
+  tvFrameQueue.length=0;
   tvEverConnected=false; tvConnUiState="";
   receiverActive=true;
   document.documentElement.dataset.tvReceiver="1";
   document.body.classList.add("tv-receiver");
   $("tvReceiver").hidden=false;
   ensureReceiverChannel();
+  startRtcReceiver();
   window.scrollTo(0,0);
   $("tvFsBtn").focus();
 }
 function exitReceiverMode(){
   if (!receiverActive) return;
   receiverActive=false;
+  stopRtcReceiver();
   if (tvHelloTimer){ clearInterval(tvHelloTimer); tvHelloTimer=null; }
   if (tvChannel){ try{ tvChannel.close(); }catch(e){} tvChannel=null; }
-  tvConnected=false; tvView=null;
+  tvConnected=false; tvView=null; tvFrameQueue.length=0;
   delete document.documentElement.dataset.tvReceiver;
   document.body.classList.remove("tv-receiver");
   $("tvReceiver").hidden=true;
@@ -6921,10 +7013,8 @@ function exitReceiverMode(){
   initSenderUI();
   ensureDexChannel();
   dexSyncEnabled=true; dexEnabledAt=Date.now();
-  if (!castConnection && !dexReceiverConnected){
-    $("previewLabel").classList.remove("live");
-    $("castStateLabel").textContent="LG TV 미연결";
-  }
+  if (!EMBEDDED_VIEW) startRtcSender();
+  refreshTvLinkStatus();
   setMsg("개발자 화면으로 돌아왔습니다. 이 창이 <b>폰 화면</b>이면 그대로 플레이하고, "+
     "TV(DeX) 쪽 창에서는 <b>‘이 화면을 TV 수신 화면으로’</b> 버튼을 눌러주세요.");
   updateStateChip();
@@ -6942,7 +7032,7 @@ var castSearching=false, castFound=false, castSearchTimer=null;
 var wifiPathsOpen=false, wiredPathsOpen=false, miracastStep=1;
 /* DeX 수신 창 동기화 상태 */
 var dexSyncEnabled=false, dexChannel=null, dexLastSendAt=0, dexLastHelloAt=0, dexEnabledAt=0;
-var dexExternalScreen=null, dexReceiverWindow=null;
+
 var CAST_SEARCH_TIMEOUT_MS=8000;
 function ensureCastRequest(){
   if (castRequest) return castRequest;
@@ -6966,6 +7056,7 @@ function setCastUI(connected,label){
     connected&&castMethod==="wifi"?"true":((castSearching||wifiPathsOpen)?"true":"false"));
   $("castWiredBtn").setAttribute("aria-pressed",
     (connected&&castMethod==="wired")||wiredPathsOpen?"true":"false");
+  if (!connected) refreshTvLinkStatus();
 }
 function setCastSearch(state,title,desc,selectLabel,selectDisabled){
   var box=$("castSearch");
@@ -7040,14 +7131,14 @@ function castFallbackSteps(method){
     };
   }
   return {
-    title:"두 번째 화면 송출이 안 되면 — 위 DeX 방식으로",
+    title:"두 번째 화면 송출이 안 되면 — 자동 연결로",
     steps:[
-      "TV에 <b>DeX 바탕화면</b>이 떠 있는지 확인하세요. (HDMI 연결 + LG TV 리모컨 <b>입력 버튼</b>으로 연결한 HDMI 입력 선택)",
-      "Chrome 메뉴(<b>⋮</b>)에서 <b>탭 복제</b> 또는 <b>새 창</b>으로 같은 페이지를 하나 더 열고, <b>최근 앱</b>에서 그 창을 <b>‘DeX에서 열기’</b>로 넘기세요. 주소 입력은 필요 없습니다.",
-      "DeX 쪽 창에서 <b>‘📺 이 화면을 TV 수신 화면으로’</b> 버튼을 탭하세요. (폰 화면을 DeX 터치패드로 쓸 수 있습니다)",
+      "폰 Chrome에서 게임 주소를 열어두세요. 송신 대기가 자동으로 시작됩니다.",
+      "DeX 또는 TV 브라우저(아무 브라우저)에서 같은 주소를 열고 <b>‘📺 이 화면을 TV 수신 화면으로’</b> 버튼을 한 번 누르세요.",
+      "자동으로 연결됩니다 🟢. 창 복제·이동·코드 입력은 필요 없습니다.",
       "수신 화면의 <b>⛶ 전체화면</b> 버튼으로 키우면 TV에는 게임 화면만 나갑니다. 폰은 개발자 화면 그대로입니다."
     ],
-    limit:"폰 화면과 수신 창이 같은 Chrome의 창이어야 동기화됩니다. 미러링으로 보려면 아래 ‘TV 전용 화면으로 전환’을 쓰세요 — 그 경우 플레이 중 폰에서 개발자 패널을 볼 수 없습니다."
+    limit:"카메라 영상은 전송되지 않고 게임 상태만 보냅니다. 미러링으로 보려면 아래 ‘TV 전용 화면으로 전환’을 쓰세요 — 그 경우 플레이 중 폰에서 개발자 패널을 볼 수 없습니다."
   };
 }
 function showCastFallback(method,reason){
@@ -7136,9 +7227,9 @@ function startWifiSearch(){
     castSearching=false;
     if (EMBEDDED_VIEW){
       setCastSearch("notfound","이 화면에서는 기기 검색을 할 수 없습니다",
-        "<b>공유 링크·앱 안 화면에서는 Cast 수신 주소가 인증에 실패해 unauthorized가 됩니다.</b> 지금은 위 1순위 Smart View 미러링 후 ‘TV 전용 화면’을 쓰거나, 유선 DeX 방식(‘수신 창 열기’ 또는 탭 복제 후 DeX로 넘겨 수신 버튼)을 쓰세요.",
+        "<b>공유 링크·앱 안 화면에서는 Cast 수신 주소가 인증에 실패해 unauthorized가 됩니다.</b> 지금은 위 1순위 Smart View 미러링 후 ‘TV 전용 화면’을 쓰거나, TV 자동 연결(폰 Chrome에서 주소 열기 → DeX·TV 브라우저에서 수신 버튼)을 쓰세요.",
         "기기 선택",true);
-      showCastFallback("wifi","이 화면에서는 Google Cast 송출을 할 수 없습니다. 위 1순위 Smart View 미러링이나 유선 DeX 수신 버튼 방식을 쓰세요.");
+      showCastFallback("wifi","이 화면에서는 Google Cast 송출을 할 수 없습니다. 위 1순위 Smart View 미러링이나 TV 자동 연결을 쓰세요.");
     } else {
       setCastSearch("notfound","이 브라우저는 기기 검색을 지원하지 않습니다",
         "Presentation API(Google Cast 송출)를 쓸 수 없어 게임 화면만 분리 송출할 수 없습니다. Android Chrome에서 열어보거나, 위 1순위 Smart View 미러링을 쓰세요.",
@@ -7171,10 +7262,11 @@ function startWifiSearch(){
     });
   }
 }
-/* ----- 유선 DeX(별도 화면) 방식 -----
-   TV가 DeX 바탕화면이면 미러링이 아니라 별도 화면이다. 그 화면에 수신 창(#tv)을
-   열고, 폰이 BroadcastChannel(약 30fps)로 게임 상태를 보내 게임 화면만 그린다.
-   BroadcastChannel이 안 되면 localStorage 'storage' 이벤트로 보낸다(약 10fps). */
+/* ----- 같은 Chrome 창 동기화 (보조) -----
+   같은 Chrome의 다른 창·탭이 수신 화면이면 BroadcastChannel(약 30fps)로
+   게임 상태를 보내 게임 화면만 그린다. BroadcastChannel이 안 되면
+   localStorage 'storage' 이벤트로 보낸다(약 10fps).
+   브라우저가 달라도 되는 기본 경로는 아래 WebRTC 자동 연결이다. */
 /* 수신 주소: 현재 location.href를 한 글자도 바꾸지 않고 해시에만 TV 표시를
    붙인다. 공유 링크는 인증 토큰이 경로/쿼리/해시 어디에든 있을 수 있어,
    URL 객체로 재구성하거나 쿼리(?tv=1)를 추가하면 토큰이 깨져 수신 창이
@@ -7192,42 +7284,12 @@ function receiverUrl(){
   if (tokens.indexOf("tv")!==-1 || tokens.indexOf("tv=1")!==-1) return href;
   return href+"&tv";
 }
-var APP_VIEW_GUIDE="⚠️ <b>앱 안 화면은 폰 Chrome과 동기화되지 않습니다.</b> "+
-  "폰과 DeX 모두 <b>Chrome 브라우저로 이 게임을 열어주세요.</b> "+
-  "지금 앱에서 바로 보려면 미러링(Smart View) 연결 후 <b>‘TV 전용 화면’</b>을 쓰세요.";
+var APP_VIEW_GUIDE="ℹ️ <b>앱 안 화면에서는 송신 대기를 자동으로 시작하지 않습니다.</b> "+
+  "폰 <b>Chrome</b>에서 게임 주소를 열어두면 송신 대기가 자동 시작됩니다. "+
+  "이 화면을 TV 수신 화면으로 쓰는 것은 위 수신 버튼으로 가능합니다.";
 function applyDexEnvUI(){
   $("dexAppNotice").hidden=!IN_APP_VIEW;
   $("dexEmbeddedNotice").hidden=!(EMBEDDED_VIEW && !IN_APP_VIEW);
-  /* '수신 창 열기'는 모든 환경에서 보인다: 공유 링크에서는 referrer의 공유
-     주소로 같은 창을 하나 더 여는 시도, 안 되면 키보드 없는 수동 흐름 안내.
-     내부 주소(cf/blob)는 어떤 경우에도 열지 않는다. */
-  $("dexAutoRow").hidden=false;
-  $("dexDetectBtn").hidden=EMBEDDED_VIEW;
-}
-/* 공유 링크 주소 판정: document.referrer가 muse.ai/s/... 형태일 때만
-   그 주소를 그대로(토큰 보존) 돌려준다. 그 외에는 null. */
-function shareReferrerUrl(){
-  var ref=document.referrer||"";
-  if (!ref) return null;
-  try{
-    var u=new URL(ref);
-    if (u.protocol!=="https:") return null;
-    if (u.hostname!=="muse.ai" && u.hostname!=="www.muse.ai") return null;
-    if (u.pathname.indexOf("/s/")!==0 || u.pathname.length<=3) return null;
-    return ref;
-  }catch(e){ return null; }
-}
-var DEX_MANUAL_HINT="아래 <b>‘키보드 없이 연결하기’</b> 순서를 따라 하세요: "+
-  "Chrome 메뉴(<b>⋮</b>)에서 <b>탭 복제</b> 또는 <b>새 창</b>으로 같은 페이지를 하나 더 열고, "+
-  "<b>최근 앱</b>에서 그 창을 <b>‘DeX에서 열기’</b>로 넘긴 뒤, DeX 쪽 창에서 "+
-  "<b>‘📺 이 화면을 TV 수신 화면으로’</b>를 탭하세요. (폰 화면을 DeX 터치패드로 쓸 수 있습니다)";
-function showDexManualGuide(prefixHtml){
-  setDexSyncStatus(prefixHtml+DEX_MANUAL_HINT);
-  var steps=$("dexSteps");
-  if (steps){
-    steps.classList.add("highlight");
-    steps.scrollIntoView({block:"nearest"});
-  }
 }
 var dexReceiverConnected=false, dexChannelReady=false, dexScreensListener=false;
 function setDexSyncStatus(html){ $("dexSyncStatus").innerHTML=html; }
@@ -7240,12 +7302,8 @@ function onDexHello(){
   try{ localStorage.setItem(TV_ACK_KEY,String(Date.now())); }catch(e){}
   if (!dexReceiverConnected){
     dexReceiverConnected=true;
-    setDexSyncStatus("🟢 <b>TV 수신 창과 연결됐습니다.</b> TV에는 게임 화면만 나가고, 폰은 개발자 화면 그대로입니다. 이 창을 닫고 플레이하세요.");
-    if (!castConnection){
-      $("previewLabel").classList.add("live");
-      $("castStateLabel").textContent="DeX TV 수신 창 연결됨";
-    }
-    setMsg("📺 DeX TV 수신 창과 연결됐습니다. TV에는 <b>게임 화면만</b> 나가고, 폰에서는 모션 상태와 버튼을 그대로 체크·조작할 수 있습니다.");
+    refreshTvLinkStatus();
+    setMsg("📺 TV 수신 화면과 연결됐습니다. TV에는 <b>게임 화면만</b> 나가고, 폰에서는 모션 상태와 버튼을 그대로 체크·조작할 수 있습니다.");
     sendDexState(performance.now(),true);
   }
 }
@@ -7272,11 +7330,7 @@ function sendDexState(now,force){
   }
   if (dexReceiverConnected && Date.now()-dexLastHelloAt>4500){
     dexReceiverConnected=false;
-    setDexSyncStatus("🔴 <b>연결 끊김</b> — TV 수신 창 신호가 끊겼습니다. DeX 쪽 창이 수신 화면 상태인지 확인하세요. 다시 연결되면 자동으로 돌아옵니다.");
-    if (!castConnection){
-      $("previewLabel").classList.remove("live");
-      $("castStateLabel").textContent="LG TV 미연결";
-    }
+    refreshTvLinkStatus();
   }
   var interval=dexChannel?33:100;
   if (!force && now-dexLastSendAt<interval) return;
@@ -7288,125 +7342,7 @@ function sendDexState(now,force){
     try{ localStorage.setItem(TV_STATE_KEY,JSON.stringify({at:Date.now(),view:view})); }catch(e){}
   }
 }
-function screenDesc(s,i){
-  var name=s.label||(s.isInternal?"폰 화면":"외부 화면 "+(i+1));
-  var size=(s.width||"?")+"×"+(s.height||"?");
-  var tags=[];
-  if (s.isInternal) tags.push("내장");
-  if (s.isPrimary) tags.push("주 화면");
-  return "<b>"+escapeHtml(name)+"</b> "+size+(tags.length?" ("+tags.join(" · ")+")":"");
-}
-async function detectDexScreens(){
-  var info=$("dexScreenInfo"), btn=$("dexDetectBtn");
-  if (EMBEDDED_VIEW){
-    dexExternalScreen=null;
-    info.innerHTML="<span class=\"warn\">ℹ️ 이 화면에서는 연결된 화면 자동 찾기를 쓸 수 없습니다.</span> "+
-      "필요 없습니다 — <b>‘수신 창 열기’</b>로 같은 게임 창을 하나 더 열어 DeX로 넘기거나, 아래 <b>‘키보드 없이 연결하기’</b> 순서를 따르면 연결됩니다. "+
-      "연결되면 이 패널에 🟢 표시가 뜹니다.";
-    return;
-  }
-  info.innerHTML="연결된 화면을 찾는 중입니다… (권한 요청이 뜨면 <b>허용</b>을 눌러주세요)";
-  btn.disabled=true;
-  try{
-    if (window.getScreenDetails){
-      var details=await window.getScreenDetails();
-      if (!dexScreensListener && details.addEventListener){
-        dexScreensListener=true;
-        details.addEventListener("screenschanged",function(){
-          if (wiredPathsOpen) detectDexScreens();
-        });
-      }
-      var screens=details.screens||[];
-      var external=screens.filter(function(s){ return s.isInternal===false; });
-      if (!external.length) external=screens.filter(function(s){ return !s.isPrimary; });
-      dexExternalScreen=external[0]||null;
-      var list=screens.map(screenDesc).join("<br>");
-      if (dexExternalScreen){
-        info.innerHTML="<span class=\"ok\">✅ 외부 화면(TV)을 찾았습니다.</span><br>"+list+
-          "<br>아래 <b>‘수신 창 열기’</b>를 누르면 그 화면에 게임 전용 창이 열립니다.";
-      } else {
-        info.innerHTML="<span class=\"warn\">⚠️ 외부 화면을 찾지 못했습니다.</span> 지금 보이는 화면:<br>"+list+
-          "<br>TV에 <b>DeX 바탕화면</b>이 떠 있는지 확인하세요. 그래도 안 보이면 "+
-          "아래 <b>‘키보드 없이 연결하기’</b> 순서대로 탭을 복제해 DeX로 넘긴 뒤 <b>‘이 화면을 TV 수신 화면으로’</b>를 누르세요.";
-      }
-    } else if (window.screen && screen.isExtended){
-      dexExternalScreen=null;
-      info.innerHTML="<span class=\"ok\">✅ 확장된 두 번째 화면이 감지됐습니다.</span> "+
-        "아래 <b>‘수신 창 열기’</b>로 창을 열거나, <b>‘키보드 없이 연결하기’</b> 순서대로 탭을 복제해 DeX로 넘긴 뒤 수신 버튼을 누르세요.";
-    } else {
-      dexExternalScreen=null;
-      info.innerHTML="<span class=\"warn\">⚠️ 이 브라우저는 연결된 화면 목록을 알려주지 않습니다</span>"+
-        " (모바일 Chrome 등). TV에 DeX가 떠 있다면 아래 <b>‘수신 창 열기’</b>를 누르거나, "+
-        "<b>‘키보드 없이 연결하기’</b> 순서대로 탭을 복제해 DeX로 넘긴 뒤 <b>‘이 화면을 TV 수신 화면으로’</b>를 누르세요. 폰 화면과 수신 창이 <b>같은 Chrome</b>이면 자동으로 동기화됩니다.";
-    }
-  }catch(err){
-    dexExternalScreen=null;
-    info.innerHTML="<span class=\"warn\">⚠️ 화면 목록을 가져오지 못했습니다"+
-      (err&&err.name?" ("+escapeHtml(err.name)+")":"")+".</span> "+
-      "화면 권한을 거부했거나 브라우저가 막은 경우입니다. "+
-      "아래 <b>‘수신 창 열기’</b>를 누르거나 <b>‘키보드 없이 연결하기’</b> 순서대로 탭을 복제해 DeX로 넘긴 뒤 <b>‘이 화면을 TV 수신 화면으로’</b>를 누르세요. 같은 Chrome이면 자동으로 동기화됩니다.";
-  } finally {
-    btn.disabled=false;
-  }
-}
-function openDexReceiver(){
-  applyDexEnvUI();
-  ensureDexChannel();
-  dexSyncEnabled=true; dexEnabledAt=Date.now();
-  var steps=$("dexSteps"); if (steps) steps.classList.remove("highlight");
-  if (IN_APP_VIEW){
-    /* 앱 내 화면(blob:) 주소는 절대 열지 않는다 — 미리보기 불가로 빠진다 */
-    showDexManualGuide(APP_VIEW_GUIDE+" ");
-    return;
-  }
-  if (EMBEDDED_VIEW){
-    /* 공유 링크 iframe: 내부 주소(cf...)는 unauthorized로 빠지므로 열지 않는다.
-       referrer가 공유 링크(muse.ai/s/...)일 때만 그 주소로 같은 게임 창을
-       하나 더 여는 시도를 하고, 아니면 키보드 없는 수동 흐름으로 전환한다. */
-    var shareUrl=shareReferrerUrl();
-    if (!shareUrl){
-      showDexManualGuide("ℹ️ <b>같은 게임 창을 자동으로 열 수 있는 공유 주소를 찾지 못했습니다.</b> 주소 입력은 필요 없습니다 — ");
-      return;
-    }
-    var sw=null;
-    try{ sw=window.open(shareUrl,"_blank"); }catch(e){ sw=null; }
-    if (!sw){
-      showDexManualGuide("⚠️ <b>새 창이 열리지 않았습니다</b> (팝업이 차단됐을 수 있습니다). 주소 입력은 필요 없습니다 — ");
-      return;
-    }
-    dexReceiverWindow=sw;
-    setDexSyncStatus("🖥️ <b>새 창이 열렸습니다. 이 창을 DeX로 넘긴 뒤 수신 버튼을 누르세요.</b> "+
-      "<b>최근 앱</b> 버튼 → 그 Chrome 창의 아이콘/메뉴에서 <b>‘DeX에서 열기’</b>를 고르거나 창을 DeX 화면으로 이동한 뒤, "+
-      "DeX 쪽 창에서 <b>‘📺 이 화면을 TV 수신 화면으로’</b>를 탭하세요. (폰 화면을 DeX 터치패드로 쓸 수 있습니다) "+
-      "연결되면 폰 창 이 패널에 🟢 표시가 뜹니다.");
-    sendDexState(performance.now(),true);
-    return;
-  }
-  /* 직접 연 https 화면: 기존처럼 수신 주소(#tv) 창을 외부 화면에 연다 */
-  var url=receiverUrl();
-  var features="popup=yes";
-  if (dexExternalScreen){
-    var sc=dexExternalScreen;
-    features+=",left="+(sc.availLeft!=null?sc.availLeft:(sc.left||0))+
-      ",top="+(sc.availTop!=null?sc.availTop:(sc.top||0))+
-      ",width="+(sc.availWidth||sc.width||1280)+
-      ",height="+(sc.availHeight||sc.height||720);
-  } else {
-    features+=",width=1280,height=720";
-  }
-  var w=null;
-  try{ w=window.open(url,"motionGameTv",features); }catch(e){ w=null; }
-  if (!w){
-    showDexManualGuide("⚠️ <b>게임 창이 열리지 않았습니다</b> (팝업이 차단됐을 수 있습니다). 주소 입력은 필요 없습니다 — ");
-    return;
-  }
-  dexReceiverWindow=w;
-  try{ w.focus(); }catch(e){}
-  setDexSyncStatus("🖥️ <b>새 창이 열렸습니다. 이 창을 DeX로 넘긴 뒤 수신 버튼을 누르세요.</b> "+
-    "창이 이미 <b>TV(DeX) 쪽</b>에 있으면 창 안의 <b>⛶ 전체화면</b> 버튼으로 키우세요. 연결되면 여기에 🟢 표시가 뜹니다.");
-  sendDexState(performance.now(),true);
-}
-/* '유선(HDMI)' 클릭 → 즉시 패널을 열고 화면 찾기를 시작한다 (무반응 방지) */
+/* 'TV 자동 연결' 클릭 → 패널을 열고 송신 대기를 확인한다 */
 function showWiredPaths(){
   wiredPathsOpen=true; wifiPathsOpen=false;
   castMethod="wired";
@@ -7417,19 +7353,11 @@ function showWiredPaths(){
   applyDexEnvUI();
   ensureDexChannel();
   dexSyncEnabled=true; dexEnabledAt=Date.now();
-  if (IN_APP_VIEW){
-    setDexSyncStatus(APP_VIEW_GUIDE);
-  } else if (castConnection){
-    setDexSyncStatus("이미 TV에 송출 중입니다. DeX 방식으로 바꾸려면 먼저 아래 ‘연결 끊기’를 눌러주세요.");
-  } else if (dexReceiverConnected){
-    setDexSyncStatus("🟢 <b>TV 수신 창과 연결됐습니다.</b> TV에는 게임 화면만 나가고, 폰은 개발자 화면 그대로입니다. 이 창을 닫고 플레이하세요.");
-  } else {
-    setDexSyncStatus("🔌 유선(DeX) 연결을 준비합니다. <b>키보드나 주소 입력은 필요 없습니다.</b> 아래 <b>‘수신 창 열기’</b>를 눌러 같은 게임 창을 하나 더 열어 DeX로 넘기거나, 안 열리면 <b>‘키보드 없이 연결하기’</b> 순서를 따라 하세요. 연결되면 여기에 🟢 표시가 뜹니다. (이 창이 DeX 쪽이면 위 노란 버튼을 누르세요)");
-  }
+  if (!receiverActive && !EMBEDDED_VIEW) startRtcSender();
+  refreshTvLinkStatus();
   $("castStatus").textContent="";
   setCastUI(!!castConnection);
   $("wiredPaths").scrollIntoView({block:"nearest"});
-  detectDexScreens();
   $("dexOpenBtn").focus();
 }
 function startCast(method){
@@ -7442,15 +7370,15 @@ function startCast(method){
   if (!request){
     if (EMBEDDED_VIEW){
       if (method==="wired") setDexSyncStatus(IN_APP_VIEW?APP_VIEW_GUIDE:
-        "ℹ️ 공유 링크 화면에서는 두 번째 화면 송출 주소가 <b>unauthorized</b>로 막힙니다. 위 <b>수신 버튼 방식</b>을 쓰세요.");
+        "ℹ️ 공유 링크 화면에서는 두 번째 화면 송출 주소가 <b>unauthorized</b>로 막힙니다. 위 <b>자동 연결</b>을 쓰세요.");
       showCastFallback(method, method==="wifi"
         ? "이 화면에서는 Google Cast 송출을 할 수 없습니다. 위 1순위 Smart View 미러링이나 유선 DeX 수신 버튼 방식을 쓰세요."
-        : "이 화면에서는 두 번째 화면 송출을 할 수 없습니다. 위 DeX 수신 버튼 방식을 쓰세요.");
+        : "이 화면에서는 두 번째 화면 송출을 할 수 없습니다. 위 자동 연결을 쓰세요.");
     } else {
-      if (method==="wired") setDexSyncStatus("⚠️ 이 브라우저는 두 번째 화면 송출(Presentation API)을 지원하지 않습니다. 위 <b>DeX 게임 창 방식</b>을 쓰세요.");
+      if (method==="wired") setDexSyncStatus("⚠️ 이 브라우저는 두 번째 화면 송출(Presentation API)을 지원하지 않습니다. 위 <b>자동 연결</b>을 쓰세요.");
       showCastFallback(method, method==="wifi"
         ? "이 브라우저는 Presentation API(Google Cast 송출)를 지원하지 않아 게임 화면만 분리 송출할 수 없습니다. Android Chrome에서 열어보거나, 위 1순위 Smart View 미러링을 쓰세요."
-        : "이 브라우저는 두 번째 화면 송출을 지원하지 않습니다. 위 DeX 게임 창 방식을 쓰세요.");
+        : "이 브라우저는 두 번째 화면 송출을 지원하지 않습니다. 위 자동 연결을 쓰세요.");
     }
     $("castFallback").scrollIntoView({block:"nearest"});
     return;
@@ -7470,10 +7398,10 @@ function startCast(method){
   var settled=false;
   var startTimer=setTimeout(function(){
     if (settled) return;
-    if (method==="wired") setDexSyncStatus("⚠️ 두 번째 화면 송출 응답이 없습니다. DeX 환경에서는 흔한 경우입니다 — 위 <b>수신 버튼 방식</b>을 쓰세요.");
+    if (method==="wired") setDexSyncStatus("⚠️ 두 번째 화면 송출 응답이 없습니다. 위 <b>자동 연결</b>을 쓰세요.");
     showCastFallback(method, method==="wifi"
       ? "기기 목록 응답이 없습니다. 위 1순위 Smart View 미러링을 쓰거나 다시 시도하세요."
-      : "두 번째 화면 송출 응답이 없습니다. 위 DeX 게임 창 방식을 쓰세요.");
+      : "두 번째 화면 송출 응답이 없습니다. 위 자동 연결을 쓰세요.");
     $("castFallback").scrollIntoView({block:"nearest"});
   },10000);
   request.start().then(function(conn){
@@ -7486,7 +7414,7 @@ function startCast(method){
     if (name==="NotFoundError"){
       reason= method==="wifi"
         ? "송출할 기기를 찾지 못했습니다. LG TV 전원이 켜져 있고 폰과 같은 WiFi인지, Google Cast 지원 연식(2024년형부터 내장, 2023년형 C3/G3는 펌웨어 업데이트, 2022년형 이전 미지원)인지 확인하세요. 위 1순위 Smart View 미러링도 쓸 수 있습니다."
-        : "HDMI 두 번째 화면을 찾지 못했습니다. DeX 환경에서는 위 수신 버튼 방식을 쓰세요.";
+        : "HDMI 두 번째 화면을 찾지 못했습니다. 위 자동 연결을 쓰세요.";
     } else if (name==="NotAllowedError"||name==="AbortError"){
       reason="기기 선택이 취소됐거나 허용되지 않았습니다. 다시 시도하거나 아래 방법을 쓰세요.";
     } else if (name==="NotSupportedError"){
@@ -7510,7 +7438,7 @@ function startCast(method){
           "다시 검색",false);
       }
     }
-    if (method==="wired") setDexSyncStatus("⚠️ 두 번째 화면 송출에 실패했습니다"+(name?" ("+name+")":"")+". 위 <b>DeX 수신 버튼 방식</b>을 쓰세요.");
+    if (method==="wired") setDexSyncStatus("⚠️ 두 번째 화면 송출에 실패했습니다"+(name?" ("+name+")":"")+". 위 <b>자동 연결</b>을 쓰세요.");
     showCastFallback(method,reason);
     $("castFallback").scrollIntoView({block:"nearest"});
   });
@@ -7559,11 +7487,463 @@ function enterTvOnly(){
 function exitTvOnly(){
   exitImmersive();
 }
+/* ================= TV 자동 연결 (WebRTC 데이터 채널) =================
+   창 복제·DeX 이동·코드 입력 없이 연결한다.
+   1) 폰 Chrome에서 주소를 열면 송신이 자동 대기한다 (고정 ID 선점).
+   2) DeX·TV 브라우저(아무 브라우저)에서 같은 주소를 열고
+      '이 화면을 TV 수신 화면으로'를 한 번 누르면 수신이 고정 ID로 접속한다.
+   3) 자동 연결 🟢. 끊기면 양쪽 다 자동으로 다시 시도한다.
+   시그널링은 PeerJS 공개 브로커, 상태 전송은 WebRTC 데이터 채널(약 30fps).
+   카메라 영상은 전송하지 않는다 — buildViewState()의 게임 상태만 보낸다.
+   ICE 서버(STUN/TURN)를 쓰지 않아 host 후보만 교환하므로, 연결은 같은
+   네트워크(같은 기기 DeX, 같은 WiFi의 TV) 안에서만 성립한다. 고정 ID를
+   알아도 인터넷 너머에서는 접속할 수 없고, 수신 연결은 1개만 받는다.
+   처음 연결하는 수신 기기는 폰에서 한 번 '허용'을 눌러야 상태 전송이
+   시작되고, 승인된 기기 ID는 기억해 다음부터 자동 연결된다.
+   같은 Chrome 창끼리는 기존 BroadcastChannel 동기화도 보조로 유지한다.
+   공유 링크·앱 안 화면(EMBEDDED_VIEW)에서는 송신 대기를 자동 시작하지
+   않는다 — 폰 Chrome 송신 대기를 가로채지 않기 위해서다. */
+var TV_PEER_ID="picstory-motion-penguin-tv-7f3a9c2e-v13";
+var RTC_PEER_OPTIONS={debug:0,config:{iceServers:[]}};  /* 같은 네트워크 전용 */
+var peerLibPromise=null;
+function loadPeerLib(){
+  if (window.Peer) return Promise.resolve(window.Peer);
+  if (peerLibPromise) return peerLibPromise;
+  var urls=[
+    "https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js",
+    "https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"
+  ];
+  function tryUrl(i){
+    if (i>=urls.length) return Promise.reject(new Error("peerjs-load-failed"));
+    return new Promise(function(resolve,reject){
+      var sc=document.createElement("script");
+      var done=false;
+      var timer=setTimeout(function(){ finish(new Error("timeout")); },10000);
+      function finish(err){
+        if (done) return; done=true; clearTimeout(timer);
+        if (!err && window.Peer) resolve(window.Peer);
+        else reject(err||new Error("no-peer"));
+      }
+      sc.onload=function(){ finish(null); };
+      sc.onerror=function(){ finish(new Error("load-error")); };
+      sc.src=urls[i];
+      document.head.appendChild(sc);
+    }).catch(function(){ return tryUrl(i+1); });
+  }
+  peerLibPromise=tryUrl(0).catch(function(err){
+    peerLibPromise=null;   /* 다음 재시도에서 다시 내려받는다 */
+    throw err;
+  });
+  return peerLibPromise;
+}
+function rtcSupported(){
+  return !!(window.RTCPeerConnection && window.WebSocket);
+}
+/* ----- 송신 (폰) ----- */
+var rtcSenderState="off", rtcSenderPeer=null, rtcSenderConns=[];
+var rtcSenderRetryTimer=null, rtcSenderGen=0, rtcSenderAttempts=0;
+var rtcSenderWasConnected=false, lastRtcSendAt=0, rtcHeartbeatTimer=null;
+var TV_APPROVED_KEY="motion-game-tv-approved-v1";
+var rtcPendingConn=null, rtcPendingTimer=null, rtcDeniedPeers={};
+function loadApprovedPeers(){
+  try{
+    var v=JSON.parse(localStorage.getItem(TV_APPROVED_KEY)||"[]");
+    return Array.isArray(v)?v:[];
+  }catch(e){ return []; }
+}
+function rememberApprovedPeer(id){
+  try{
+    var list=loadApprovedPeers();
+    if (list.indexOf(id)===-1) list.push(id);
+    localStorage.setItem(TV_APPROVED_KEY,JSON.stringify(list.slice(-8)));
+  }catch(e){}
+}
+function rtcOpenConns(){
+  return rtcSenderConns.filter(function(c){ return c.open&&c._tvApproved; });
+}
+function hideTvApprove(){
+  var el=$("tvApprove"); if (el) el.hidden=true;
+  if (rtcPendingTimer){ clearTimeout(rtcPendingTimer); rtcPendingTimer=null; }
+  rtcPendingConn=null;
+}
+function approvePendingConn(){
+  var conn=rtcPendingConn;
+  hideTvApprove();
+  if (!conn||!conn.open) return;
+  conn._tvApproved=true;
+  rememberApprovedPeer(conn.peer);
+  refreshTvLinkStatus();
+  if (!rtcSenderWasConnected){
+    rtcSenderWasConnected=true;
+    setMsg("📺 TV와 자동 연결됐습니다. TV에는 <b>게임 화면만</b> 나가고, 폰에서는 모션 상태와 버튼을 그대로 체크·조작할 수 있습니다.");
+  }
+  sendRtcState(performance.now(),true);
+}
+function denyPendingConn(){
+  var conn=rtcPendingConn;
+  hideTvApprove();
+  if (!conn) return;
+  rtcDeniedPeers[conn.peer]=true;
+  try{ conn.send(JSON.stringify({type:"denied"})); }catch(e){}
+  setTimeout(function(){ try{ conn.close(); }catch(e){} },300);
+  refreshTvLinkStatus();
+}
+function refreshTvLinkStatus(){
+  if (typeof rtcSenderState==="undefined") return;
+  var statusEl=$("dexSyncStatus"), labelEl=$("castStateLabel");
+  if (!statusEl||!labelEl) return;
+  var rtcCount=rtcOpenConns().length;
+  var connected=rtcCount>0||dexReceiverConnected;
+  if (!castConnection){
+    $("previewLabel").classList.toggle("live",connected);
+    labelEl.textContent=
+      rtcCount>0 ? "🟢 TV 연결됨" :
+      dexReceiverConnected ? "🟢 TV 연결됨 (같은 Chrome)" :
+      rtcSenderState==="waiting" ? "TV 수신 대기 중" :
+      (rtcSenderState==="claiming"||rtcSenderState==="loading") ? "TV 연결 준비 중" :
+      rtcSenderState==="taken" ? "다른 화면이 송신 대기 중" :
+      rtcSenderState==="retry" ? "TV 재연결 중" : "TV 미연결";
+    var btn=$("castBtn");
+    btn.classList.toggle("casting",connected);
+    btn.textContent=connected?"📺 TV 송출 중":"📺 TV로 송출";
+    $("castStopBtn").hidden=!(rtcCount>0);
+  }
+  if (castConnection) return;
+  if (rtcPendingConn){
+    statusEl.innerHTML="📺 <b>TV 연결 요청이 왔습니다.</b> 화면 아래 배너에서 <b>‘허용’</b>을 눌러주세요. 처음 한 번만 묻고 다음부터는 자동 연결됩니다.";
+  } else if (rtcCount>0){
+    statusEl.innerHTML="🟢 <b>TV와 연결됐습니다.</b> TV에는 게임 화면만 나가고, 폰은 개발자 화면 그대로입니다. 이 창을 닫고 플레이하세요.";
+  } else if (dexReceiverConnected){
+    statusEl.innerHTML="🟢 <b>TV 수신 화면과 연결됐습니다</b> (같은 Chrome). TV에는 게임 화면만 나가고, 폰은 개발자 화면 그대로입니다. 이 창을 닫고 플레이하세요.";
+  } else if (rtcSenderState==="waiting"){
+    statusEl.innerHTML="📡 <b>TV 수신 대기 중</b> — DeX 또는 TV 브라우저에서 같은 주소를 열고 <b>‘이 화면을 TV 수신 화면으로’</b>를 한 번 누르면 자동으로 연결됩니다. 창 복제·이동·코드 입력은 필요 없습니다. TV 브라우저로 볼 때는 폰과 <b>같은 WiFi</b>여야 합니다.";
+  } else if (rtcSenderState==="loading"||rtcSenderState==="claiming"){
+    statusEl.innerHTML="📡 TV 자동 연결을 준비하는 중입니다…";
+  } else if (rtcSenderState==="taken"){
+    statusEl.innerHTML="⏳ <b>다른 화면이 송신 대기 중입니다.</b> 그 화면(DeX·TV 쪽)에서 수신 버튼을 누르거나 그 창을 닫으면, 이 화면이 자동으로 송신 대기를 이어받습니다.";
+  } else if (rtcSenderState==="retry"){
+    statusEl.innerHTML="🔴 자동 연결이 끊겨 <b>다시 시도 중입니다</b>… 인터넷 연결을 확인하세요. 연결되면 자동으로 🟢로 바뀝니다.";
+  } else if (rtcSenderState==="unsupported"){
+    statusEl.innerHTML="⚠️ 이 브라우저는 자동 연결(WebRTC)을 지원하지 않습니다. 같은 Chrome의 다른 창·탭에서 같은 주소를 열어 수신 버튼을 누르면 기존 방식으로 동기화됩니다.";
+  } else if (EMBEDDED_VIEW){
+    statusEl.innerHTML=IN_APP_VIEW?APP_VIEW_GUIDE:
+      "ℹ️ <b>이 화면(공유 링크)에서는 송신 대기를 자동으로 시작하지 않습니다.</b> 폰 <b>Chrome</b>에서 게임 주소를 열면 송신 대기가 자동 시작됩니다. 이 화면을 TV 수신 화면으로 쓰는 것은 위 버튼으로 가능합니다.";
+  } else {
+    statusEl.innerHTML="📡 TV 자동 연결이 꺼져 있습니다. 아래 <b>‘연결 다시 시도’</b>를 누르세요.";
+  }
+}
+function scheduleSenderRetry(delay,state){
+  if (rtcSenderRetryTimer) clearTimeout(rtcSenderRetryTimer);
+  rtcSenderState=state||"retry";
+  refreshTvLinkStatus();
+  rtcSenderRetryTimer=setTimeout(function(){
+    rtcSenderRetryTimer=null;
+    if (!receiverActive) startRtcSender();
+  },delay);
+}
+function setupSenderConn(conn){
+  if (rtcSenderConns.length>=1){ try{ conn.close(); }catch(e){} return; }  /* 수신 1개만 */
+  rtcSenderConns.push(conn);
+  conn.on("open",function(){
+    if (rtcDeniedPeers[conn.peer]){
+      try{ conn.send(JSON.stringify({type:"denied"})); }catch(e){}
+      setTimeout(function(){ try{ conn.close(); }catch(e){} },300);
+      return;
+    }
+    if (loadApprovedPeers().indexOf(conn.peer)!==-1){
+      conn._tvApproved=true;   /* 승인된 기기: 자동 연결 */
+      refreshTvLinkStatus();
+      if (!rtcSenderWasConnected){
+        rtcSenderWasConnected=true;
+        setMsg("📺 TV와 자동 연결됐습니다. TV에는 <b>게임 화면만</b> 나가고, 폰에서는 모션 상태와 버튼을 그대로 체크·조작할 수 있습니다.");
+      }
+      sendRtcState(performance.now(),true);
+      return;
+    }
+    /* 처음 보는 기기: 폰에서 한 번 허용해야 상태 전송 시작 */
+    rtcPendingConn=conn;
+    try{ conn.send(JSON.stringify({type:"pending-approval"})); }catch(e){}
+    var el=$("tvApprove"); if (el) el.hidden=false;
+    if (rtcPendingTimer) clearTimeout(rtcPendingTimer);
+    rtcPendingTimer=setTimeout(denyPendingConn,60000);
+    refreshTvLinkStatus();
+  });
+  conn.on("data",function(){ /* 수신 쪽 hello 등 — 무시 */ });
+  function drop(){
+    rtcSenderConns=rtcSenderConns.filter(function(c){ return c!==conn; });
+    if (rtcPendingConn===conn) hideTvApprove();
+    if (!rtcOpenConns().length) rtcSenderWasConnected=false;
+    refreshTvLinkStatus();
+  }
+  conn.on("close",drop);
+  conn.on("error",drop);
+}
+function claimSenderPeer(){
+  var gen=rtcSenderGen;
+  rtcSenderState="claiming"; refreshTvLinkStatus();
+  var peer;
+  try{ peer=new window.Peer(TV_PEER_ID,RTC_PEER_OPTIONS); }
+  catch(e){ scheduleSenderRetry(5000,"retry"); return; }
+  rtcSenderPeer=peer;
+  peer.on("open",function(){
+    if (gen!==rtcSenderGen) return;
+    rtcSenderAttempts=0;
+    rtcSenderState="waiting"; refreshTvLinkStatus();
+  });
+  peer.on("connection",function(conn){
+    if (gen!==rtcSenderGen){ try{ conn.close(); }catch(e){} return; }
+    setupSenderConn(conn);
+  });
+  peer.on("disconnected",function(){
+    if (gen!==rtcSenderGen) return;
+    rtcSenderState="retry"; refreshTvLinkStatus();
+    try{ peer.reconnect(); }catch(e){}
+  });
+  peer.on("error",function(err){
+    if (gen!==rtcSenderGen) return;
+    var type=err&&err.type?err.type:"";
+    if (type==="browser-incompatible"){
+      rtcSenderState="unsupported"; refreshTvLinkStatus(); return;
+    }
+    try{ peer.destroy(); }catch(e){}
+    if (rtcSenderPeer===peer) rtcSenderPeer=null;
+    rtcSenderConns=[];
+    if (type==="unavailable-id"){
+      /* 다른 화면이 먼저 대기 중 — 그쪽이 수신으로 바뀌거나 닫히면 이어받는다 */
+      scheduleSenderRetry(5000,"taken");
+    } else {
+      rtcSenderAttempts++;
+      scheduleSenderRetry(Math.min(3000+rtcSenderAttempts*1000,10000),"retry");
+    }
+  });
+  peer.on("close",function(){
+    if (gen!==rtcSenderGen) return;
+    if (rtcSenderPeer===peer) rtcSenderPeer=null;
+  });
+}
+function startRtcSender(){
+  if (receiverActive||rtcSenderPeer||rtcSenderRetryTimer) return;
+  if (rtcSenderState==="loading"||rtcSenderState==="claiming") return;
+  if (!rtcSupported()){
+    rtcSenderState="unsupported"; refreshTvLinkStatus(); return;
+  }
+  rtcSenderState="loading"; refreshTvLinkStatus();
+  var gen=rtcSenderGen;
+  loadPeerLib().then(function(){
+    if (gen!==rtcSenderGen||receiverActive) return;
+    claimSenderPeer();
+  }).catch(function(){
+    if (gen!==rtcSenderGen||receiverActive) return;
+    rtcSenderAttempts++;
+    scheduleSenderRetry(Math.min(4000+rtcSenderAttempts*1000,12000),"retry");
+  });
+  if (!rtcHeartbeatTimer){
+    /* rAF가 멈춘 동안(탭 전환 등)에도 연결 표시가 유지되게 1초 하트비트 */
+    rtcHeartbeatTimer=setInterval(function(){
+      if (rtcOpenConns().length&&performance.now()-lastRtcSendAt>900)
+        sendRtcState(performance.now(),true);
+    },1000);
+  }
+}
+function stopRtcSender(){
+  rtcSenderGen++;
+  hideTvApprove();
+  if (rtcSenderRetryTimer){ clearTimeout(rtcSenderRetryTimer); rtcSenderRetryTimer=null; }
+  rtcSenderConns.forEach(function(c){ try{ c.close(); }catch(e){} });
+  rtcSenderConns=[];
+  if (rtcSenderPeer){ try{ rtcSenderPeer.destroy(); }catch(e){} rtcSenderPeer=null; }
+  rtcSenderState="off"; rtcSenderWasConnected=false;
+}
+function sendRtcState(now,force){
+  if (receiverActive) return;
+  var conns=rtcOpenConns();
+  if (!conns.length) return;
+  if (!force&&now-lastRtcSendAt<33) return;   /* 약 30fps */
+  lastRtcSendAt=now;
+  var payload;
+  try{ payload=JSON.stringify(buildViewState()); }catch(e){ return; }
+  conns.forEach(function(conn){
+    var dc=conn.dataChannel;
+    if (dc&&dc.bufferedAmount>262144) return;   /* 밀린 프레임은 버리고 최신만 */
+    try{ conn.send(payload); }catch(e){}
+  });
+}
+/* ----- 수신 (DeX · TV 브라우저) ----- */
+var rtcReceiverState="off", rtcReceiverPeer=null, rtcReceiverConn=null;
+var rtcReceiverRetryTimer=null, rtcReceiverGen=0, rtcReceiverAttempts=0;
+var rtcReceiverConnOpen=false, rtcReceiverConnectTimer=null;
+var rtcReceiverPendingApproval=false, rtcReceiverDenied=false;
+var TV_RECEIVER_ID_KEY="motion-game-tv-receiver-id-v1";
+var rtcReceiverUsePersistentId=true;
+function receiverPeerId(){
+  try{
+    var id=localStorage.getItem(TV_RECEIVER_ID_KEY);
+    if (!id){
+      id="picstory-tv-rx-"+Math.random().toString(36).slice(2,12);
+      localStorage.setItem(TV_RECEIVER_ID_KEY,id);
+    }
+    return id;
+  }catch(e){ return null; }
+}
+function scheduleReceiverRetry(delay){
+  if (rtcReceiverDenied) return;
+  if (rtcReceiverRetryTimer) clearTimeout(rtcReceiverRetryTimer);
+  if (rtcReceiverState!=="connected") rtcReceiverState="retry";
+  rtcReceiverRetryTimer=setTimeout(function(){
+    rtcReceiverRetryTimer=null;
+    if (!receiverActive) return;
+    if (rtcReceiverPeer&&!rtcReceiverPeer.destroyed) connectToSender();
+    else startRtcReceiver();
+  },delay);
+}
+function connectToSender(){
+  if (!receiverActive||!rtcReceiverPeer||rtcReceiverPeer.destroyed) return;
+  if (rtcReceiverConnOpen) return;
+  var gen=rtcReceiverGen;
+  rtcReceiverAttempts++;
+  rtcReceiverState="connecting";
+  var conn;
+  try{ conn=rtcReceiverPeer.connect(TV_PEER_ID,{reliable:true}); }
+  catch(e){ scheduleReceiverRetry(2500); return; }
+  rtcReceiverConn=conn; rtcReceiverConnOpen=false;
+  if (rtcReceiverConnectTimer) clearTimeout(rtcReceiverConnectTimer);
+  rtcReceiverConnectTimer=setTimeout(function(){
+    if (gen!==rtcReceiverGen||rtcReceiverConnOpen) return;
+    try{ conn.close(); }catch(e){}
+    if (rtcReceiverConn===conn) rtcReceiverConn=null;
+    scheduleReceiverRetry(1500);
+  },7000);
+  conn.on("open",function(){
+    if (gen!==rtcReceiverGen) return;
+    rtcReceiverConnOpen=true;
+    rtcReceiverState="connected";
+    rtcReceiverAttempts=0;
+    tvConnected=true; tvLastAckAt=performance.now();
+    try{ conn.send(JSON.stringify({type:"hello",at:Date.now()})); }catch(e){}
+  });
+  conn.on("data",function(data){
+    if (gen!==rtcReceiverGen) return;
+    var msg=data;
+    try{ if (typeof data==="string") msg=JSON.parse(data); }catch(e){ return; }
+    if (msg&&msg.type==="pending-approval"){
+      rtcReceiverPendingApproval=true; tvLastAckAt=performance.now(); return;
+    }
+    if (msg&&msg.type==="denied"){
+      rtcReceiverDenied=true; rtcReceiverPendingApproval=false;
+      tvConnected=false; return;
+    }
+    rtcReceiverPendingApproval=false;
+    receiveTvState(msg);
+  });
+  function drop(){
+    if (gen!==rtcReceiverGen) return;
+    if (rtcReceiverConn===conn) rtcReceiverConn=null;
+    rtcReceiverConnOpen=false;
+    tvConnected=false;
+    scheduleReceiverRetry(2000);
+  }
+  conn.on("close",drop);
+  conn.on("error",drop);
+}
+function startRtcReceiver(){
+  if (!receiverActive||rtcReceiverPeer||rtcReceiverRetryTimer) return;
+  if (rtcReceiverState==="loading") return;
+  if (!rtcSupported()){
+    rtcReceiverState="unsupported"; return;
+  }
+  rtcReceiverState="loading";
+  var gen=rtcReceiverGen;
+  loadPeerLib().then(function(){
+    if (gen!==rtcReceiverGen||!receiverActive) return;
+    var peer;
+    var persistentId=rtcReceiverUsePersistentId?receiverPeerId():null;
+    try{
+      peer=persistentId?new window.Peer(persistentId,RTC_PEER_OPTIONS)
+                       :new window.Peer(RTC_PEER_OPTIONS);
+    }
+    catch(e){ rtcReceiverState="retry"; scheduleReceiverRetry(3000); return; }
+    rtcReceiverPeer=peer;
+    peer.on("open",function(){
+      if (gen!==rtcReceiverGen) return;
+      connectToSender();
+    });
+    peer.on("disconnected",function(){
+      if (gen!==rtcReceiverGen) return;
+      try{ peer.reconnect(); }catch(e){}
+      if (!rtcReceiverConnOpen) scheduleReceiverRetry(2500);
+    });
+    peer.on("error",function(err){
+      if (gen!==rtcReceiverGen) return;
+      var type=err&&err.type?err.type:"";
+      if (type==="browser-incompatible"){
+        rtcReceiverState="unsupported"; return;
+      }
+      if (type==="unavailable-id"&&rtcReceiverUsePersistentId){
+        /* 같은 기기의 다른 창이 ID 사용 중 — 임시 ID로 다시 시도 */
+        rtcReceiverUsePersistentId=false;
+        try{ peer.destroy(); }catch(e){}
+        if (rtcReceiverPeer===peer) rtcReceiverPeer=null;
+        rtcReceiverState="retry";
+        scheduleReceiverRetry(800);
+        return;
+      }
+      if (type==="peer-unavailable"){
+        /* 폰 송신이 아직 대기 중이 아님 — 자동으로 다시 시도 */
+        if (rtcReceiverConn){ try{ rtcReceiverConn.close(); }catch(e){} rtcReceiverConn=null; }
+        rtcReceiverConnOpen=false;
+        scheduleReceiverRetry(2500);
+        return;
+      }
+      try{ peer.destroy(); }catch(e){}
+      if (rtcReceiverPeer===peer) rtcReceiverPeer=null;
+      rtcReceiverConn=null; rtcReceiverConnOpen=false;
+      rtcReceiverState="retry";
+      scheduleReceiverRetry(3000);
+    });
+    peer.on("close",function(){
+      if (gen!==rtcReceiverGen) return;
+      if (rtcReceiverPeer===peer) rtcReceiverPeer=null;
+    });
+  }).catch(function(){
+    if (gen!==rtcReceiverGen||!receiverActive) return;
+    rtcReceiverState="retry";
+    scheduleReceiverRetry(4000);
+  });
+}
+function stopRtcReceiver(){
+  rtcReceiverGen++;
+  if (rtcReceiverRetryTimer){ clearTimeout(rtcReceiverRetryTimer); rtcReceiverRetryTimer=null; }
+  if (rtcReceiverConnectTimer){ clearTimeout(rtcReceiverConnectTimer); rtcReceiverConnectTimer=null; }
+  if (rtcReceiverConn){ try{ rtcReceiverConn.close(); }catch(e){} rtcReceiverConn=null; }
+  if (rtcReceiverPeer){ try{ rtcReceiverPeer.destroy(); }catch(e){} rtcReceiverPeer=null; }
+  rtcReceiverState="off"; rtcReceiverConnOpen=false; rtcReceiverAttempts=0;
+  rtcReceiverPendingApproval=false; rtcReceiverDenied=false;
+}
+function disconnectTvLink(){
+  stopRtcSender();
+  refreshTvLinkStatus();
+  setMsg("TV 자동 연결을 끊었습니다. 다시 연결하려면 <b>‘TV로 송출’ → TV 자동 연결 → 연결 다시 시도</b>를 누르세요.");
+}
+function retryTvLink(){
+  if (receiverActive){
+    stopRtcReceiver();
+    tvEverConnected=false; tvConnUiState="";
+    startRtcReceiver();
+    setDexSyncStatus("📡 폰과 다시 연결하는 중입니다…");
+    return;
+  }
+  ensureDexChannel();
+  dexSyncEnabled=true; dexEnabledAt=Date.now();
+  stopRtcSender();
+  startRtcSender();
+}
 var senderUiReady=false;
 function initSenderUI(){
   if (senderUiReady) return;
   senderUiReady=true;
   $("castBtn").addEventListener("click",openCastModal);
+  $("tvApproveYes").addEventListener("click",approvePendingConn);
+  $("tvApproveNo").addEventListener("click",denyPendingConn);
   $("receiverTopBtn").addEventListener("click",enterReceiverMode);
   $("dexReceiverBtn").addEventListener("click",enterReceiverMode);
   $("castCloseBtn").addEventListener("click",closeCastModal);
@@ -7587,14 +7967,15 @@ function initSenderUI(){
     else startCast("wifi");
   });
   $("castWiredBtn").addEventListener("click",showWiredPaths);
-  $("dexOpenBtn").addEventListener("click",openDexReceiver);
-  $("dexDetectBtn").addEventListener("click",detectDexScreens);
+  $("dexOpenBtn").addEventListener("click",retryTvLink);
   $("dexPresentBtn").addEventListener("click",function(){ startCast("wired"); });
   $("dexTvOnlyBtn").addEventListener("click",enterTvOnly);
   $("dexAppTvOnlyBtn").addEventListener("click",enterTvOnly);
   applyDexEnvUI();
   ensureDexChannel();
-  $("castStopBtn").addEventListener("click",disconnectCast);
+  $("castStopBtn").addEventListener("click",function(){
+    if (castConnection) disconnectCast(); else disconnectTvLink();
+  });
   $("castDisconnectBtn").addEventListener("click",disconnectCast);
   $("tvOnlyBtn").addEventListener("click",enterTvOnly);
   $("castModal").addEventListener("click",function(e){
@@ -7608,6 +7989,9 @@ function initSenderUI(){
   });
 }
 if (!TV_MODE) initSenderUI();
+if (TV_MODE) startRtcReceiver();
+else if (!EMBEDDED_VIEW) startRtcSender();
+refreshTvLinkStatus();
 
 /* ================= 메인 루프 =================
    게임 로직은 1/60초 고정 스텝으로 돌리고, 실제 경과 시간을 누적해
@@ -7752,6 +8136,7 @@ function frame(now){
   updateTexts(now);
   sendCastState(now,false);
   sendDexState(now,false);
+  sendRtcState(now,false);
   maybeRunInference(now);
 }
 applyThemeTexts(true);
@@ -7782,7 +8167,19 @@ window.__motionGame={game:game,state:state,input:input,
     busy:poseWorkerBusy, workerFailed:workerFailed,
     renderFps:state.renderFps, poseFps:state.fps,
     demoHazardCount:demoHazardCount, demoTargetX:demoTargetX }; },
-  OBSTACLE_SPEC:OBSTACLE_SPEC};
+  OBSTACLE_SPEC:OBSTACLE_SPEC,
+  tvLink:function(){ return {
+    senderState:rtcSenderState, receiverState:rtcReceiverState,
+    senderConns:rtcOpenConns().length, receiverAttempts:rtcReceiverAttempts,
+    receiverOpen:rtcReceiverConnOpen, peerId:TV_PEER_ID,
+    pendingApproval:!!rtcPendingConn,
+    receiverPendingApproval:rtcReceiverPendingApproval,
+    receiverDenied:rtcReceiverDenied,
+    queuedFrames:tvFrameQueue.length }; },
+  startTvSender:startRtcSender, stopTvSender:stopRtcSender,
+  startTvReceiver:startRtcReceiver, retryTvLink:retryTvLink,
+  loadPeerLib:loadPeerLib, enterReceiverMode:enterReceiverMode,
+  exitReceiverMode:exitReceiverMode};
 requestAnimationFrame(frame);
 </script>
 </body>
