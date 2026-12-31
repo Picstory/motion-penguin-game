@@ -97,14 +97,14 @@
   .hud{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:12px;align-items:flex-start;pointer-events:none;z-index:4}
   .hud .score{
     background:rgba(6,12,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:16px;
-    padding:8px 18px 10px;backdrop-filter:blur(4px);
+    padding:8px 18px 10px;
   }
   .hud .score .k{font-size:12px;color:var(--accent);font-weight:900;letter-spacing:.14em}
   .hud .score .num{font-size:clamp(30px,4.6vw,50px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
   .hud .stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
   .hud .stat{
     background:rgba(6,12,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:14px;
-    padding:8px 14px;text-align:center;min-width:92px;backdrop-filter:blur(4px);
+    padding:8px 14px;text-align:center;min-width:92px;
   }
   .hud .stat .v{font-size:clamp(20px,2.6vw,30px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
   .hud .stat .k{font-size:11px;color:var(--muted);font-weight:900;letter-spacing:.12em}
@@ -114,7 +114,7 @@
   .speedbox{
     position:absolute;left:16px;bottom:14px;z-index:4;pointer-events:none;
     background:rgba(6,12,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:16px;
-    padding:8px 16px 11px;backdrop-filter:blur(4px);
+    padding:8px 16px 11px;
   }
   .speedbox .k{font-size:11px;color:var(--muted);font-weight:900;letter-spacing:.14em}
   .speedbox .num{font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
@@ -127,7 +127,7 @@
     position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;pointer-events:none;
     display:flex;align-items:center;gap:10px;
     background:rgba(6,12,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:999px;
-    padding:8px 16px;backdrop-filter:blur(4px);
+    padding:8px 16px;
   }
   .lateral .arrow{font-size:22px;font-weight:900;color:#475569;transition:color .08s,transform .08s}
   .lateral .arrow.on{color:var(--accent);transform:scale(1.35)}
@@ -744,7 +744,7 @@
   #tvGame{position:absolute;inset:0;width:100%;height:100%;display:block}
   .tv-waiting{position:absolute;left:50%;top:8%;transform:translateX(-50%);z-index:8;text-align:center;
     background:rgba(6,12,24,.78);border:1px solid rgba(255,255,255,.22);border-radius:22px;
-    padding:22px 36px;backdrop-filter:blur(4px);max-width:92%}
+    padding:22px 36px;max-width:92%}
   .tv-waiting[hidden]{display:none}
   .tv-waiting .t{font-size:clamp(30px,5vw,54px);font-weight:900;color:#fff}
   .tv-waiting .d{margin-top:8px;font-size:clamp(16px,2.4vw,24px);font-weight:800;color:#dbeafe;line-height:1.55}
@@ -953,10 +953,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-9<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-10<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-9</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-10</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -1210,6 +1210,7 @@
         <button class="tbtn primary" id="camBtn">카메라 켜기</button>
         <button class="tbtn" id="facingBtn">전면 카메라로 전환</button>
         <button class="tbtn" id="retryModelBtn">모델 다시 불러오기</button>
+        <button class="tbtn" id="modelQualityBtn" aria-pressed="false">모델: 빠름(lite)</button>
         <button class="tbtn" id="demoBtn" aria-pressed="false">데모 모드 (카메라 없이 테스트)</button>
       </div>
       <p class="desc" id="camHelp" style="margin-top:14px;margin-bottom:0"></p>
@@ -1248,13 +1249,13 @@
       <p class="desc">인식이 둔하거나 과하게 반응하면 여기서 맞춰보세요. 조정값은 즉시 반영됩니다.</p>
       <div class="slider-group">↔️ 좌우 이동</div>
       <div class="slider-row">
-        <label>좌우 민감도 <output id="latSensOut">2.20×</output></label>
-        <input type="range" id="latSens" min="0.4" max="3.5" step="0.05" value="2.2">
-        <div class="hint">몸을 옮긴 거리에 비해 캐릭터가 얼마나 멀리 움직이는지입니다.</div>
+        <label>좌우 민감도 <output id="latSensOut">1.00×</output></label>
+        <input type="range" id="latSens" min="0.4" max="3.5" step="0.05" value="1">
+        <div class="hint">기본값에서는 어깨너비만큼 몸을 옮기면 길 가장자리까지 갑니다. 기울이기만 하면 중앙 부근에서만 움직입니다.</div>
       </div>
       <div class="slider-row">
-        <label>데드존 <output id="deadzoneOut">0.05</output></label>
-        <input type="range" id="deadzone" min="0" max="0.4" step="0.01" value="0.05">
+        <label>데드존 <output id="deadzoneOut">0.08</output></label>
+        <input type="range" id="deadzone" min="0" max="0.4" step="0.01" value="0.08">
         <div class="hint">중앙 부근의 작은 흔들림을 무시하는 범위입니다. 캐릭터가 자꾸 떨리면 올려보세요.</div>
       </div>
       <div class="slider-group">⬆️ 점프</div>
@@ -1298,7 +1299,9 @@
         <canvas id="graphHipY" width="900" height="92"></canvas>
       </div>
       <div class="debug-nums">
-        <div class="d"><div class="v" id="dbgFps">—</div><div class="k">인식 FPS</div></div>
+        <div class="d"><div class="v" id="dbgFps">—</div><div class="k">포즈 인식 FPS</div></div>
+        <div class="d"><div class="v" id="dbgRenderFps">—</div><div class="k">게임 렌더 FPS</div></div>
+        <div class="d"><div class="v" id="dbgFrameMs">—</div><div class="k">프레임 시간 (ms)</div></div>
         <div class="d"><div class="v" id="dbgConf">—</div><div class="k">인식 신뢰도</div></div>
         <div class="d"><div class="v" id="dbgLateral">0.00</div><div class="k">좌우 입력값 (-1~1)</div></div>
         <div class="d"><div class="v" id="dbgZone">중앙</div><div class="k">좌/중/우 판정</div></div>
@@ -1636,14 +1639,14 @@ var state = {
   facing: "environment",
   speed: 0,               // 몸 달리기 속도 m/s
   distance: 0, elapsed: 0, steps: 0,
-  landmarks: null, confidence: 0, fps: 0, lastPoseAt: 0,
+  landmarks: null, confidence: 0, fps: 0, renderFps: 0, frameMs: 0, lastPoseAt: 0,
   wakeLock: null
 };
-var tuning = { sens:1, kneeW:1, armW:1, decay:0.9, latSens:2.2, deadzone:0.05, jumpSens:1 };
+var tuning = { sens:1, kneeW:1, armW:1, decay:0.9, latSens:1.0, deadzone:0.08, jumpSens:1 };
 var metrics = {
   kneeLift:0, armHz:0, cadence:0,
   leftHand:null, rightHand:null, leftHandSpeed:0, rightHandSpeed:0,
-  hipOffset:0, hipUpVel:0, ankUpVel:0, wristSep:0,
+  hipOffset:0, hipUpVel:0, ankUpVel:0, wristSep:0, jumpCandidate:false,
   kneeContrib:0, armContrib:0, bounceContrib:0, activity:0,
   legConf:0, upperConf:0, kneeAmp:0, armAmp:0, bounceAmp:0, tilt:0,
   joints:{face:0,hand:0,elbow:0,waist:0,knee:0,foot:0}
@@ -1780,11 +1783,18 @@ function setMsg(text, kind){
 var calib = { done:false, hipX:0.5, hipY:0.52, shoulderW:0.16,
               active:false, until:0, samples:[], onDone:null };
 var baselineHipY = null;   // 점프 판정용 골반 높이 기준 (느린 EMA)
+var baselineFootY = {l:null, r:null};  // 양발 지면 높이 기준
+var jumpArmed = true, jumpCandidateAt = 0, jumpCandidateCount = 0;
+function resetJumpBaseline(hipY){
+  baselineHipY = hipY;
+  baselineFootY = {l:null, r:null};
+  jumpArmed = true; jumpCandidateAt = 0; jumpCandidateCount = 0;
+}
 
 function startCalibration(onDone){
   if (state.source === "demo"){
     calib.done = true; calib.hipX = 0.5; calib.hipY = 0.52; calib.shoulderW = 0.16;
-    baselineHipY = 0.52;
+    resetJumpBaseline(0.52);
     $("calibStatus").textContent = "데모 기준값 사용 중";
     $("calibStatus").className = "v wait";
     if (onDone) onDone();
@@ -1826,7 +1836,7 @@ function finishCalibration(){
     s.forEach(function(p){ varX += (p.hipX-mx)*(p.hipX-mx); });
     var sd = Math.sqrt(varX/s.length);
     calib.hipX = mx; calib.hipY = my; calib.shoulderW = clamp(mw, 0.06, 0.45);
-    calib.done = true; baselineHipY = my;
+    calib.done = true; resetJumpBaseline(my);
     $("calibStatus").textContent = "완료 — 골반 중심 x " + mx.toFixed(2) +
       " · 어깨 너비 " + calib.shoulderW.toFixed(2);
     $("calibStatus").className = "v ok";
@@ -2167,6 +2177,7 @@ function renderJumpLog(){
    좌우: 골반 중심 x 오프셋을 어깨 너비로 정규화해 펭귄 x에 비례 매핑
    점프: 골반 상승 속도 + 양 발목 동시 상승 + 양발 높이 비슷할 때만 (달리기와 구분) */
 var samples = [], hipHist = [];
+var lastLateralPoseAt = 0;
 var stepTimes = [], armCrossTimes = [];
 var prevKneeDiffSign = 0, prevWristDiffSign = 0;
 var prevHands = null, prevAngles = null, smoothAngVel = 0;
@@ -2248,32 +2259,44 @@ function processPose(lm, now){
   /* ---- 좌우 이동 ---- */
   var scaleW = clamp(calib.done ? calib.shoulderW : shoulderW, 0.04, 0.45);
   /* 카메라가 사람을 마주 보므로, 플레이어의 왼쪽 이동 = 이미지 x 증가 = 캐릭터 왼쪽(-).
-     어깨너비 1배 이동이면 최대 이동을 넘어서고, 기본 게인(2.2)에서는
-     어깨너비 약 0.5배(한 걸음)만 옮겨도 길 가장자리까지 간다. */
+     기본 게인 1.0에서는 어깨너비 1.0배를 옮겨야 길 가장자리(±1)에 닿는다.
+     데드존 0.08 안의 흔들림은 무시하고, 기울기는 중앙 부근에서만
+     최대 0.12까지 보조한다(기울이기만으로 가장자리까지 가지 않음). */
   var offsetNorm=(calib.hipX-torsoX)/scaleW;
   metrics.hipOffset=offsetNorm;
   var dz=tuning.deadzone, adj=0;
   if (Math.abs(offsetNorm)>dz){
     adj=(Math.abs(offsetNorm)-dz)/(1-dz)*Math.sign(offsetNorm);
   }
-  /* 어깨 기울기 보조 신호: 몸을 기울이기만 해도 조금 따라간다 */
   var tiltRaw=clamp(-(lm[LM.lSh].y-lm[LM.rSh].y)/scaleW,-1,1);
-  metrics.tilt+=(tiltRaw-metrics.tilt)*0.25;
-  input.lateralRaw=clamp(adj*tuning.latSens+metrics.tilt*0.18,-1,1);
-  /* EMA 스무딩: 떨림 제거 + 짧은 시정수로 지연 최소화 */
-  input.lateral += (input.lateralRaw-input.lateral)*0.65;
+  metrics.tilt+=(tiltRaw-metrics.tilt)*0.18;
+  var tiltWeight=clamp(1-Math.abs(adj)/0.45,0,1);
+  input.lateralRaw=clamp(adj*tuning.latSens+metrics.tilt*0.12*tiltWeight,-1,1);
+  /* 시간 기준 지수 이동평균(tau=0.16초) + 최대 이동 속도 2.0/초.
+     포즈 프레임이 튀어도 캐릭터가 길 끝에서 끝으로 순간이동하지 않는다. */
+  var poseDt=lastLateralPoseAt?clamp((now-lastLateralPoseAt)/1000,0.008,0.35):0.033;
+  lastLateralPoseAt=now;
+  var latAlpha=1-Math.exp(-poseDt/0.16);
+  var latDelta=(input.lateralRaw-input.lateral)*latAlpha;
+  input.lateral+=clamp(latDelta,-2.0*poseDt,2.0*poseDt);
+  input.lateral=clamp(input.lateral,-1,1);
   if (Math.abs(input.lateral)<0.01 && input.lateralRaw===0) input.lateral=0;
   input.zone=zoneOf(input.lateral);
 
-  /* ---- 점프 감지 ---- */
+  /* ---- 점프 감지 ----
+     팔만 올리거나 달리기 바운스로는 점프가 되지 않도록, 양발이 동시에
+     지면 기준보다 떠오르고 골반도 함께 상승하는 체공 패턴만 인정한다.
+     약한 신호는 50ms 이상 이어져야 하고, 점프 후에는 착지(기준 복귀)를
+     확인해야 다시 무장되며, 쿨다운은 0.8초다. */
   var lFootY=(lm[LM.lAnk].y+lm[LM.lToe].y)/2, rFootY=(lm[LM.rAnk].y+lm[LM.rToe].y)/2;
   hipHist.push({t:now,hipY:hipY,lAnkY:lFootY,rAnkY:rFootY});
-  while (hipHist.length && now-hipHist[0].t>600) hipHist.shift();
+  while (hipHist.length && now-hipHist[0].t>700) hipHist.shift();
   var old=null;
   for (var i=hipHist.length-2;i>=0;i--){
-    if (now-hipHist[i].t>=120){ old=hipHist[i]; break; }
+    if (now-hipHist[i].t>=140){ old=hipHist[i]; break; }
   }
   if (baselineHipY===null) baselineHipY=hipY;
+  if (baselineFootY.l===null){ baselineFootY.l=lFootY; baselineFootY.r=rFootY; }
   var hipUpVel=0, ankUpVel=0;
   if (old){
     var dtv=(now-old.t)/1000;
@@ -2281,19 +2304,63 @@ function processPose(lm, now){
     var ankL=((old.lAnkY-lFootY)/dtv)/scaleW;
     var ankR=((old.rAnkY-rFootY)/dtv)/scaleW;
     ankUpVel=Math.min(ankL,ankR);                                 // 양발 중 느린 쪽 기준
-    var ankLevel=Math.abs(lFootY-rFootY)/scaleW;    // 양발 높이 차이
+    var ankLevel=Math.abs(lFootY-rFootY)/scaleW;                  // 양발 높이 차이
     var hipAbove=(baselineHipY-hipY)/scaleW;                      // 기준보다 골반이 위
+    var feetAboveL=(baselineFootY.l-lFootY)/scaleW;
+    var feetAboveR=(baselineFootY.r-rFootY)/scaleW;
+    var feetAboveMin=Math.min(feetAboveL,feetAboveR);
+    var hipRise=(old.hipY-hipY)/scaleW;
+    var footRiseMin=Math.min((old.lAnkY-lFootY)/scaleW,(old.rAnkY-rFootY)/scaleW);
+    /* 달리기에서는 한쪽 무릎이 골반 높이까지 올라오지만, 점프 이륙 때는
+       양쪽 다리가 모두 아래로 펴져 있다. */
+    var kneeDrop=(Math.min(lm[LM.lKnee].y,lm[LM.rKnee].y)-hipY)/scaleW;
+    var footVis=Math.min(visOf(lm,LM.lAnk),visOf(lm,LM.rAnk),
+                         visOf(lm,LM.lToe),visOf(lm,LM.rToe));
     var js=tuning.jumpSens;
-    /* 낮은 점프도 인정: 골반+양발 동시 상승이 약해도 되고,
-       다리가 잘려 발목 신호가 약하면 강한 골반 상승+양발 수평으로 인정한다.
-       달리기 바운스는 양발이 번갈아 올라 ankUpVel(느린 쪽)이 음수라 걸러진다. */
-    var jumpA = hipUpVel>0.80/js && ankUpVel>0.45/js &&
-                ankLevel<1.25 && hipAbove>0.06;
-    var jumpB = hipUpVel>1.25/js && hipAbove>0.13 && ankLevel<0.65 &&
-                (ankUpVel>-0.25 || legConf<0.45);
-    if (now-input.lastJumpAt>800 && (jumpA||jumpB)){
-      input.lastJumpAt=now;
-      triggerJump("motion", hipUpVel);
+    if (!jumpArmed){
+      var landed=hipAbove<0.05 && feetAboveMin<0.08 && Math.abs(hipUpVel)<0.60;
+      var driftEscape=now-input.lastJumpAt>1400 && Math.abs(hipUpVel)<0.35;
+      if (landed||driftEscape){
+        jumpArmed=true; jumpCandidateAt=0; jumpCandidateCount=0;
+      }
+    }
+    var jumpNormal=footVis>0.30 && kneeDrop>0.42 && ankLevel<0.55 &&
+      hipUpVel>0.95/js && ankL>0.50/js && ankR>0.50/js && ankUpVel>0.65/js &&
+      hipAbove>0.10/js && feetAboveMin>0.12/js &&
+      hipRise>0.09 && footRiseMin>0.10;
+    var jumpStrong=footVis>0.30 && kneeDrop>0.42 && ankLevel<0.55 &&
+      hipUpVel>1.35/js && ankUpVel>0.95/js &&
+      hipAbove>0.14/js && feetAboveMin>0.16/js &&
+      hipRise>0.13 && footRiseMin>0.13;
+    /* 낮은 포즈 FPS에서는 다음 프레임에 상승 속도가 이미 꺾일 수 있어,
+       후보가 잡힌 뒤 300ms 안에서는 변위(체공 높이)만으로 확정한다. */
+    var jumpContinuation=jumpCandidateAt && now-jumpCandidateAt<=300 &&
+      footVis>0.30 && ankLevel<0.60 && kneeDrop>0.36 &&
+      hipAbove>0.14/js && feetAboveMin>0.16/js &&
+      hipRise>0.10 && footRiseMin>0.12 && hipUpVel>-0.20;
+    metrics.jumpCandidate=!!(jumpArmed&&(jumpNormal||jumpContinuation));
+    if (jumpArmed && now-input.lastJumpAt>800 && (jumpNormal||jumpContinuation)){
+      if (!jumpCandidateAt || now-jumpCandidateAt>350){
+        jumpCandidateAt=now; jumpCandidateCount=1;
+      } else {
+        jumpCandidateCount++;
+      }
+      if (jumpStrong || jumpContinuation ||
+          (jumpCandidateCount>=2 && now-jumpCandidateAt>=50)){
+        input.lastJumpAt=now;
+        jumpArmed=false; jumpCandidateAt=0; jumpCandidateCount=0;
+        metrics.jumpCandidate=false;
+        triggerJump("motion", hipUpVel);
+      }
+    } else if (jumpCandidateAt && now-jumpCandidateAt>350){
+      jumpCandidateAt=0; jumpCandidateCount=0;
+    }
+    /* 기준값은 지상에 있을 때만 천천히 따라간다. 발 기준은 아래쪽(지면)
+       방향으로만 빠르게 적응해 점프 중 기준이 따라 올라가지 않게 한다. */
+    if (jumpArmed && Math.abs(hipUpVel)<0.45 && now-input.lastJumpAt>900){
+      baselineHipY += (hipY-baselineHipY)*0.02;
+      baselineFootY.l += (lFootY-baselineFootY.l)*(lFootY>baselineFootY.l?0.08:0.005);
+      baselineFootY.r += (rFootY-baselineFootY.r)*(rFootY>baselineFootY.r?0.08:0.005);
     }
   }
   metrics.hipUpVel=hipUpVel; metrics.ankUpVel=ankUpVel;
@@ -2301,10 +2368,6 @@ function processPose(lm, now){
                               lm[LM.lWr].y-lm[LM.rWr].y)/scaleW;
   /* O/X는 게임오버 화면에서만 판정 (달리기/점프와 충돌 방지) */
   updateGestureHold(detectArmGesture(lm, scaleW), now);
-  /* 기준 골반 높이는 점프 중이 아닐 때만 천천히 따라감 */
-  if (Math.abs(hipUpVel)<0.5 && now-input.lastJumpAt>900){
-    baselineHipY += (hipY-baselineHipY)*0.02;
-  }
 
   /* ---- 달리기/수영 속도 (기존 로직) ---- */
   function jointAngle(a,b,c){
@@ -2497,8 +2560,9 @@ function demoPose(dt){
    카메라 켜기와 모델 로딩은 완전히 분리한다.
    - 모델이 실패해도 카메라 미리보기는 켜진다 (인식만 안 됨).
    - 카메라가 실패해도 데모 모드/키보드는 그대로 동작한다.
-   - 모델은 jsDelivr → unpkg 순으로 대체 CDN을 자동 재시도하고,
-     모델 파일은 팔다리 정확도가 높은 full을 먼저 쓰고, 실패하면 lite로 폴백한다. */
+   - 모델은 jsDelivr → unpkg 순으로 대체 CDN을 자동 재시도한다.
+   - 기본 모델은 렉을 줄이기 위해 lite(빠름)이고, 패널 버튼으로
+     full(정확)로 바꿀 수 있다. full에서 FPS가 낮으면 lite로 자동 전환한다. */
 var MODEL_SOURCES=[
   {name:"jsDelivr",
    bundle:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
@@ -2508,13 +2572,32 @@ var MODEL_SOURCES=[
    wasm:"https://unpkg.com/@mediapipe/tasks-vision@0.10.14/wasm"}
 ];
 var MODEL_ASSETS=[
-  {name:"full",
-   url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"},
-  {name:"lite",
+  {name:"lite", quality:"lite",
    url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"},
-  {name:"lite(latest)",
+  {name:"full", quality:"full",
+   url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"},
+  {name:"lite(latest)", quality:"lite",
    url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"}
 ];
+var MODEL_QUALITY_KEY="motion-game-model-quality-v1";
+function loadModelQuality(){
+  try{ return localStorage.getItem(MODEL_QUALITY_KEY)==="full"?"full":"lite"; }
+  catch(e){ return "lite"; }
+}
+var selectedModelQuality=loadModelQuality();
+var currentModelAsset="";
+var autoModelSwitched=false, lowModelFpsSeconds=0;
+function modelAssetsInOrder(){
+  var preferred=MODEL_ASSETS.filter(function(a){return a.quality===selectedModelQuality;});
+  var rest=MODEL_ASSETS.filter(function(a){return a.quality!==selectedModelQuality;});
+  return preferred.concat(rest);
+}
+function syncModelQualityUI(){
+  var btn=$("modelQualityBtn"); if (!btn) return;
+  var full=selectedModelQuality==="full";
+  btn.textContent=full?"모델: 정확(full)":"모델: 빠름(lite)";
+  btn.setAttribute("aria-pressed",full?"true":"false");
+}
 var poseLandmarker=null, modelPromise=null, stream=null, lastVideoTime=-1;
 var modelState="idle";           // idle | loading | ready | failed
 var modelSourceLabel="", detectErrorCount=0;
@@ -2632,13 +2715,14 @@ function tryModelSource(source,sourceIdx,attempts){
           throw err;
         })
         .then(function(fileset){
+          var assets=modelAssetsInOrder();
           var assetIdx=0;
           function nextAsset(){
-            if (assetIdx>=MODEL_ASSETS.length){
+            if (assetIdx>=assets.length){
               attempts.lastStage="asset";
               throw attempts.lastError||new Error("모델 파일을 불러오지 못했습니다");
             }
-            var asset=MODEL_ASSETS[assetIdx++];
+            var asset=assets[assetIdx++];
             return tryCreateLandmarker(mod,fileset,asset,source.name,attempts)
               .catch(function(){ return nextAsset(); });
           }
@@ -2650,9 +2734,13 @@ function tryModelSource(source,sourceIdx,attempts){
       return result;
     });
 }
-function loadModel(){
-  if (poseLandmarker) return Promise.resolve(poseLandmarker);
+function loadModel(forceReload){
+  if (poseLandmarker && !forceReload) return Promise.resolve(poseLandmarker);
   if (modelPromise) return modelPromise;
+  if (forceReload && poseLandmarker){
+    try{ if (poseLandmarker.close) poseLandmarker.close(); }catch(e){}
+    poseLandmarker=null; currentModelAsset=""; lastVideoTime=-1;
+  }
   modelState="loading";
   var btn=$("retryModelBtn");
   btn.disabled=true; btn.textContent="모델 불러오는 중…";
@@ -2665,6 +2753,7 @@ function loadModel(){
   });
   modelPromise=chain.then(function(result){
     poseLandmarker=result.lm;
+    currentModelAsset=result.asset;
     modelState="ready";
     modelSourceLabel=result.source+" · "+result.asset+" · "+result.delegate;
     setModelStatus("준비 완료","ok");
@@ -2757,7 +2846,8 @@ function queryCameraPermission(){
 }
 function requestCameraStream(){
   var primary={video:{facingMode:{ideal:state.facing},
-    width:{ideal:720},height:{ideal:1280}},audio:false};
+    width:{ideal:540},height:{ideal:960},
+    frameRate:{ideal:30,max:30}},audio:false};
   return navigator.mediaDevices.getUserMedia(primary)
     .catch(function(err){
       var name=err&&err.name;
@@ -2767,7 +2857,8 @@ function requestCameraStream(){
       if (name==="NotReadableError"||name==="AbortError")
         return navigator.mediaDevices.getUserMedia({
           video:{facingMode:{ideal:state.facing},
-            width:{ideal:640},height:{ideal:480}},audio:false});
+            width:{ideal:480},height:{ideal:640},
+            frameRate:{ideal:30,max:30}},audio:false});
       throw err;
     });
 }
@@ -2831,7 +2922,7 @@ function startCamera(){
     }).then(function(){
       cameraSettled=true; cameraOk=true;
       state.source="camera"; lastVideoTime=-1;
-      calib.done=false; baselineHipY=null;
+      calib.done=false; resetJumpBaseline(null);
       $("calibStatus").textContent="아직 안 함 — 시작 전에 자동 측정";
       $("calibStatus").className="v";
       $("pipEmpty").style.display="none";
@@ -2911,7 +3002,7 @@ function setDemo(on,silent){
   if (on){
     stopStream(); state.source="demo";
     calib.done=true; calib.hipX=0.5; calib.hipY=0.52; calib.shoulderW=0.16;
-    baselineHipY=0.52;
+    resetJumpBaseline(0.52);
     $("calibStatus").textContent="데모 기준값 사용 중"; $("calibStatus").className="v wait";
     $("demoBtn").setAttribute("aria-pressed","true");
     $("demoBtn").textContent="데모 모드 끄기";
@@ -3090,7 +3181,7 @@ function nextSpawnType(){
 function createObstacle(type,x,z){
   var spec=obstacleSpec(type);
   var o={type:type,x:x,w:spec.w,depth:spec.depth,need:spec.need,
-         z:(z==null?VIEW_Z:z),passed:false,resolved:false,clearedAir:false,
+         z:(z==null?VIEW_Z:z),passed:false,resolved:false,clearedAir:false,pendingHit:false,pendingDx:0,
          hit:false,seed:spawnRng()*100};
   game.obstacles.push(o);
   return o;
@@ -3174,10 +3265,16 @@ function applyHit(o,kind){
     addPopup(spec.hit||"충돌!",o.x,"#fca5a5");
   }
 }
+function movePenguinToward(target,dt){
+  /* 지수 추종(tau=0.12초) + 최대 속도 2.2/초: 입력이 튀어도 순간이동하지 않는다 */
+  var delta=(target-game.penguinX)*(1-Math.exp(-dt/0.12));
+  game.penguinX=clamp(game.penguinX+clamp(delta,-2.2*dt,2.2*dt),-1,1);
+}
 function updateGame(dt){
-  /* 낮은 FPS에서도 충돌 구간을 건너뛰지 않도록 잘게 나눠 처리한다 */
-  if (dt>0.034){
-    var steps=Math.ceil(dt/0.034), sub=dt/steps;
+  /* 고정 스텝(메인 루프 1/60초)이 기본이고, 직접 큰 dt가 들어와도
+     1/50초 이하로 나눠 충돌 구간을 건너뛰지 않게 한다. */
+  if (dt>0.02){
+    var steps=Math.ceil(dt/0.02), sub=dt/steps;
     for (var i=0;i<steps;i++) updateGameStep(sub);
     return;
   }
@@ -3185,6 +3282,7 @@ function updateGame(dt){
 }
 function updateGameStep(dt){
   if (state.mode!=="antarctic" || practice.mode!=="game") return;
+  var prevPenguinX=game.penguinX, prevJumpH=game.jumpH;
   /* 점프 물리 (연습 모드에서도 펭귄이 뛰도록 아래에서 별도 처리) */
   if (game.jumpH>0 || game.jumpV>0){
     game.jumpV-=8.2*dt;
@@ -3262,15 +3360,17 @@ function updateGameStep(dt){
       ((input.keyRight?1:0)-(input.keyLeft?1:0))*1.7*dt,-1,1);
     input.lateral=game.penguinX; input.zone=zoneOf(input.lateral);
   } else {
-    game.penguinX += (input.lateral-game.penguinX)*(1-Math.exp(-dt/0.085));
-    game.penguinX=clamp(game.penguinX,-1,1);
+    movePenguinToward(input.lateral,dt);
   }
 
-  /* 장애물 이동 + 충돌.
-     예전에는 z=0을 지나는 한 순간만 검사하고 전진이 계속돼, 부딪혀도 장애물을
-     그대로 통과해 보였다. 이제 장애물이 펭귄 평면을 지나는 깊이 구간(depth) 내내
-     검사하므로 착지 지점이 겹쳐도 충돌하고, 충돌하면 전진이 멈춘다.
-     resolved 표시로 같은 장애물에 두 번 부딪히지 않는다. */
+  /* 장애물 이동 + swept 충돌.
+     이전 스텝~현재 스텝 사이에서 장애물 z와 캐릭터 x가 동시에 겹치는
+     구간이 있었는지를 매개변수 t로 검사한다. 낮은 FPS에서 z 구간을
+     건너뛰거나, 캐릭터가 좌우로 빠르게 지나가며 x 구간을 건너뛰어도
+     충돌을 놓치지 않는다. x 판정 폭은 장애물 시각 너비(o.w)보다 넓다
+     (판정 전체 폭 = o.w+0.28). 무적/연출 중 겹친 장애물은 조용히
+     resolved 처리하지 않고 pendingHit으로 남겨, 연출이 끝나는 즉시
+     충돌을 적용한다. */
   game.obstacles.forEach(function(o){
     var prevZ=o.z;
     o.z-=move;
@@ -3278,39 +3378,72 @@ function updateGameStep(dt){
     var spec=obstacleSpec(o.type);
     var depth=(o.depth!=null?o.depth:spec.depth);
     var need=(o.need!=null?o.need:spec.need);
-    /* 스윕 판정: 이번 프레임에 캐릭터 평면을 지나쳤으면(낮은 FPS 포함) 검사한다 */
-    var inZone=(o.z<=1.5 && prevZ>=-depth);
-    if (!o.resolved && inZone){
-      var dx=Math.abs(game.penguinX-o.x);
-      /* 캐릭터 몸 반너비(0.14)를 더한 겹침 판정: 화면에서 몸이 닿으면 닿은 것으로 본다.
-         장애물 폭 판정은 넉넉하게 잡아 스치기만 해도 걸린다. */
-      var overlap=dx < (o.w/2+0.14);
-      if (spec.kind==="collect"){
-        if (dx < (o.w/2+0.16)){
+    if (!o.resolved){
+      /* z(t)가 충돌 깊이 구간 [-depth, 1.5] 안에 있는 t 범위 */
+      var zLo=0,zHi=1,zOk=true;
+      if (Math.abs(o.z-prevZ)<1e-9){
+        zOk=(prevZ>=-depth&&prevZ<=1.5);
+      } else {
+        var zt1=(1.5-prevZ)/(o.z-prevZ), zt2=(-depth-prevZ)/(o.z-prevZ);
+        zLo=Math.max(0,Math.min(zt1,zt2));
+        zHi=Math.min(1,Math.max(zt1,zt2));
+        zOk=zLo<=zHi;
+      }
+      var threshold=spec.kind==="collect"?(o.w/2+0.16):(o.w/2+0.14);
+      var xLo=0,xHi=1,xOk=true;
+      var dxStep=game.penguinX-prevPenguinX;
+      if (Math.abs(dxStep)<1e-9){
+        xOk=Math.abs(prevPenguinX-o.x)<threshold;
+      } else {
+        var xt1=(o.x-threshold-prevPenguinX)/dxStep;
+        var xt2=(o.x+threshold-prevPenguinX)/dxStep;
+        xLo=Math.max(0,Math.min(xt1,xt2));
+        xHi=Math.min(1,Math.max(xt1,xt2));
+        xOk=xLo<=xHi;
+      }
+      var tLo=Math.max(zLo,xLo), tHi=Math.min(zHi,xHi);
+      if (zOk&&xOk&&tLo<=tHi){
+        if (spec.kind==="collect"){
           o.resolved=true; o.hit=true;
           var pts=(spec.pts||200)+(game.jumpH>0.18?100:0);
           game.score+=pts;
           addPopup((spec.icon||"⭐")+" "+spec.label+" +"+pts,o.x,"#fde68a");
-        }
-      } else if (overlap){
-        if (game.invuln>0||hitActive()){
-          /* 무적/연출 중에는 판정을 미룬다. 구간을 완전히 벗어나면 아래에서
-             resolved 처리되지만, 연출이 끝나도 구간 안이면 그때 충돌한다.
-             (예전에는 여기서 resolved로 만들어 장애물을 그냥 통과했다) */
-        } else if (game.jumpH>need){
-          o.clearedAir=true; /* 충분히 높이 떠 있는 동안은 통과 중 */
-        } else if (spec.kind==="respawn"){
-          applyHit(o,"respawn");
-        } else if (spec.kind==="trip"){
-          applyHit(o,"trip");
-        } else if (dx < o.w/2+0.04){
-          applyHit(o,"sink");   /* 몸 중심이 구덩이 위: 빠짐 */
         } else {
-          applyHit(o,"trip");   /* 가장자리에 걸침: 넘어짐 */
+          var jumpLo=prevJumpH+(game.jumpH-prevJumpH)*tLo;
+          var jumpHi=prevJumpH+(game.jumpH-prevJumpH)*tHi;
+          if (Math.min(jumpLo,jumpHi)>need){
+            o.clearedAir=true; /* 겹치는 내내 충분히 높이 떠 있음 */
+          } else {
+            /* 점프 높이가 need 이하가 되는 시점의 좌우 거리로 판정 */
+            var tHit=tLo;
+            if (jumpLo>need && Math.abs(game.jumpH-prevJumpH)>1e-9){
+              tHit=clamp((need-prevJumpH)/(game.jumpH-prevJumpH),tLo,tHi);
+            }
+            var dxAt=Math.abs((prevPenguinX+dxStep*tHit)-o.x);
+            if (game.invuln>0||hitActive()){
+              o.pendingHit=true; o.pendingDx=dxAt;
+            } else if (spec.kind==="respawn"){
+              applyHit(o,"respawn");
+            } else if (spec.kind==="trip"){
+              applyHit(o,"trip");
+            } else if (dxAt < o.w/2+0.04){
+              applyHit(o,"sink");   /* 몸 중심이 구덩이 위: 빠짐 */
+            } else {
+              applyHit(o,"trip");   /* 가장자리에 걸침: 넘어짐 */
+            }
+          }
         }
       }
     }
-    if (!o.resolved && o.z<-depth){
+    /* 무적/연출 중 겹쳤던 장애물은 구간을 벗어났어도 통과로 처리하지 않는다 */
+    if (!o.resolved && o.pendingHit && game.invuln<=0 && !hitActive()){
+      o.pendingHit=false;
+      if (spec.kind==="respawn") applyHit(o,"respawn");
+      else if (spec.kind==="trip") applyHit(o,"trip");
+      else if (o.pendingDx < o.w/2+0.04) applyHit(o,"sink");
+      else applyHit(o,"trip");
+    }
+    if (!o.resolved && !o.pendingHit && o.z<-depth){
       o.resolved=true;
       if (o.clearedAir){
         game.score+=100;
@@ -3318,7 +3451,9 @@ function updateGameStep(dt){
       }
     }
   });
-  game.obstacles=game.obstacles.filter(function(o){ return o.z>-18; });
+  game.obstacles=game.obstacles.filter(function(o){
+    return o.z>-18||o.pendingHit;
+  });
 }
 
 /* ================= 렌더링 ================= */
@@ -3328,9 +3463,10 @@ var handMap=$("handMap"), htx=handMap.getContext("2d");
 var handTrailL=[], handTrailR=[];
 var idlePhase=0;
 
-function fitCanvas(c){
+var renderScale=1;  /* 렉이 심하면 자동으로 낮아지는 게임 캔버스 해상도 배율 */
+function fitCanvas(c,scaleMul){
   var r=c.getBoundingClientRect();
-  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var dpr=Math.min(1.5,window.devicePixelRatio||1)*(scaleMul||1);  /* 렉 방지: DPR 상한 1.5 */
   var w=Math.max(2,Math.round(r.width*dpr)), h=Math.max(2,Math.round(r.height*dpr));
   if (c.width!==w||c.height!==h){ c.width=w; c.height=h; }
   return {w:w,h:h,dpr:dpr};
@@ -3389,7 +3525,7 @@ function crayonPath(ctx,pts,seed,amt){
   for (var i=0;i<n;i++){
     var a=pts[i], b=pts[(i+1)%n];
     var dist=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    var steps=6; /* 고정 분할: 오브젝트가 커져도 떨림 위치가 바뀌지 않음(지글거림 방지) */
+    var steps=4; /* 고정 분할: 오브젝트가 커져도 떨림 위치가 바뀌지 않음(지글거림 방지) */
     for (var j=0;j<steps;j++){
       var t=j/steps;
       /* 떨림은 변 가운데서 크고 꼭짓점에서 작게 — 시드 고정이라 프레임마다 동일 */
@@ -3403,6 +3539,7 @@ function crayonPath(ctx,pts,seed,amt){
   ctx.closePath();
 }
 var CRAYON_ANGLES=[-1.05,-0.72,-0.38,-0.12,0.22,0.58,0.92,1.28];
+var hatchCache=new Map();  /* 해칭 스트로크 정규화 좌표 캐시 (프리렌더 재사용) */
 /* 오브젝트 하나를 크레용으로 칠한다:
    ① 살짝 삐져나온 밑칠 ② 불투명 바탕 ③ 모양 안에서만 긋는 해칭
    (밀도·명도가 부분마다 다르고 종이가 비치는 점이 섞임) ④ 떨리는 윤곽 두 번.
@@ -3422,30 +3559,36 @@ function crayonShape(ctx,pts,fill,stroke,seed,lineW,angle){
     /* 바탕: 투명도 없이 꽉 칠한 면 (어긋난 반투명 밑칠은 잔상처럼 보여 제거) */
     crayonPath(ctx,pts,seed,amt);
     ctx.fillStyle=shadeHex(fill,9); ctx.fill();
-    /* ③ 해칭: 이 오브젝트 안에서만, 오브젝트 좌표에 고정 */
-    if (diag>=18){
+    /* ③ 해칭: 정규화 좌표로 한 번만 생성해 캐시에서 재사용한다.
+       프레임마다 스트로크 위치를 다시 계산하지 않는다. */
+    if (diag>=42){
       var ang0=(angle!=null)?angle:
         CRAYON_ANGLES[Math.floor(pseudoRand(seed*3+7)*CRAYON_ANGLES.length)];
-      var spacing=diag*0.09; /* 크기 비례 간격: 확대돼도 스트로크 수·위치 동일 */
-      var count=Math.max(8,Math.min(170,Math.round(bw*bh*0.62/(spacing*spacing))));
-      /* 명도 버킷별로 모아 한 번에 긋는다 (프레임 성능) */
-      var buckets=[[],[],[],[]];
-      for (var i=0;i<count;i++){
-        var u=pseudoRand(seed+i*7+11), v=pseudoRand(seed+i*7+13);
-        /* 밀도장: 같은 면 안에서도 빽빽한 곳과 성긴 곳이 갈린다 */
-        var dens=0.42+0.58*(0.5+0.5*Math.sin(u*6.3+seed*0.37)*Math.cos(v*5.1-seed*0.23));
-        if (i>count*0.32&&pseudoRand(seed+i*7+17)>dens) continue;
-        var px=minx+u*bw, py=miny+v*bh;
-        var cross=pseudoRand(seed+i*7+19)<0.14;
-        var ang=ang0+(pseudoRand(seed+i*7+23)-0.5)*0.34+(cross?1.15:0);
-        var len=spacing*(1.5+pseudoRand(seed+i*7+29)*1.7)*(cross?0.7:1);
-        var dx=Math.cos(ang)*len/2, dy=Math.sin(ang)*len/2;
-        /* 살짝 휜 스트로크 (중간점 어긋남) */
-        var mx=px+(pseudoRand(seed+i*7+31)-0.5)*spacing*0.5;
-        var my=py+(pseudoRand(seed+i*7+37)-0.5)*spacing*0.5;
-        var pick=pseudoRand(seed+i*7+41);
-        var b=cross?0:(pick<0.34?0:(pick<0.62?1:(pick<0.88?2:3)));
-        buckets[b].push([px-dx,py-dy,mx,my,px+dx,py+dy]);
+      var spacing=diag*0.16;
+      var aspect=Math.round(clamp(bw/Math.max(1,bh),0.25,4)*4)/4;
+      var hatchKey=seed.toFixed(2)+"|"+fill+"|"+ang0.toFixed(2)+"|"+aspect;
+      var buckets=hatchCache.get(hatchKey);
+      if (!buckets){
+        buckets=[[],[],[],[]];
+        var count=Math.max(6,Math.min(48,Math.round(26*Math.sqrt(aspect)+12)));
+        for (var i=0;i<count;i++){
+          var u=pseudoRand(seed+i*7+11), v=pseudoRand(seed+i*7+13);
+          var dens=0.42+0.58*(0.5+0.5*Math.sin(u*6.3+seed*0.37)*Math.cos(v*5.1-seed*0.23));
+          if (i>count*0.32&&pseudoRand(seed+i*7+17)>dens) continue;
+          var cross=pseudoRand(seed+i*7+19)<0.14;
+          var ang=ang0+(pseudoRand(seed+i*7+23)-0.5)*0.34+(cross?1.15:0);
+          var lenN=0.16*(1.5+pseudoRand(seed+i*7+29)*1.7)*(cross?0.7:1);
+          var dxN=Math.cos(ang)*lenN/2, dyN=Math.sin(ang)*lenN/2;
+          var mxN=(pseudoRand(seed+i*7+31)-0.5)*0.065;
+          var myN=(pseudoRand(seed+i*7+37)-0.5)*0.065;
+          var pick=pseudoRand(seed+i*7+41);
+          var b=cross?0:(pick<0.34?0:(pick<0.62?1:(pick<0.88?2:3)));
+          buckets[b].push([u,v,dxN,dyN,mxN,myN]);
+        }
+        if (hatchCache.size>=240){
+          hatchCache.delete(hatchCache.keys().next().value);
+        }
+        hatchCache.set(hatchKey,buckets);
       }
       var styles=[
         [shadeHex(fill,-48),0.34,spacing*0.30],
@@ -3464,8 +3607,10 @@ function crayonShape(ctx,pts,fill,stroke,seed,lineW,angle){
         ctx.beginPath();
         for (var si=0;si<buckets[bi].length;si++){
           var sg=buckets[bi][si];
-          ctx.moveTo(sg[0],sg[1]);
-          ctx.quadraticCurveTo(sg[2],sg[3],sg[4],sg[5]);
+          var px=minx+sg[0]*bw, py=miny+sg[1]*bh;
+          ctx.moveTo(px-sg[2]*diag,py-sg[3]*diag);
+          ctx.quadraticCurveTo(px+sg[4]*diag,py+sg[5]*diag,
+                               px+sg[2]*diag,py+sg[3]*diag);
         }
         ctx.stroke();
       }
@@ -3536,7 +3681,7 @@ function crayonRect(ctx,x,y,w,h,fill,stroke,seed,lineW,angle){
 /* 굵은 크레용 선(팔·다리·줄기): 평행한 결 세 가닥 + 가끔 끊기는 자국 */
 function crayonLine(ctx,x1,y1,x2,y2,color,width,seed){
   var dist=Math.hypot(x2-x1,y2-y1);
-  var steps=8; /* 고정 분할로 프레임 간 동일 */
+  var steps=6; /* 고정 분할로 프레임 간 동일 */
   var px=dist>0?-(y2-y1)/dist:0, py=dist>0?(x2-x1)/dist:0;
   var strands=isHex(color)?
     [[-0.24,shadeHex(color,-30),0.48,0.5],[0,color,0.94,0.64],[0.24,shadeHex(color,32),0.48,0.5]]:
@@ -3597,18 +3742,19 @@ function drawSkyCrayon(ctx,W,H,horizon,color,phase){
 function drawGroundCrayon(ctx,W,H,horizon,color,phase){
   ctx.fillStyle=shadeHex(color,6);
   ctx.fillRect(-26,horizon,W+52,H-horizon+26);
-  var gap=9, firstRow=Math.ceil(phase/gap);
+  var gap=18, firstRow=Math.ceil(phase/gap);
   ctx.save(); ctx.lineCap="round";
-  for (var r=0;r<54;r++){
+  for (var r=0;r<26;r++){
     var rowId=firstRow+r, z=rowId*gap-phase;
     if (z>VIEW_Z) break;
     if (z<0) continue;
     var buckets=[[],[],[]];
-    for (var col=0;col<19;col++){
+    for (var col=0;col<13;col++){
       var sd=rowId*197+col*23;
       if (pseudoRand(sd+3)<0.24) continue;
-      if (z>200 && col%2) continue;   /* 먼 곳은 단순하게 (성능) */
-      var x=-2.7+col*0.3+(pseudoRand(sd+5)-0.5)*0.16;
+      if (z>140 && col%2) continue;   /* 먼 곳은 단순하게 (성능) */
+      if (z>260 && col%3) continue;
+      var x=-2.64+col*0.44+(pseudoRand(sd+5)-0.5)*0.16;
       if (Math.abs(x)<1.2) continue;                 /* 길 위는 길 결이 따로 */
       var pr=project(x,z,W,H);
       if (pr.x<-30||pr.x>W+30) continue;
@@ -3945,6 +4091,34 @@ function drawPikachuBody(ctx,s,runPhase,jumpH){
   }
   ctx.restore();
 }
+/* 캐릭터 본체 스프라이트 캐시: 달리기 위상을 12단계로 양자화해
+   같은 포즈를 매 프레임 크레용으로 다시 그리지 않는다. */
+var characterSpriteCache=new Map();
+function characterSprite(size,runPhase,jumpH){
+  var sizeBucket=Math.max(24,Math.round(size/8)*8);
+  var phaseBucket=Math.round((((runPhase%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*12)%12;
+  var jumpBucket=Math.round(clamp(jumpH,0,0.9)*10);
+  var hitState=(game.tumble>0?"t":game.sink>0?"s":game.respawn>0?"r":"-");
+  var timeBucket=(hitState!=="-"||jumpBucket>0)?Math.floor(performance.now()/140)%8:0;
+  var key=activeCharacter+"|"+sizeBucket+"|"+phaseBucket+"|"+jumpBucket+"|"+hitState+"|"+timeBucket;
+  var sprite=characterSpriteCache.get(key);
+  if (!sprite){
+    var w=Math.ceil(sizeBucket*1.95), h=Math.ceil(sizeBucket*1.98);
+    var canvas=document.createElement("canvas");
+    canvas.width=w; canvas.height=h;
+    var sctx=canvas.getContext("2d");
+    sctx.translate(w/2,sizeBucket*1.82);
+    if (activeCharacter==="pikachu")
+      drawPikachuBody(sctx,sizeBucket,phaseBucket/12*Math.PI*2,jumpBucket/10);
+    else
+      drawPeachBody(sctx,sizeBucket,phaseBucket/12*Math.PI*2,jumpBucket/10);
+    sprite={canvas:canvas,sizeBucket:sizeBucket,originX:w/2,originY:sizeBucket*1.82};
+    if (characterSpriteCache.size>=72)
+      characterSpriteCache.delete(characterSpriteCache.keys().next().value);
+    characterSpriteCache.set(key,sprite);
+  }
+  return sprite;
+}
 function drawCharacter(ctx,cx,groundY,size,tilt,tumble,runPhase,jumpH){
   var jumpPx=jumpH*size*0.85;
   var sinkD=sinkDepth01();
@@ -3971,8 +4145,11 @@ function drawCharacter(ctx,cx,groundY,size,tilt,tumble,runPhase,jumpH){
   }
   var bob=(jumpH>0||hitActive())?0:Math.abs(Math.sin(runPhase))*size*0.10;
   ctx.translate(0,-bob);
-  if (activeCharacter==="pikachu") drawPikachuBody(ctx,size,runPhase,jumpH);
-  else drawPeachBody(ctx,size,runPhase,jumpH);
+  var sprite=characterSprite(size,runPhase,jumpH);
+  var spriteScale=size/sprite.sizeBucket;
+  ctx.drawImage(sprite.canvas,
+    -sprite.originX*spriteScale,-sprite.originY*spriteScale,
+    sprite.canvas.width*spriteScale,sprite.canvas.height*spriteScale);
   /* 충돌 직후 어지럼 별 */
   if (hitActive()){
     var starT=performance.now()/220;
@@ -3986,28 +4163,61 @@ function drawCharacter(ctx,cx,groundY,size,tilt,tumble,runPhase,jumpH){
   ctx.restore();
 }
 
+/* 장애물 스프라이트 캐시: 종류·시드·크기 버킷·애니메이션 버킷별로
+   한 번만 크레용으로 그리고, 다가오는 동안 확대해 재사용한다. */
+var obstacleSpriteCache=new Map();
 function drawObstacle(ctx,o,W,H){
   var pr=project(o.x,o.z,W,H);
   var w=o.w*pr.half*2;
-  var s=pr.p, u=H*s;               // 높이 기준 단위
+  var s=pr.p, u=H*s;
   var now=performance.now();
-  ctx.save();
-  /* 캐릭터 평면을 지난 장애물은 뒤로 사라지며 옅어진다 (몸을 통과해 보이지 않게) */
-  if (o.z<0) ctx.globalAlpha=clamp(1+o.z/16,0.12,1);
-  ctx.translate(pr.x,pr.y);
-  if (o.hit && obstacleSpec(o.type).kind!=="collect" && obstacleSpec(o.type).kind!=="sink")
-    ctx.rotate(Math.sin(now/55)*0.05);
-  var lw=Math.max(1.2,u*0.012);
-  var seed=o.seed*3+7;
-  if (s<0.09){
+  if (s<0.12){
     /* 먼 장애물: 실루엣만 단순하게 (작게 보일 때부터 종류 색으로 구분, 성능 유지) */
     var fk=obstacleSpec(o.type).kind;
     var fc=fk==="collect"?"#f2b705":(fk==="sink"?"#5a3a20":(fk==="respawn"?"#a0522d":"#6b7a5e"));
+    ctx.save();
+    if (o.z<0) ctx.globalAlpha=clamp(1+o.z/16,0.12,1);
+    ctx.translate(pr.x,pr.y);
     ctx.beginPath(); ctx.ellipse(0,u*0.012,w*0.55,Math.max(1,w*0.09),0,0,Math.PI*2);
     ctx.fillStyle="rgba(74,56,38,.28)"; ctx.fill();
-    crayonEllipse(ctx,0,-u*0.10,Math.max(2.5,w*0.5),Math.max(2,u*0.11),fc,CRAYON_INK,seed,1);
+    crayonEllipse(ctx,0,-u*0.10,Math.max(2.5,w*0.5),Math.max(2,u*0.11),fc,CRAYON_INK,o.seed*3+7,1);
     ctx.restore(); return;
   }
+  var uBucket=Math.max(48,Math.round(u/24)*24);
+  var wBucket=w*uBucket/u;
+  var staticType=(o.type==="spike"||o.type==="bush"||o.type==="log");
+  var animBucket=staticType?0:Math.floor(now/140)%8;
+  var key=o.type+"|"+o.seed.toFixed(1)+"|"+uBucket+"|"+animBucket+"|"+(o.hit?1:0);
+  var sprite=obstacleSpriteCache.get(key);
+  if (!sprite){
+    var sw=Math.ceil(Math.max(wBucket*1.75,uBucket*0.95));
+    var sh=Math.ceil(uBucket*1.08);
+    var canvas=document.createElement("canvas");
+    canvas.width=sw; canvas.height=sh;
+    var sctx=canvas.getContext("2d");
+    var originX=sw/2, originY=uBucket*0.82;
+    sctx.translate(originX,originY);
+    var animNow=animBucket*140+70;
+    if (o.hit && obstacleSpec(o.type).kind!=="collect" && obstacleSpec(o.type).kind!=="sink")
+      sctx.rotate(Math.sin(animNow/55)*0.05);
+    drawObstacleBody(sctx,o,wBucket,uBucket,animNow);
+    sprite={canvas:canvas,uBucket:uBucket,originX:originX,originY:originY};
+    if (obstacleSpriteCache.size>=96)
+      obstacleSpriteCache.delete(obstacleSpriteCache.keys().next().value);
+    obstacleSpriteCache.set(key,sprite);
+  }
+  var scale=u/sprite.uBucket;
+  ctx.save();
+  /* 캐릭터 평면을 지난 장애물은 뒤로 사라지며 옅어진다 (몸을 통과해 보이지 않게) */
+  if (o.z<0) ctx.globalAlpha=clamp(1+o.z/16,0.12,1);
+  ctx.drawImage(sprite.canvas,
+    pr.x-sprite.originX*scale,pr.y-sprite.originY*scale,
+    sprite.canvas.width*scale,sprite.canvas.height*scale);
+  ctx.restore();
+}
+function drawObstacleBody(ctx,o,w,u,now){
+  var lw=Math.max(1.2,u*0.012);
+  var seed=o.seed*3+7;
   function shadow(rx){
     ctx.beginPath(); ctx.ellipse(0,u*0.012,rx,Math.max(1.5,rx*0.16),0,0,Math.PI*2);
     ctx.fillStyle="rgba(74,56,38,.28)"; ctx.fill();
@@ -4267,7 +4477,7 @@ function drawObstacle(ctx,o,W,H){
     });
     crayonSparkle(ctx,w*0.48,-u*0.52,u*0.05,"#fff3b0",seed+106);
   } else if (o.type==="coin"||o.type==="mushroom"||o.type==="berry"||o.type==="pokeball"){
-    if (o.hit){ ctx.restore(); return; }
+    if (o.hit){ return; }
     var bob=Math.sin(now/300+o.seed*2)*u*0.02;
     shadow(w*0.34);
     ctx.translate(0,-u*0.26+bob);
@@ -4315,7 +4525,6 @@ function drawObstacle(ctx,o,W,H){
   } else if (o.type==="seal"||o.type==="fish"){
     crayonEllipse(ctx,0,0,w/2,Math.max(2.5,w*0.2),"#0a3a5c",CRAYON_INK,seed,lw);
   }
-  ctx.restore();
 }
 
 function drawStation(ctx,W,H){
@@ -4407,7 +4616,7 @@ function drawCrayonTree(ctx,x,y,h,seed,kind){
     crayonEllipse(ctx,x-h*0.13,y-h*0.80,h*0.13,h*0.07,"rgba(255,255,255,.4)",null,seed+53,1.5,-0.4);
   }
   /* 열매·꽃 점 */
-  for (var i=0;i<4;i++){
+  for (var i=0;i<2;i++){
     crayonEllipse(ctx,x+(pseudoRand(seed+i*13+61)-0.5)*h*0.55,
                   y-h*(0.45+pseudoRand(seed+i*13+63)*0.42),
                   Math.max(1.6,h*0.035),Math.max(1.6,h*0.035),
@@ -4415,27 +4624,39 @@ function drawCrayonTree(ctx,x,y,h,seed,kind){
   }
 }
 function drawFlowerPatch(ctx,x,y,bs,seed){
+  /* 작은 길가 장식은 크레용 해칭 없이 단순 도형으로 그린다 (성능) */
   var cols=["#ff8fb2","#ffd83d","#ffffff","#c39bff","#ff7a59"];
-  for (var i=0;i<6;i++){
+  ctx.save(); ctx.lineCap="round";
+  for (var i=0;i<4;i++){
     var fx=x+(pseudoRand(seed+i*7+3)-0.5)*bs*0.55;
     var fy=y-pseudoRand(seed+i*7+5)*bs*0.10;
     var fr=Math.max(2,bs*0.045);
-    crayonLine(ctx,fx,fy,fx,fy-fr*1.5,"#2e8f3e",Math.max(1.5,bs*0.016),seed+i*11);
+    ctx.strokeStyle="#2e8f3e"; ctx.lineWidth=Math.max(1.5,bs*0.016);
+    ctx.beginPath(); ctx.moveTo(fx,fy); ctx.lineTo(fx,fy-fr*1.5); ctx.stroke();
+    ctx.fillStyle=cols[(i+Math.floor(pseudoRand(seed+i*7+9)*cols.length))%cols.length];
     for (var p=0;p<5;p++){
       var pa=p/5*Math.PI*2;
-      crayonEllipse(ctx,fx+Math.cos(pa)*fr,fy-fr*1.5+Math.sin(pa)*fr,fr*0.72,fr*0.72,
-                    cols[(i+p)%cols.length],null,seed+20+i*11+p*2,1);
+      ctx.beginPath();
+      ctx.arc(fx+Math.cos(pa)*fr,fy-fr*1.5+Math.sin(pa)*fr,fr*0.72,0,Math.PI*2);
+      ctx.fill();
     }
-    crayonEllipse(ctx,fx,fy-fr*1.5,fr*0.55,fr*0.55,"#ffb020",null,seed+80+i*7,1);
+    ctx.fillStyle="#ffb020";
+    ctx.beginPath(); ctx.arc(fx,fy-fr*1.5,fr*0.55,0,Math.PI*2); ctx.fill();
   }
+  ctx.restore();
 }
 function drawGrassTuft(ctx,x,y,bs,seed){
-  for (var i=0;i<6;i++){
-    var gx=x+(i-2.5)*bs*0.045;
+  ctx.save(); ctx.lineCap="round";
+  for (var i=0;i<4;i++){
+    var gx=x+(i-1.5)*bs*0.06;
     var gh=bs*(0.13+pseudoRand(seed+i*7)*0.12);
-    crayonLine(ctx,gx,y,gx+(pseudoRand(seed+i*7+3)-0.5)*bs*0.10,y-gh,
-               i%2?"#2e8f3e":"#57b84a",Math.max(1.8,bs*0.022),seed+i*11);
+    ctx.strokeStyle=i%2?"#2e8f3e":"#57b84a";
+    ctx.lineWidth=Math.max(1.8,bs*0.022);
+    ctx.beginPath(); ctx.moveTo(gx,y);
+    ctx.lineTo(gx+(pseudoRand(seed+i*7+3)-0.5)*bs*0.10,y-gh);
+    ctx.stroke();
   }
+  ctx.restore();
 }
 /* 풀밭에 반쯤 묻힌 작은 돌 하나 — 크고 둥근 타원이 규칙적으로 반복되면 잔상처럼 보임 */
 function drawRock(ctx,x,y,bs,seed){
@@ -4451,8 +4672,110 @@ function drawRock(ctx,x,y,bs,seed){
   }
 }
 
+/* 정적 배경(하늘 해칭·무지개·태양·산·언덕·지평선 나무)은
+   오프스크린 캔버스에 한 번만 그려 매 프레임 재사용한다. */
+var backdropCache={key:"",canvas:null};
+function drawBackdrop(ctx,W,H,pika){
+  var key=W+"x"+H+"x"+(pika?1:0);
+  if (backdropCache.key!==key||!backdropCache.canvas){
+    var canvas=document.createElement("canvas");
+    canvas.width=W; canvas.height=H;
+    var bctx=canvas.getContext("2d");
+    var horizon=H*0.36;
+  /* 하늘: 선명한 파랑을 크레용 해칭으로 빽빽하게 */
+  drawSkyCrayon(bctx,W,H,horizon,pika?"#25a8dd":"#2ea9e6",0);
+  var skyGlow=bctx.createLinearGradient(0,H*0.10,0,horizon);
+  skyGlow.addColorStop(0,"rgba(255,255,255,0)");
+  skyGlow.addColorStop(1,"rgba(220,245,255,.55)");
+  bctx.fillStyle=skyGlow; bctx.fillRect(-26,H*0.10,W+52,horizon-H*0.10+1);
+  /* 흰 크레용 바람결 */
+  bctx.save(); bctx.lineCap="round";
+  for (var row=0;row<5;row++){
+    var sy=H*(0.035+row*0.045);
+    bctx.strokeStyle=row%2?"rgba(255,255,255,.22)":"rgba(20,110,190,.18)";
+    bctx.lineWidth=Math.max(3,H*0.015);
+    for (var seg=0;seg<3;seg++){
+      var sx0=W*(seg*0.27+pseudoRand(row*17+seg)*0.07)-0;
+      bctx.beginPath();
+      bctx.moveTo(sx0,sy+(pseudoRand(row*31+seg)-0.5)*H*0.014);
+      bctx.lineTo(sx0+W*0.18,sy-H*0.012+(pseudoRand(row*37+seg)-0.5)*H*0.014);
+      bctx.stroke();
+    }
+  }
+  bctx.restore();
+  /* 무지개 (오른쪽 하늘) */
+  var rbX=W*0.80, rbY=horizon+H*0.02;
+  ["#ff5a4e","#ff9f2e","#ffd83d","#57c84a","#35a7e8","#8a6fd8"].forEach(function(col,i){
+    bctx.save(); bctx.lineCap="round";
+    [-1,0,1].forEach(function(off){
+      bctx.strokeStyle=off===0?col:shadeHex(col,off*26);
+      bctx.globalAlpha=off===0?0.78:0.42;
+      bctx.lineWidth=H*0.015;
+      bctx.beginPath();
+      bctx.arc(rbX,rbY,H*(0.40-i*0.028)+off*H*0.009,Math.PI*1.02,Math.PI*1.98);
+      bctx.stroke();
+    });
+    bctx.restore();
+  });
+  /* 웃는 태양 (왼쪽 위) */
+  var sunX=W*0.095, sunY=H*0.125, sunR=H*0.058;
+  for (var ri=0;ri<9;ri++){
+    var ra=ri/9*Math.PI*2+0.25+0;
+    crayonLine(bctx,sunX+Math.cos(ra)*sunR*1.28,sunY+Math.sin(ra)*sunR*1.28,
+               sunX+Math.cos(ra)*sunR*1.72,sunY+Math.sin(ra)*sunR*1.72,
+               "#f2a007",Math.max(3,H*0.011),1080+ri*7);
+  }
+  crayonEllipse(bctx,sunX,sunY,sunR,sunR,"#ffd83d","#e08a00",1100,Math.max(2.5,H*0.008));
+  var slw=Math.max(2,H*0.007);
+  crayonLine(bctx,sunX-sunR*0.48,sunY-sunR*0.10,sunX-sunR*0.18,sunY-sunR*0.10,"#7a4a10",slw,1107);
+  crayonLine(bctx,sunX+sunR*0.18,sunY-sunR*0.10,sunX+sunR*0.48,sunY-sunR*0.10,"#7a4a10",slw,1111);
+  crayonLine(bctx,sunX-sunR*0.22,sunY+sunR*0.28,sunX,sunY+sunR*0.48,"#7a4a10",slw,1115);
+  crayonLine(bctx,sunX,sunY+sunR*0.48,sunX+sunR*0.22,sunY+sunR*0.28,"#7a4a10",slw,1119);
+  crayonBlush(bctx,sunX-sunR*0.58,sunY+sunR*0.30,sunR*0.24,1123);
+  crayonBlush(bctx,sunX+sunR*0.58,sunY+sunR*0.30,sunR*0.24,1127);
+  /* 먼 산맥 (보라·파랑, 눈 덮인 봉우리) */
+  var peaks=[];
+  for (var mi=0;mi<=8;mi++)
+    peaks.push([W*mi/8,horizon-H*(0.085+pseudoRand(mi*13+3)*0.115)]);
+  var mtnPts=[[-26,horizon+2]];
+  peaks.forEach(function(p,i){
+    if (i>0) mtnPts.push([(peaks[i-1][0]+p[0])/2,horizon-H*0.035]);
+    mtnPts.push(p);
+  });
+  mtnPts.push([W+26,horizon+2]);
+  crayonShape(bctx,mtnPts,pika?"#6f9fd8":"#7a86c8",CRAYON_INK,1500,Math.max(2,H*0.006),-0.55);
+  peaks.forEach(function(p,i){
+    if (i===0||i===8) return;
+    crayonShape(bctx,[[p[0]-H*0.035,p[1]+H*0.045],[p[0],p[1]],[p[0]+H*0.035,p[1]+H*0.045],
+                     [p[0]+H*0.012,p[1]+H*0.032],[p[0]-H*0.012,p[1]+H*0.040]],
+                "#ffffff",null,1510+i*11,1.5);
+  });
+  /* 가까운 언덕 층 */
+  crayonEllipse(bctx,W*0.10,horizon+H*0.075,W*0.34,H*0.16,pika?"#3f9e46":"#57b84a",
+                CRAYON_INK,1600,Math.max(2,H*0.006),0,1.25);
+  crayonEllipse(bctx,W*0.92,horizon+H*0.085,W*0.36,H*0.18,pika?"#359544":"#4da344",
+                CRAYON_INK,1612,Math.max(2,H*0.006),0,1.15);
+  crayonEllipse(bctx,W*0.50,horizon+H*0.10,W*0.30,H*0.13,pika?"#4cb84c":"#6cc75e",null,1624,2,0,1.35);
+  for (var di=0;di<14;di++){
+    var dx0=W*(0.03+pseudoRand(di*13+2)*0.94);
+    var dy0=horizon-H*(0.005+pseudoRand(di*13+4)*0.065);
+    crayonEllipse(bctx,dx0,dy0,H*0.013,H*0.008,
+                  di%3?"rgba(25,100,35,.55)":"rgba(255,180,200,.8)",null,1630+di*5,1.5);
+  }
+  /* 지평선 나무 줄 (빽빽하게) */
+  for (var ti=0;ti<17;ti++){
+    var tx=W*(ti/16)+(pseudoRand(ti*7+3)-0.5)*W*0.025;
+    var th=H*(0.10+pseudoRand(ti*7+5)*0.085);
+    var kind=pika?(ti%2):(ti%3===0?1:0);
+    drawCrayonTree(bctx,tx,horizon+H*0.012,th,1700+ti*31,kind);
+  }
+    backdropCache={key:key,canvas:canvas};
+  }
+  ctx.drawImage(backdropCache.canvas,0,0);
+}
+
 function drawAntarctic(){
-  var size=fitCanvas(gameCanvas), W=size.w, H=size.h, ctx=gtx;
+  var size=fitCanvas(gameCanvas,renderScale), W=size.w, H=size.h, ctx=gtx;
   /* 매 프레임 완전히 지우고 불투명하게 다시 그린다 (잔상 방지) */
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
   ctx.clearRect(0,0,W,H);
@@ -4465,61 +4788,11 @@ function drawAntarctic(){
     var shAmp=game.shake/0.5*Math.min(14,W*0.02);
     ctx.translate((Math.random()*2-1)*shAmp,(Math.random()*2-1)*shAmp*0.7);
   }
-  /* 하늘: 선명한 파랑을 크레용 해칭으로 빽빽하게 */
-  drawSkyCrayon(ctx,W,H,horizon,pika?"#25a8dd":"#2ea9e6",phase);
-  var skyGlow=ctx.createLinearGradient(0,H*0.10,0,horizon);
-  skyGlow.addColorStop(0,"rgba(255,255,255,0)");
-  skyGlow.addColorStop(1,"rgba(220,245,255,.55)");
-  ctx.fillStyle=skyGlow; ctx.fillRect(-26,H*0.10,W+52,horizon-H*0.10+1);
-  /* 흰 크레용 바람결 */
-  ctx.save(); ctx.lineCap="round";
-  for (var row=0;row<7;row++){
-    var sy=H*(0.035+row*0.045);
-    ctx.strokeStyle=row%2?"rgba(255,255,255,.22)":"rgba(20,110,190,.18)";
-    ctx.lineWidth=Math.max(3,H*0.015);
-    for (var seg=0;seg<4;seg++){
-      var sx0=W*(seg*0.27+pseudoRand(row*17+seg)*0.07)-((phase*0.5)%(W*0.27));
-      ctx.beginPath();
-      ctx.moveTo(sx0,sy+(pseudoRand(row*31+seg)-0.5)*H*0.014);
-      ctx.lineTo(sx0+W*0.18,sy-H*0.012+(pseudoRand(row*37+seg)-0.5)*H*0.014);
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
-  /* 무지개 (오른쪽 하늘) */
-  var rbX=W*0.80, rbY=horizon+H*0.02;
-  ["#ff5a4e","#ff9f2e","#ffd83d","#57c84a","#35a7e8","#8a6fd8"].forEach(function(col,i){
-    ctx.save(); ctx.lineCap="round";
-    [-1,0,1].forEach(function(off){
-      ctx.strokeStyle=off===0?col:shadeHex(col,off*26);
-      ctx.globalAlpha=off===0?0.78:0.42;
-      ctx.lineWidth=H*0.015;
-      ctx.beginPath();
-      ctx.arc(rbX,rbY,H*(0.40-i*0.028)+off*H*0.009,Math.PI*1.02,Math.PI*1.98);
-      ctx.stroke();
-    });
-    ctx.restore();
-  });
-  /* 웃는 태양 (왼쪽 위) */
-  var sunX=W*0.095, sunY=H*0.125, sunR=H*0.058;
-  for (var ri=0;ri<9;ri++){
-    var ra=ri/9*Math.PI*2+0.25+Math.sin(performance.now()/900)*0.05;
-    crayonLine(ctx,sunX+Math.cos(ra)*sunR*1.28,sunY+Math.sin(ra)*sunR*1.28,
-               sunX+Math.cos(ra)*sunR*1.72,sunY+Math.sin(ra)*sunR*1.72,
-               "#f2a007",Math.max(3,H*0.011),1080+ri*7);
-  }
-  crayonEllipse(ctx,sunX,sunY,sunR,sunR,"#ffd83d","#e08a00",1100,Math.max(2.5,H*0.008));
-  var slw=Math.max(2,H*0.007);
-  crayonLine(ctx,sunX-sunR*0.48,sunY-sunR*0.10,sunX-sunR*0.18,sunY-sunR*0.10,"#7a4a10",slw,1107);
-  crayonLine(ctx,sunX+sunR*0.18,sunY-sunR*0.10,sunX+sunR*0.48,sunY-sunR*0.10,"#7a4a10",slw,1111);
-  crayonLine(ctx,sunX-sunR*0.22,sunY+sunR*0.28,sunX,sunY+sunR*0.48,"#7a4a10",slw,1115);
-  crayonLine(ctx,sunX,sunY+sunR*0.48,sunX+sunR*0.22,sunY+sunR*0.28,"#7a4a10",slw,1119);
-  crayonBlush(ctx,sunX-sunR*0.58,sunY+sunR*0.30,sunR*0.24,1123);
-  crayonBlush(ctx,sunX+sunR*0.58,sunY+sunR*0.30,sunR*0.24,1127);
+  drawBackdrop(ctx,W,H,pika);  /* 정적 배경 프리렌더 스프라이트 재사용 */
   /* 새들 */
   ctx.save(); ctx.strokeStyle="rgba(30,70,120,.75)"; ctx.lineCap="round";
   ctx.lineWidth=Math.max(2,H*0.005);
-  for (var bi=0;bi<4;bi++){
+  for (var bi=0;bi<3;bi++){
     var bx0=W*(0.30+bi*0.13)+Math.sin(performance.now()/700+bi*1.7)*W*0.008;
     var by0=H*(0.07+(bi%2)*0.05)+Math.cos(performance.now()/520+bi)*H*0.008;
     var bw2=H*0.022;
@@ -4530,49 +4803,13 @@ function drawAntarctic(){
   }
   ctx.restore();
   /* 뭉게구름 (일부는 얼굴) */
-  for (var ci=0;ci<6;ci++){
+  for (var ci=0;ci<4;ci++){
     var cx0=(((ci*0.23+0.05-(phase*0.00045)%1.45)+1.45)%1.45-0.22)*W;
     var cy0=H*(0.065+(ci%3)*0.075), cr=H*0.040*(1+(ci%3)*0.3);
     drawCrayonCloud(ctx,cx0,cy0,cr,1130+ci*47,ci===1||ci===4);
   }
-  drawCrayonCloud(ctx,rbX-H*0.40,rbY-H*0.015,H*0.045,1420,false);
-  drawCrayonCloud(ctx,rbX+H*0.40,rbY-H*0.015,H*0.045,1470,true);
-  /* 먼 산맥 (보라·파랑, 눈 덮인 봉우리) */
-  var peaks=[];
-  for (var mi=0;mi<=8;mi++)
-    peaks.push([W*mi/8,horizon-H*(0.085+pseudoRand(mi*13+3)*0.115)]);
-  var mtnPts=[[-26,horizon+2]];
-  peaks.forEach(function(p,i){
-    if (i>0) mtnPts.push([(peaks[i-1][0]+p[0])/2,horizon-H*0.035]);
-    mtnPts.push(p);
-  });
-  mtnPts.push([W+26,horizon+2]);
-  crayonShape(ctx,mtnPts,pika?"#6f9fd8":"#7a86c8",CRAYON_INK,1500,Math.max(2,H*0.006),-0.55);
-  peaks.forEach(function(p,i){
-    if (i===0||i===8) return;
-    crayonShape(ctx,[[p[0]-H*0.035,p[1]+H*0.045],[p[0],p[1]],[p[0]+H*0.035,p[1]+H*0.045],
-                     [p[0]+H*0.012,p[1]+H*0.032],[p[0]-H*0.012,p[1]+H*0.040]],
-                "#ffffff",null,1510+i*11,1.5);
-  });
-  /* 가까운 언덕 층 */
-  crayonEllipse(ctx,W*0.10,horizon+H*0.075,W*0.34,H*0.16,pika?"#3f9e46":"#57b84a",
-                CRAYON_INK,1600,Math.max(2,H*0.006),0,1.25);
-  crayonEllipse(ctx,W*0.92,horizon+H*0.085,W*0.36,H*0.18,pika?"#359544":"#4da344",
-                CRAYON_INK,1612,Math.max(2,H*0.006),0,1.15);
-  crayonEllipse(ctx,W*0.50,horizon+H*0.10,W*0.30,H*0.13,pika?"#4cb84c":"#6cc75e",null,1624,2,0,1.35);
-  for (var di=0;di<14;di++){
-    var dx0=W*(0.03+pseudoRand(di*13+2)*0.94);
-    var dy0=horizon-H*(0.005+pseudoRand(di*13+4)*0.065);
-    crayonEllipse(ctx,dx0,dy0,H*0.013,H*0.008,
-                  di%3?"rgba(25,100,35,.55)":"rgba(255,180,200,.8)",null,1630+di*5,1.5);
-  }
-  /* 지평선 나무 줄 (빽빽하게) */
-  for (var ti=0;ti<17;ti++){
-    var tx=W*(ti/16)+(pseudoRand(ti*7+3)-0.5)*W*0.025;
-    var th=H*(0.10+pseudoRand(ti*7+5)*0.085);
-    var kind=pika?(ti%2):(ti%3===0?1:0);
-    drawCrayonTree(ctx,tx,horizon+H*0.012,th,1700+ti*31,kind);
-  }
+  drawCrayonCloud(ctx,W*0.80-H*0.40,horizon+H*0.005,H*0.045,1420,false);
+  drawCrayonCloud(ctx,W*0.80+H*0.40,horizon+H*0.005,H*0.045,1470,true);
   /* 땅: 진한 초록 크레용 */
   drawGroundCrayon(ctx,W,H,horizon,pika?"#4fae4f":"#58b84a",phase);
   var gShade=ctx.createLinearGradient(0,horizon,0,H);
@@ -4620,17 +4857,17 @@ function drawAntarctic(){
   /* 길가 꽃·풀 (월드 좌표에 묶여 불규칙하게 흘러감).
      절대 인덱스 해시로 간격·위치·크기·종류를 흔들고 빈 자리도 둬서
      규칙 패턴이 안 보이게 한다. 돌은 아주 드물게만(작고 묻힌 돌) */
-  var edgeGap=13, edgeFirst=Math.floor(phase/edgeGap)-1;
-  for (var ej=0;ej<38;ej++){
+  var edgeGap=18, edgeFirst=Math.floor(phase/edgeGap)-1;
+  for (var ej=0;ej<27;ej++){
     var ek=edgeFirst+ej;
     [-1,1].forEach(function(side,si){
       var esd=ek*271+si*104729;
-      if (pseudoRand(esd+3)<0.30) return;            /* 빈 자리 */
+      if (pseudoRand(esd+3)<0.38) return;            /* 빈 자리 */
       var ez=ek*edgeGap+pseudoRand(esd+5)*edgeGap*0.9-phase;
       if (ez<-4||ez>VIEW_Z) return;
       var ep=project(side*(1.22+pseudoRand(esd+7)*0.38),ez,W,H);
       var ebs=H*ep.p*(0.65+pseudoRand(esd+9)*0.7);
-      if (ebs<5) return;
+      if (ebs<7) return;
       var pick2=pseudoRand(esd+11);
       if (pick2<0.42) drawFlowerPatch(ctx,ep.x,ep.y,ebs,2100+esd);
       else if (pick2<0.93) drawGrassTuft(ctx,ep.x,ep.y,ebs,2200+esd);
@@ -4639,17 +4876,17 @@ function drawAntarctic(){
   }
   /* 옆 장식: 나무·덤불·버섯·울타리·꽃밭 — 월드 좌표에 묶고 해시로
      간격·쪽·위치·크기·종류를 흔들어 반복 패턴이 안 보이게 한다 */
-  var sideGap=16, sideFirst=Math.floor(phase/sideGap)-1;
-  for (var dj=0;dj<30;dj++){
+  var sideGap=23, sideFirst=Math.floor(phase/sideGap)-1;
+  for (var dj=0;dj<21;dj++){
     var d=sideFirst+dj, dsd=d*389;
-    if (pseudoRand(dsd+3)<0.22) continue;            /* 빈 자리 */
+    if (pseudoRand(dsd+3)<0.28) continue;            /* 빈 자리 */
     var dz=d*sideGap+pseudoRand(dsd+5)*sideGap*0.95-phase;
     if (dz<-4||dz>VIEW_Z) continue;
     var dside=pseudoRand(dsd+7)<0.5?-1:1;
     if (pika&&dside>0&&pseudoRand(dsd+9)<0.75) continue; /* 강 쪽은 대체로 비움 */
     var dp=project(dside*(1.5+pseudoRand(dsd+11)*1.15),dz,W,H);
     var dbs=H*dp.p*(0.75+pseudoRand(dsd+13)*0.6);
-    if (dbs<5) continue;
+    if (dbs<7) continue;
     var dpick=pseudoRand(dsd+15);
     var dkind=dpick<0.30?0:(dpick<0.52?1:(dpick<0.68?2:(dpick<0.82?3:4)));
     if (dkind===0){
@@ -4708,7 +4945,7 @@ function drawAntarctic(){
   }
   if (!pika){
     /* 떠 있는 벽돌·물음표 블록 */
-    for (var bl=0;bl<8;bl++){
+    for (var bl=0;bl<6;bl++){
       var bz=((bl*61-(phase%488))+488)%488;
       if (bz>VIEW_Z) continue;
       var bside=bl%2?1:-1;
@@ -4740,7 +4977,7 @@ function drawAntarctic(){
     }
   } else {
     /* 나비 + 꽃잎 */
-    for (var bf=0;bf<4;bf++){
+    for (var bf=0;bf<3;bf++){
       var bfx=W*(0.16+bf*0.22)+Math.sin(performance.now()/640+bf*2.1)*W*0.03;
       var bfy=H*(0.30+(bf%2)*0.14)+Math.cos(performance.now()/430+bf)*H*0.025;
       var flap=Math.abs(Math.sin(performance.now()/130+bf*1.6))*0.7+0.3;
@@ -4751,7 +4988,7 @@ function drawAntarctic(){
       });
       crayonLine(ctx,bfx,bfy-H*0.020,bfx,bfy+H*0.018,"#4a3826",Math.max(2,H*0.006),2920+bf*13);
     }
-    for (var pt=0;pt<10;pt++){
+    for (var pt=0;pt<6;pt++){
       var ptx=((pt*0.13-(phase*0.0009)%1.3)+1.3)%1.3*W;
       var pty=H*(0.24+pseudoRand(pt*7)*0.4)+Math.sin(performance.now()/600+pt*1.8)*H*0.02;
       crayonEllipse(ctx,ptx,pty,H*0.013,H*0.008,pt%2?"#ffb3c8":"#ffffff",null,2950+pt*7,1.2,pt);
@@ -4864,7 +5101,7 @@ function drawStick(ctx,pts,scale,color){
   });
 }
 function drawSwim(){
-  var size=fitCanvas(gameCanvas), W=size.w, H=size.h, ctx=gtx;
+  var size=fitCanvas(gameCanvas,renderScale), W=size.w, H=size.h, ctx=gtx;
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
   ctx.clearRect(0,0,W,H);
   var pxPerM=W/16, scroll=state.distance*pxPerM;
@@ -5081,8 +5318,10 @@ function drawGraphs(now){
 }
 
 /* ================= HUD / 디버그 텍스트 ================= */
-var lastTextAt=0;
+var lastTextAt=0, lastHudAt=0;
 function updateTexts(now){
+  if (now-lastHudAt<66) return;   /* HUD DOM 갱신은 약 15fps로 제한 (렉 방지) */
+  lastHudAt=now;
   $("hudScore").textContent=game.score.toLocaleString("ko-KR");
   $("hudStage").textContent=game.stage;
   $("hudTimeLeft").textContent=Math.ceil(game.timeLeft);
@@ -5106,15 +5345,17 @@ function updateTexts(now){
   $("latRight").className="arrow"+(input.zone==="right"?" on":"");
   $("latZone").textContent=zoneLabel(input.zone);
 
-  if (now-lastTextAt<200) return;
+  if (now-lastTextAt<250) return;
   lastTextAt=now;
   $("dbgFps").textContent=state.source==="none"?"—":Math.round(state.fps);
+  $("dbgRenderFps").textContent=state.renderFps?Math.round(state.renderFps)+" ("+renderScale.toFixed(2)+"×)":"—";
+  $("dbgFrameMs").textContent=state.frameMs?state.frameMs.toFixed(1):"—";
   $("dbgConf").textContent=state.landmarks?Math.round(state.confidence*100)+"%":"—";
   $("dbgLateral").textContent=input.lateral.toFixed(2);
   $("dbgZone").textContent=zoneLabel(input.zone);
   $("dbgHipVel").textContent=metrics.hipUpVel.toFixed(2);
   $("dbgAnkVel").textContent=metrics.ankUpVel.toFixed(2);
-  $("dbgJumpState").textContent=game.jumpH>0?"공중 ⬆️":"지상";
+  $("dbgJumpState").textContent=game.jumpH>0?"공중 ⬆️":(metrics.jumpCandidate?"점프 후보":"지상");
   $("dbgSpeed").textContent=state.speed.toFixed(1)+" m/s";
   $("dbgGesture").textContent=
     game.phase!=="over" ? "게임오버에서만" :
@@ -5201,14 +5442,14 @@ function updatePractice(dt,now){
     } else {
       practice.holdSince=0;
     }
-    game.penguinX+=(input.lateral-game.penguinX)*(1-Math.exp(-dt/0.085));
+    movePenguinToward(input.lateral,dt);
   } else if (practice.mode==="run"){
     practice.count=state.steps-practice.stepsStart;
     if (state.speed>practice.maxSpeed) practice.maxSpeed=state.speed;
     updatePracticeUI(state.speed>5?"좋아요! 빠르게 달리고 있어요 🏃":
       state.speed>2?"달리는 중… 무릎을 더 높이!":"제자리에서 달려보세요! 걸음 수와 속도를 셉니다.");
   } else if (practice.mode==="jump"){
-    game.penguinX+=(input.lateral-game.penguinX)*(1-Math.exp(-dt/0.085));
+    movePenguinToward(input.lateral,dt);
   }
   if (practice.mode!=="game"){
     if (game.jumpH>0||game.jumpV>0){
@@ -5250,6 +5491,29 @@ $("facingBtn").addEventListener("click",function(){
   else setMsg((state.facing==="environment"?"후면":"전면")+
     " 카메라를 선택했습니다. ‘카메라 켜기’를 누르면 적용됩니다."+
     (state.facing==="environment"?" TV 송출 시에는 후면 카메라가 플레이어를 향하게 두세요.":""));
+});
+syncModelQualityUI();
+$("modelQualityBtn").addEventListener("click",function(){
+  selectedModelQuality=selectedModelQuality==="full"?"lite":"full";
+  try{ localStorage.setItem(MODEL_QUALITY_KEY,selectedModelQuality); }catch(e){}
+  syncModelQualityUI();
+  var label=selectedModelQuality==="full"?"정확(full)":"빠름(lite)";
+  if (modelPromise){
+    setMsg("모델을 <b>"+label+"</b>으로 바꿨어요. 지금 불러오는 모델이 끝나면 다음 로딩부터 적용됩니다.","warn");
+    return;
+  }
+  if (!poseLandmarker){
+    setMsg("모델을 <b>"+label+"</b>으로 바꿨어요. 카메라를 켜거나 ‘모델 다시 불러오기’를 누르면 적용됩니다.");
+    return;
+  }
+  setMsg("모델을 <b>"+label+"</b>으로 바꾸는 중입니다. 잠시 인식이 멈출 수 있어요…","warn");
+  loadModel(true).then(function(){
+    setMsg("모델을 <b>"+label+"</b>으로 바꿨습니다 ("+modelSourceLabel+")."+
+      (selectedModelQuality==="full"?" 렉이 심하면 FPS를 보고 자동으로 빠름(lite)으로 돌아갑니다.":""));
+  }).catch(function(err){
+    var info=err&&err.modelInfo?err.modelInfo:classifyModelError(err,"asset");
+    setMsg("<b>모델을 바꾸지 못했습니다 ("+info.label+").</b> "+info.advice,"err");
+  });
 });
 $("retryModelBtn").addEventListener("click",function(){
   if (poseLandmarker){
@@ -5828,7 +6092,7 @@ function tvDemoView(now){
     countdownText:"",countdownShow:false,calibActive:false,calibProgress:0,
     stateText:"폰에서 연결을 기다리는 중",source:"none",
     speed:4.6+Math.sin(t*0.8)*1.1,distance:(t*26)%1800,elapsed:t%80,cadence:150,
-    lateral:px,zone:zoneOf(px),deadzone:0.05,idlePhase:t*9,practiceMode:"game",
+    lateral:px,zone:zoneOf(px),deadzone:0.08,idlePhase:t*9,practiceMode:"game",
     landmarks:null,
     game:{phase:"playing",score:Math.floor(t*37)%9000,stage:1,
       rest:1800-((t*26)%1500),timeLeft:Math.max(5,80-(t%72)),
@@ -6736,20 +7000,56 @@ function initSenderUI(){
 }
 if (!TV_MODE) initSenderUI();
 
-/* ================= 메인 루프 ================= */
+/* ================= 메인 루프 =================
+   게임 로직은 1/60초 고정 스텝으로 돌리고, 실제 경과 시간을 누적해
+   따라잡는다. 렌더가 10fps로 떨어져도 게임 시간이 실제보다 느려지지
+   않으며(예전 dt 상한 0.12초가 슬로모션의 원인이었다), 충돌은
+   스텝마다 swept 검사로 놓치지 않는다. */
+var STEP_DT=1/60;
 var lastFrame=performance.now(), fpsCount=0, fpsAt=lastFrame;
+var renderFrameCount=0, renderFpsAt=lastFrame;
+var logicAccumulator=0, simNow=lastFrame;
+var lastSkeletonPoseAt=0, lastDebugDrawAt=0, lastHandTrailAt=0;
+function stepLogic(stepDt, stepNow, realNow){
+  totalElapsed+=stepDt;
+  idlePhase+=stepDt*(state.speed>0.2?3.2+state.speed*2.3:2.2);
+  var target;
+  if (input.keySpeed!==null&&state.source==="none"){
+    target=input.keySpeed;
+  } else {
+    target=(realNow-state.lastPoseAt<1200)?targetSpeed:0;
+  }
+  var rate=target>state.speed?3.0:tuning.decay;
+  state.speed+=(target-state.speed)*(1-Math.exp(-rate*stepDt));
+  if (state.speed<0.01&&target===0) state.speed=0;
+  if (state.running&&!state.paused){
+    state.distance+=state.speed*stepDt;
+    state.elapsed+=stepDt;
+  }
+  updateGame(stepDt);
+  updatePractice(stepDt,stepNow);
+}
 function frame(now){
   requestAnimationFrame(frame);
-  var dt=clamp((now-lastFrame)/1000,0.001,0.12);   /* 낮은 FPS에서도 게임 시간이 실제와 크게 벌어지지 않게 */
+  var rawDt=(now-lastFrame)/1000;
   lastFrame=now;
+  state.frameMs=state.frameMs?state.frameMs*0.85+Math.min(rawDt,0.5)*1000*0.15
+                             :Math.min(rawDt,0.5)*1000;
+  renderFrameCount++;
+  if (now-renderFpsAt>=1000){
+    state.renderFps=renderFrameCount*1000/(now-renderFpsAt);
+    renderFrameCount=0; renderFpsAt=now;
+    /* 적응형 해상도: 렌더가 느리면 캔버스 해상도를 단계적으로 낮추고,
+       여유가 생기면 천천히 되돌린다. */
+    if (state.renderFps<20&&renderScale>0.6){
+      renderScale=Math.max(0.6,renderScale-0.15);
+    } else if (state.renderFps>55&&renderScale<1){
+      renderScale=Math.min(1,renderScale+0.05);
+    }
+  }
   if (receiverActive){ drawTvFrame(now); return; }
-  totalElapsed+=dt;
-  idlePhase+=dt*(state.speed>0.2?3.2+state.speed*2.3:2.2); /* 속도 비례 달리기 주기 */
 
-  if (state.source==="demo"){
-    processPose(demoPose(dt),now);
-    fpsCount++;
-  } else if (state.source==="camera"&&poseLandmarker){
+  if (state.source==="camera"&&poseLandmarker){
     var video=$("cam");
     if (video.readyState>=2&&video.currentTime!==lastVideoTime){
       lastVideoTime=video.currentTime;
@@ -6760,7 +7060,6 @@ function frame(now){
           processPose(result.landmarks[0],now);
         }
       }catch(e){
-        /* 프레임 단위 오류는 다음 프레임에서 회복하되, 계속되면 원문을 남긴다 */
         detectErrorCount++;
         if (detectErrorCount===30||detectErrorCount%600===0){
           setLastError("포즈 인식 실행 오류 ("+detectErrorCount+"회 연속)",e);
@@ -6773,24 +7072,43 @@ function frame(now){
   if (now-fpsAt>=1000){
     state.fps=fpsCount*1000/(now-fpsAt);
     fpsCount=0; fpsAt=now;
+    /* full 모델에서 포즈/렌더 FPS가 계속 낮으면 lite로 자동 전환 */
+    if (state.source==="camera"&&currentModelAsset==="full"&&
+        selectedModelQuality==="full"&&!autoModelSwitched&&!modelPromise){
+      if ((state.fps>0&&state.fps<12)||(state.renderFps>0&&state.renderFps<18)){
+        lowModelFpsSeconds++;
+      } else {
+        lowModelFpsSeconds=0;
+      }
+      if (lowModelFpsSeconds>=3){
+        autoModelSwitched=true; lowModelFpsSeconds=0;
+        selectedModelQuality="lite";
+        try{ localStorage.setItem(MODEL_QUALITY_KEY,"lite"); }catch(e){}
+        syncModelQualityUI();
+        setMsg("렉이 심해 포즈 모델을 <b>빠름(lite)</b>으로 자동 전환합니다. 정확(full)은 카메라 패널 버튼으로 다시 고를 수 있어요.","warn");
+        loadModel(true).catch(function(){});
+      }
+    } else {
+      lowModelFpsSeconds=0;
+    }
   }
   if (calib.active&&now>calib.until+400) finishCalibration();
 
-  /* 속도: 키보드 속도가 설정돼 있고 카메라 입력이 없으면 키보드 우선 */
-  var target;
-  if (input.keySpeed!==null&&state.source==="none"){
-    target=input.keySpeed;
-  } else {
-    target=(now-state.lastPoseAt<1200)?targetSpeed:0;
+  /* 고정 스텝 누적: 최대 0.5초까지 따라잡고, 그 이상(탭 전환 등)은 버린다 */
+  logicAccumulator+=clamp(rawDt,0,0.5);
+  var steps=0;
+  while (logicAccumulator>=STEP_DT&&steps<30){
+    logicAccumulator-=STEP_DT;
+    simNow+=STEP_DT*1000;
+    if (state.source==="demo"){
+      processPose(demoPose(STEP_DT),simNow);
+      fpsCount++;
+    }
+    stepLogic(STEP_DT,simNow,now);
+    steps++;
   }
-  var rate=target>state.speed?3.0:tuning.decay;   /* 감속 기본 0.9: 멈추면 2~3초에 걸쳐 줄어든다 */
-  state.speed+=(target-state.speed)*(1-Math.exp(-rate*dt));
-  if (state.speed<0.01&&target===0) state.speed=0;
-
-  if (state.running&&!state.paused){
-    state.distance+=state.speed*dt;
-    state.elapsed+=dt;
-  }
+  if (steps>=30) logicAccumulator=0;
+  if (Math.abs(simNow-now)>1000) simNow=now;
 
   if (game.phase==="over"){
     if (state.source==="camera" && now-state.lastPoseAt>500 && !gesture.confirmedType){
@@ -6802,10 +7120,9 @@ function frame(now){
       else quitToStart();
     }
   }
-  updateGame(dt);
-  updatePractice(dt,now);
 
-  if (state.landmarks&&metrics.leftHand){
+  if (state.landmarks&&metrics.leftHand&&now-lastHandTrailAt>=50){
+    lastHandTrailAt=now;
     handTrailL.push({x:metrics.leftHand.x,y:metrics.leftHand.y});
     handTrailR.push({x:metrics.rightHand.x,y:metrics.rightHand.y});
     if (handTrailL.length>40) handTrailL.shift();
@@ -6815,9 +7132,18 @@ function frame(now){
   renderGame(gtx, null, gameCanvas);
   syncCharSelectVisibility();
   syncImmersiveStart();
-  drawSkeleton();
-  drawHandMap();
-  drawGraphs(now);
+  /* 개발자 보조 화면은 TV 전용 모드에서 그리지 않고, 평소에도 스로틀한다 */
+  if (!document.body.classList.contains("tv-only")){
+    if (state.lastPoseAt!==lastSkeletonPoseAt||now-lastDebugDrawAt>=120){
+      lastSkeletonPoseAt=state.lastPoseAt;
+      drawSkeleton();
+    }
+    if (now-lastDebugDrawAt>=180){
+      lastDebugDrawAt=now;
+      drawHandMap();
+      drawGraphs(now);
+    }
+  }
   updateTexts(now);
   sendCastState(now,false);
   sendDexState(now,false);
@@ -6839,6 +7165,8 @@ window.__motionGame={game:game,state:state,input:input,
   applyHit:applyHit, setIdlePhase:function(v){idlePhase=v;}, idlePhase:function(){return idlePhase;},
   processPose:processPose, tuning:tuning, metrics:metrics, calib:calib,
   targetSpeed:function(){return targetSpeed;}, updateGame:updateGame,
+  updateGameStep:updateGameStep, movePenguinToward:movePenguinToward,
+  modelQuality:function(){return selectedModelQuality;},
   OBSTACLE_SPEC:OBSTACLE_SPEC};
 requestAnimationFrame(frame);
 </script>
