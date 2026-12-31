@@ -111,6 +111,70 @@
   .hud .stat.warn .v{color:var(--danger)}
   .hud .hidden{display:none}
 
+  /* 라이프: 화면 좌측 세로 핑크 하트 5개 */
+  .lives{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:7;
+    display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;
+    background:rgba(6,12,24,.62);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+    padding:10px 7px 9px;
+  }
+  .lives .lives-label{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#fda4c0;line-height:1}
+  .lives .heart{width:clamp(24px,3.4vw,38px);height:auto;display:block;line-height:0}
+  .lives .heart svg{width:100%;height:auto;display:block;overflow:visible}
+  .lives .heart .h-body{fill:#ff5c8a;stroke:#c21847;stroke-width:2.2;stroke-linejoin:round;
+    filter:drop-shadow(0 2px 3px rgba(194,24,71,.45));transition:fill .35s,stroke .35s,opacity .35s}
+  .lives .heart .h-shine{fill:rgba(255,255,255,.75);transition:opacity .35s}
+  .lives .heart .h-crack{fill:none;stroke:#334155;stroke-width:2.4;stroke-linecap:round;
+    stroke-linejoin:round;opacity:0;transition:opacity .3s}
+  .lives .heart.empty .h-body{fill:rgba(100,116,139,.38);stroke:#64748b;filter:none}
+  .lives .heart.empty .h-shine{opacity:0}
+  .lives .heart.empty .h-crack{opacity:.85}
+  .lives .heart.breaking{animation:heartBreak .65s ease-in-out}
+  .lives .heart.healed{animation:heartHeal .6s ease-out}
+  @keyframes heartBreak{
+    0%{transform:scale(1.25) rotate(0)}
+    20%{transform:scale(1.3) rotate(-14deg)}
+    40%{transform:scale(1.15) rotate(12deg)}
+    60%{transform:scale(1.05) rotate(-8deg)}
+    80%{transform:scale(.92) rotate(5deg)}
+    100%{transform:scale(1) rotate(0)}
+  }
+  @keyframes heartHeal{
+    0%{transform:scale(.6)}
+    45%{transform:scale(1.45)}
+    100%{transform:scale(1)}
+  }
+  .lives .lives-float{
+    position:absolute;left:calc(100% + 8px);top:6px;font-size:clamp(17px,2.4vw,26px);
+    font-weight:900;color:#ff8fab;white-space:nowrap;opacity:0;
+    text-shadow:0 2px 10px rgba(0,0,0,.65);
+  }
+  .lives .lives-float.show{animation:livesFloat 1.4s ease-out}
+  .lives .lives-float.plus{color:#fda4c0}
+  @keyframes livesFloat{
+    0%{opacity:0;transform:translateY(8px) scale(.8)}
+    18%{opacity:1;transform:translateY(0) scale(1.15)}
+    70%{opacity:1}
+    100%{opacity:0;transform:translateY(-22px) scale(1)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .lives .heart.breaking,.lives .heart.healed,.lives .lives-float.show{animation:none}
+    .lives .lives-float.show{opacity:1}
+  }
+  .dev-left .lives{left:8px;padding:7px 5px 6px;gap:3px}
+  .dev-left .lives .heart{width:clamp(19px,2.2vw,27px)}
+  body.tv-only .lives{left:18px}
+  body.tv-only .lives .heart{width:clamp(30px,3.6vw,46px)}
+  @media (max-width:760px){
+    .lives{left:8px;padding:6px 4px 5px;gap:2px}
+    .lives .heart{width:20px}
+    .lives .lives-label{display:none}
+  }
+  .go-reason{margin-top:8px;display:inline-block;font-size:clamp(16px,2.4vw,22px);font-weight:900;
+    color:#fda4c0;background:rgba(255,92,138,.14);border:1px solid rgba(255,92,138,.5);
+    border-radius:999px;padding:6px 18px}
+  .go-reason.time{color:#ffd97a;background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.5)}
+
   .speedbox{
     position:absolute;left:16px;bottom:14px;z-index:4;pointer-events:none;
     background:rgba(6,12,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:16px;
@@ -891,6 +955,7 @@
       <div class="stat"><div class="v" id="tvTime">0:00</div><div class="k">시간</div></div>
     </div>
   </div>
+  <div class="lives" id="tvLivesHud" role="img" aria-label="라이프 5개"><span class="lives-label">라이프</span><span class="lives-float" id="tvLivesFloat"></span></div>
   <div class="state-chip" id="tvStateChip"><span class="dot"></span><span id="tvStateText">폰에서 연결을 기다리는 중</span></div>
   <div class="speedbox"><div class="k">SPEED</div><span class="num" id="tvSpeed">0.0</span><span class="unit">km/h</span>
     <div class="bar"><i id="tvSpeedBar"></i></div></div>
@@ -916,6 +981,7 @@
   <div class="gameover tv-go" id="tvGameOver" hidden>
     <div class="go-panel" id="tvGoPanel">
       <div class="go-title" id="tvGoTitle">🏁 게임 종료!</div>
+      <div><span class="go-reason" id="tvGoReason">💔 라이프 소진</span></div>
       <div class="go-main">
         <div class="go-stat"><div class="go-k">⏱️ 플레이 시간</div><div class="go-v" id="tvGoTime">0:00</div></div>
         <div class="go-stat"><div class="go-k" id="tvGoDistLabel">👑 총 이동 거리</div><div class="go-v" id="tvGoDist">0 m</div></div>
@@ -953,10 +1019,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-11<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-12<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-11</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-12</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -973,6 +1039,7 @@
         <div class="stat"><div class="v" id="hudCadence">0</div><div class="k" id="cadenceLabel">걸음/분</div></div>
       </div>
     </div>
+    <div class="lives" id="livesHud" role="img" aria-label="라이프 5개"><span class="lives-label">라이프</span><span class="lives-float" id="livesFloat"></span></div>
     <div class="state-chip" id="stateChip"><span class="dot"></span><span id="stateText">대기 중 — 카메라를 켜거나 데모 모드를 눌러보세요</span></div>
     <div class="speedbox">
       <div class="k">SPEED</div>
@@ -1069,7 +1136,8 @@
     </div>
     <div class="gameover" id="gameOver" hidden role="dialog" aria-label="게임 종료 기록과 다시 하기 선택">
       <div class="go-panel">
-        <div class="go-title">🏁 게임 종료!</div>
+        <div class="go-title" id="goTitle">🏁 게임 종료!</div>
+        <div><span class="go-reason" id="goReason">💔 라이프 소진</span></div>
         <div class="go-main">
           <div class="go-stat"><div class="go-k">⏱️ 플레이 시간</div><div class="go-v" id="goTime">0:00</div></div>
           <div class="go-stat"><div class="go-k" id="goDistLabel">👑 총 이동 거리</div><div class="go-v" id="goDist">0 m</div></div>
@@ -1224,6 +1292,7 @@
         <div class="row"><div class="ico">🏃</div><div><b>달리기 = 전진 속도</b><br>제자리에서 무릎을 높이 올리고 팔을 크게 흔들수록 캐릭터가 빨라집니다. 멈추면 감속합니다.</div></div>
         <div class="row"><div class="ico">↔️</div><div><b>좌우 이동 = 몸 이동</b><br>몸 전체를 왼쪽/오른쪽으로 한 걸음 옮기거나 기울이면 캐릭터도 같은 방향으로 움직입니다. 화면 아래 화살표가 판정을 보여줍니다.</div></div>
         <div class="row"><div class="ico">⬆️</div><div><b>점프 = 양발 점프</b><br>양발이 동시에 땅에서 떨어지는 진짜 점프만 인식합니다. 한쪽 무릎만 올리는 달리기 동작과는 구분됩니다.</div></div>
+        <div class="row"><div class="ico">💗</div><div><b>라이프 = 핑크 하트 5개</b><br>화면 왼쪽 하트가 라이프입니다. 장애물에 걸릴 때마다 1개씩 소진되고, 모두 소진되면 게임오버입니다. 스테이지를 클리어하면 하트 1개가 회복됩니다(최대 5개).</div></div>
         <div class="row"><div class="ico">⭕</div><div><b>게임 종료 후 O / X 선택</b><br>기록 화면에서 양팔을 머리 위로 올려 <b>O(동그라미)</b>를 만들면 다시 하기, 양팔을 가슴 앞에서 교차해 <b>X</b>를 만들면 그만하기입니다. 1초간 유지하면 확정됩니다. 게임이 끝나면 마이크로 이름을 말해 랭킹에 기록을 남길 수 있어요.</div></div>
         <div class="row"><div class="ico">⌨️</div><div><b>키보드 대체 입력</b><br><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>↑</kbd><kbd>↓</kbd> 속도 · <kbd>Space</kbd> 점프. 카메라 없이 게임 로직을 확인할 때 쓰세요.</div></div>
       </div>
@@ -1740,7 +1809,9 @@ function syncCharSelectVisibility(){
   var show = state.mode==="antarctic" && game.phase==="ready" &&
     !state.running && !state.counting && !calib.active &&
     practice.mode==="game" && $("gameOver").hidden && $("rankOverlay").hidden;
-  if (show!==charSelectShown){ charSelectShown=show; el.hidden=!show; }
+  if (show!==charSelectShown){ charSelectShown=show; el.hidden=!show;
+    /* 캐릭터 선택 카드와 겹치지 않게 시작 전에는 하트를 숨긴다 (카운트다운부터 표시) */
+    var lh=$("livesHud"); if (lh) lh.style.visibility=show?"hidden":""; }
 }
 function applyThemeTexts(updateMsg){
   var t=activeTheme();
@@ -2097,21 +2168,42 @@ function startListening(){
   try{ recognition.start(); }
   catch(e){ setNameMsg("마이크를 시작하지 못했어요. 아래 칸에 이름을 직접 입력해 주세요."); }
 }
-function showGameOver(){
+function goReasonText(reason){
+  return reason==="lives" ? "💔 라이프 소진 — 하트를 모두 잃었어요"
+                           : "⏰ 시간 종료 — 제한시간이 끝났어요";
+}
+function showGameOver(reason){
+  reason=reason||game.overReason||"time";
+  game.overReason=reason;
+  $("goTitle").textContent=reason==="lives"?"💔 게임오버!":"🏁 게임 종료!";
+  var rs=$("goReason");
+  rs.textContent=goReasonText(reason);
+  rs.className="go-reason"+(reason==="lives"?"":" time");
   $("goTime").textContent=fmtTime(state.elapsed);
   $("goDist").textContent=fmtDistance(game.totalTraveled);
   $("goStage").textContent=game.stage;
   $("goScore").textContent=game.score.toLocaleString("ko-KR");
   $("goDistLabel").textContent=activeTheme().icon+" 총 이동 거리";
   goSnapshot={time:state.elapsed,distance:game.totalTraveled,
-              stage:game.stage,score:game.score,character:activeCharacter};
+              stage:game.stage,score:game.score,character:activeCharacter,reason:reason};
   setupNameStep();
   resetGesture();
   $("gameOver").hidden=false;
   $("startBtn").disabled=true;   // 이름 저장/건너뛰기 후 랭킹 단계에서 활성화
-  setMsg("게임 종료! <b>"+fmtTime(state.elapsed)+"</b> 동안 <b>"+fmtDistance(game.totalTraveled)+
+  setMsg((reason==="lives"?"💔 <b>라이프를 모두 소진해 게임오버!</b> ":"⏰ <b>제한시간 종료!</b> ")+
+    "<b>"+fmtTime(state.elapsed)+"</b> 동안 <b>"+fmtDistance(game.totalTraveled)+
     "</b>를 달렸습니다. 마이크로 이름을 말해 랭킹에 기록을 남겨보세요.");
   updateStateChip();
+}
+/* 게임 종료 공통 흐름: 라이프 소진/시간 종료 모두 기록·이름·랭킹·O/X로 연결 */
+function endGame(reason){
+  if (game.phase==="over") return;
+  game.phase="over"; game.overReason=reason;
+  game.banner=""; game.bannerSub=""; game.bannerT=0;
+  state.running=false;
+  $("startBtn").disabled=false; $("startBtn").textContent="▶ 다시 시작";
+  $("pauseBtn").disabled=true;
+  showGameOver(reason);
 }
 function hideGameOver(){
   stopListening();
@@ -2132,6 +2224,7 @@ function quitToStart(){
   game.obstacles=[]; game.popups=[]; game.banner=""; game.bannerT=0;
   game.penguinX=0; game.jumpH=0; game.jumpV=0; clearHitEffects();
   game.traveled=0; game.totalTraveled=0;
+  resetLives();
   state.distance=0; state.elapsed=0;
   activeCharacter=selectedCharacter; applyThemeTexts(false);
   $("startBtn").textContent="▶ 시작"; $("startBtn").disabled=false;
@@ -3465,13 +3558,79 @@ var game={
   /* 충돌 연출 상태: tumble=막대/가장자리에 걸려 넘어짐, sink=구멍·크레바스에 빠짐,
      respawn=물개 충돌 후 중앙 재시작, invuln=재시작 직후 무적(깜빡임), shake=화면 흔들림 */
   sink:0, respawn:0, invuln:0, shake:0, fallDir:1, lastHit:"",
+  lives:5, maxLives:5, lifeGuard:0, overReason:"",
   obstacles:[], popups:[], spawnIn:120, nextGap:310, traveled:0, totalTraveled:0,
   banner:"", bannerSub:"", bannerT:0, clearT:0, snowPhase:0
 };
 var TRIP_DUR=1.4, SINK_DUR=1.9, RESPAWN_DUR=1.7;
 function clearHitEffects(){
   game.tumble=0; game.sink=0; game.respawn=0; game.invuln=0; game.shake=0;
+  game.lifeGuard=0;
   game.lastHit="";
+}
+/* ===== 라이프 (핑크 하트 5개) =====
+   장애물 충돌(넘어짐/빠짐/중앙 재시작) 1회마다 1개 소진, 수집 아이템은 차감 없음.
+   충돌 후 연출 시간+1초 무적(lifeGuard)이라 연속 충돌로 한 번에 여러 개 닳지 않는다.
+   스테이지 클리어 시 1개 회복(최대 5개). 0개면 즉시 게임오버. */
+var HEART_SVG='<svg viewBox="0 0 36 33" aria-hidden="true">'+
+  '<path class="h-body" d="M18 30.5 C6 21.5 2.5 15.5 2.5 10.2 C2.5 5.4 6 2.5 10.2 2.5 '+
+  'C13.4 2.5 16.2 4.3 18 7 C19.8 4.3 22.6 2.5 25.8 2.5 C30 2.5 33.5 5.4 33.5 10.2 '+
+  'C33.5 15.5 30 21.5 18 30.5 Z"/>'+
+  '<ellipse class="h-shine" cx="11" cy="9.5" rx="3.4" ry="2.2" transform="rotate(-24 11 9.5)"/>'+
+  '<polyline class="h-crack" points="18,7 15.5,12 20,16 16.5,21 19,26"/></svg>';
+function buildHearts(el){
+  if (!el || el.dataset.built) return;
+  el.dataset.built="1";
+  for (var i=0;i<5;i++){
+    var sp=document.createElement("span");
+    sp.className="heart"; sp.innerHTML=HEART_SVG;
+    el.appendChild(sp);
+  }
+}
+function paintHearts(el,lives,animIndex,animClass){
+  if (!el) return;
+  buildHearts(el);
+  var hearts=el.querySelectorAll(".heart");
+  hearts.forEach(function(h,i){
+    h.classList.toggle("empty",i>=lives);
+    if (i===animIndex&&animClass){
+      h.classList.remove("breaking","healed"); void h.offsetWidth;
+      h.classList.add(animClass);
+    }
+  });
+  el.setAttribute("aria-label","라이프 "+lives+"개");
+}
+function floatLives(el,text,plus){
+  if (!el) return;
+  el.textContent=text;
+  el.className="lives-float"+(plus?" plus":"");
+  void el.offsetWidth;
+  el.classList.add("show");
+}
+var lastPaintedLives=null;   /* 첫 HUD 갱신 때 하트를 그린다 */
+function renderLives(animIndex,animClass){
+  paintHearts($("livesHud"),game.lives,animIndex,animClass);
+  lastPaintedLives=game.lives;
+}
+function resetLives(){
+  game.lives=game.maxLives; game.lifeGuard=0; game.overReason="";
+  renderLives(-1,null);
+}
+/* 충돌 1회 차감. 무적 가드 중이면 차감하지 않는다. 0개면 true(게임오버) */
+function loseLife(guardSec){
+  if (game.lifeGuard>0||game.phase!=="playing") return false;
+  game.lives=Math.max(0,game.lives-1);
+  game.lifeGuard=guardSec;
+  renderLives(game.lives,"breaking");   /* 방금 빈 하트(인덱스=lives)가 깨짐 */
+  floatLives($("livesFloat"),"💔 -1",false);
+  return game.lives<=0;
+}
+function healLife(){
+  if (game.lives>=game.maxLives) return false;
+  game.lives++;
+  renderLives(game.lives-1,"healed");
+  floatLives($("livesFloat"),"💗 +1",true);
+  return true;
 }
 function hitActive(){ return game.tumble>0||game.sink>0||game.respawn>0; }
 function stageConfig(n){
@@ -3594,7 +3753,7 @@ function nextSpawnType(){
 function createObstacle(type,x,z){
   var spec=obstacleSpec(type);
   var o={type:type,x:x,w:spec.w,depth:spec.depth,need:spec.need,
-         z:(z==null?VIEW_Z:z),passed:false,resolved:false,clearedAir:false,pendingHit:false,pendingDx:0,
+         z:(z==null?VIEW_Z:z),passed:false,resolved:false,clearedAir:false,
          hit:false,seed:spawnRng()*100};
   game.obstacles.push(o);
   return o;
@@ -3650,12 +3809,17 @@ function showHitBanner(title,sub){
   game.banner=title; game.bannerSub=sub; game.bannerT=1.5;
 }
 function applyHit(o,kind){
-  /* kind: trip(넘어짐) | sink(빠짐) | respawn(중앙 재시작). 문구는 테마 장애물에 맞춘다. */
+  /* kind: trip(넘어짐) | sink(빠짐) | respawn(중앙 재시작). 문구는 테마 장애물에 맞춘다.
+     모든 충돌 종류가 라이프 1개를 소진한다 (수집 아이템은 여기로 오지 않음). */
+  if (game.phase!=="playing") return;
   var spec=obstacleSpec(o.type);
   o.resolved=true; o.passed=true; o.hit=true;
   game.jumpH=0; game.jumpV=0;
   game.shake=0.5; game.lastHit=kind;
   game.fallDir=(game.penguinX<o.x)?-1:1;
+  var hitDur=kind==="sink"?SINK_DUR:kind==="respawn"?RESPAWN_DUR:TRIP_DUR;
+  /* 연출이 끝난 뒤에도 1초 무적: 다음 장애물에 바로 또 걸려 하트가 연속으로 닳지 않게 */
+  game.invuln=Math.max(game.invuln,hitDur+1.0);
   if (kind==="trip"){
     game.tumble=TRIP_DUR;
     /* 빠짐 장애물의 가장자리에 걸친 경우와 일반 넘어짐 장애물을 구분한다 */
@@ -3676,6 +3840,10 @@ function applyHit(o,kind){
     if (input.keySpeed!==null) input.keySpeed=Math.min(input.keySpeed,1.2);
     showHitBanner(spec.hit||"충돌!", spec.sub||"트랙 가운데에서 다시 시작해요");
     addPopup(spec.hit||"충돌!",o.x,"#fca5a5");
+  }
+  if (loseLife(hitDur+1.0)){
+    /* 하트 0개: 즉시 게임오버 (기록·이름·랭킹·O/X 흐름으로) */
+    endGame("lives");
   }
 }
 function movePenguinToward(target,dt){
@@ -3707,6 +3875,7 @@ function updateGameStep(dt){
     if (game.sink>0) game.sink=Math.max(0,game.sink-dt);
     if (game.respawn>0) game.respawn=Math.max(0,game.respawn-dt);
     if (game.invuln>0) game.invuln=Math.max(0,game.invuln-dt);
+    if (game.lifeGuard>0) game.lifeGuard=Math.max(0,game.lifeGuard-dt);
     if (game.shake>0) game.shake=Math.max(0,game.shake-dt);
   }
   if (game.bannerT>0) game.bannerT-=dt;
@@ -3730,12 +3899,8 @@ function updateGameStep(dt){
 
   game.timeLeft-=dt;
   if (game.timeLeft<=0){
-    game.timeLeft=0; game.phase="over";
-    game.banner=""; game.bannerSub=""; game.bannerT=0;
-    state.running=false;
-    $("startBtn").disabled=false; $("startBtn").textContent="▶ 다시 시작";
-    $("pauseBtn").disabled=true;
-    showGameOver();
+    game.timeLeft=0;
+    endGame("time");
     return;
   }
 
@@ -3754,7 +3919,9 @@ function updateGameStep(dt){
     game.score+=bonus;
     game.phase="clear"; game.clearT=3;
     game.banner=activeTheme().arrive;
-    game.bannerSub="시간 보너스 +"+bonus+"점 · 잠시 후 다음 스테이지";
+    var healed=healLife();   /* 스테이지 클리어 보상: 하트 1개 회복(최대 5개) */
+    game.bannerSub="시간 보너스 +"+bonus+"점"+(healed?" · 💗 라이프 +1":"")+" · 잠시 후 다음 스테이지";
+    if (healed) addPopup("💗 라이프 +1",game.penguinX,"#fda4c0");
     game.bannerT=3;
     game.obstacles=[];
     return;
@@ -3781,10 +3948,10 @@ function updateGameStep(dt){
      구간이 있었는지를 매개변수 t로 검사한다. 낮은 FPS에서 z 구간을
      건너뛰거나, 캐릭터가 좌우로 빠르게 지나가며 x 구간을 건너뛰어도
      충돌을 놓치지 않는다. x 판정 폭은 장애물 시각 너비(o.w)보다 넓다
-     (판정 전체 폭 = o.w+0.28). 무적/연출 중 겹친 장애물은 조용히
-     resolved 처리하지 않고 pendingHit으로 남겨, 연출이 끝나는 즉시
-     충돌을 적용한다. */
+     (판정 전체 폭 = o.w+0.28). 무적/연출 중 겹친 장애물은 용서해
+     라이프가 연속으로 닳지 않게 한다. */
   game.obstacles.forEach(function(o){
+    if (game.phase!=="playing") return;   /* 라이프 소진으로 게임오버된 뒤 추가 판정 금지 */
     var prevZ=o.z;
     o.z-=move;
     if (o.z<=0) o.passed=true;
@@ -3834,7 +4001,8 @@ function updateGameStep(dt){
             }
             var dxAt=Math.abs((prevPenguinX+dxStep*tHit)-o.x);
             if (game.invuln>0||hitActive()){
-              o.pendingHit=true; o.pendingDx=dxAt;
+              /* 무적/연출 중 겹친 장애물은 용서한다: 하트가 연속으로 닳지 않게 */
+              o.resolved=true; o.passed=true;
             } else if (spec.kind==="respawn"){
               applyHit(o,"respawn");
             } else if (spec.kind==="trip"){
@@ -3848,15 +4016,7 @@ function updateGameStep(dt){
         }
       }
     }
-    /* 무적/연출 중 겹쳤던 장애물은 구간을 벗어났어도 통과로 처리하지 않는다 */
-    if (!o.resolved && o.pendingHit && game.invuln<=0 && !hitActive()){
-      o.pendingHit=false;
-      if (spec.kind==="respawn") applyHit(o,"respawn");
-      else if (spec.kind==="trip") applyHit(o,"trip");
-      else if (o.pendingDx < o.w/2+0.04) applyHit(o,"sink");
-      else applyHit(o,"trip");
-    }
-    if (!o.resolved && !o.pendingHit && o.z<-depth){
+    if (!o.resolved && o.z<-depth){
       o.resolved=true;
       if (o.clearedAir){
         game.score+=100;
@@ -3865,7 +4025,7 @@ function updateGameStep(dt){
     }
   });
   game.obstacles=game.obstacles.filter(function(o){
-    return o.z>-18||o.pendingHit;
+    return o.z>-18;
   });
 }
 
@@ -4395,17 +4555,21 @@ function drawPeachBody(ctx,s,runPhase,jumpH){
 function drawPikachuBody(ctx,s,runPhase,jumpH){
   var air=jumpH>0||hitActive();
   var swing=air?0:Math.sin(runPhase);
-  var wag=Math.sin(runPhase*0.9)*0.15+(air?0.28:0);
+  var wag=Math.sin(runPhase*0.9)*0.09+(air?0.08:0);   /* 꼬리 흔들림: 몸 앞을 가로지르지 않는 작은 각도 */
   var squash=air?1.04:1+Math.sin(runPhase*2)*0.055;
   ctx.save();
   ctx.scale(2-squash,squash);
-  /* 번개 꼬리: 몸 뒤에서 시작해 오른쪽 밖으로 굵게 솟는다 */
+  /* 번개 꼬리: 가장 뒤 레이어(몸통·팔·발보다 먼저 그림).
+     뿌리는 등 아래쪽 뒤(몸통 실루엣 안)에 있어 몸에 가려지고,
+     몸 오른쪽 밖으로 나온 번개 끝부분만 옆에서 보인다. 몸 앞을 가리지 않는다. */
   ctx.save();
-  ctx.translate(s*0.22,-s*0.30); ctx.rotate(wag);
-  crayonShape(ctx,[[0,s*0.08],[s*0.34,s*0.12],[s*0.22,-s*0.12],[s*0.54,-s*0.18],
-                   [s*0.34,-s*0.80],[s*0.04,-s*0.68],[s*0.14,-s*0.38],[-s*0.08,-s*0.30]],
+  ctx.translate(s*0.14,-s*0.14); ctx.rotate(wag);
+  crayonShape(ctx,[[-s*0.14,s*0.09],[s*0.16,s*0.11],[s*0.07,-s*0.05],[s*0.32,-s*0.08],
+                   [s*0.22,-s*0.24],[s*0.58,-s*0.34],[s*0.88,-s*0.72],[s*0.48,-s*0.58],
+                   [s*0.34,-s*0.32],[s*0.08,-s*0.26],[-s*0.06,-s*0.12]],
               "#ffd83d",CRAYON_INK,600,s*0.03);
-  crayonShape(ctx,[[0,s*0.07],[s*0.19,s*0.09],[s*0.13,-s*0.11],[-s*0.05,-s*0.13]],
+  /* 갈색 뿌리 띠: 몸 밖으로 나오는 지점에서만 살짝 보인다 */
+  crayonShape(ctx,[[s*0.20,-s*0.22],[s*0.40,-s*0.27],[s*0.42,-s*0.42],[s*0.26,-s*0.36]],
               "#8a5a2b",null,612,s*0.02);
   ctx.restore();
   /* 귀: 짧고 굵은 잎 모양. 곧게 서지 않고 바깥쪽 아래로 처지며,
@@ -4516,7 +4680,8 @@ function characterSprite(size,runPhase,jumpH){
   var key=activeCharacter+"|"+sizeBucket+"|"+phaseBucket+"|"+jumpBucket+"|"+hitState+"|"+timeBucket;
   var sprite=characterSpriteCache.get(key);
   if (!sprite){
-    var w=Math.ceil(sizeBucket*1.95), h=Math.ceil(sizeBucket*1.98);
+    var w=Math.ceil(sizeBucket*(activeCharacter==="pikachu"?2.35:1.95)),
+        h=Math.ceil(sizeBucket*1.98);
     var canvas=document.createElement("canvas");
     canvas.width=w; canvas.height=h;
     var sctx=canvas.getContext("2d");
@@ -5735,6 +5900,7 @@ var lastTextAt=0, lastHudAt=0;
 function updateTexts(now){
   if (now-lastHudAt<66) return;   /* HUD DOM 갱신은 약 15fps로 제한 (렉 방지) */
   lastHudAt=now;
+  if (game.lives!==lastPaintedLives) renderLives(-1,null);
   $("hudScore").textContent=game.score.toLocaleString("ko-KR");
   $("hudStage").textContent=game.stage;
   $("hudTimeLeft").textContent=Math.ceil(game.timeLeft);
@@ -5887,6 +6053,7 @@ function setMode(mode){
   $("statsAntarctic").className="stats"+(mode==="antarctic"?"":" hidden");
   $("statsSwim").className="stats"+(mode==="swim"?"":" hidden");
   $("scoreBox").style.display=mode==="antarctic"?"":"none";
+  $("livesHud").style.display=mode==="antarctic"?"flex":"none";
   $("lateralInd").style.display=mode==="antarctic"?"flex":"none";
   $("cadenceLabel").textContent="걸음/분 (발차기)";
   setMsg(mode==="swim"
@@ -6159,6 +6326,7 @@ function beginRun(){
     applyThemeTexts(false);
     state.elapsed=0; state.distance=0; game.totalTraveled=0;
     resetDemoAutopilot();
+    resetLives();
     resetStage(1,false);
     game.banner="STAGE 1";
     game.bannerSub=activeTheme().goal+"까지 "+Math.round(game.rest)+"m · 제한시간 "+Math.round(game.timeLeft)+"초";
@@ -6281,6 +6449,7 @@ $("resetBtn").addEventListener("click",function(){
   game.obstacles=[]; game.popups=[]; game.banner=""; game.bannerT=0;
   game.penguinX=0; game.jumpH=0; game.jumpV=0; clearHitEffects();
   game.traveled=0; game.totalTraveled=0;
+  resetLives();
   activeCharacter=selectedCharacter; applyThemeTexts(false);
   $("countdown").classList.remove("show");
   $("startBtn").textContent="▶ 시작"; $("startBtn").disabled=false;
@@ -6405,6 +6574,7 @@ function buildViewState(){
       timeLeft:game.timeLeft, penguinX:game.penguinX, jumpH:game.jumpH,
       jumpV:game.jumpV, tumble:game.tumble, sink:game.sink, respawn:game.respawn,
       invuln:game.invuln, shake:game.shake, fallDir:game.fallDir, lastHit:game.lastHit,
+      lives:game.lives, maxLives:game.maxLives, overReason:game.overReason,
       banner:game.banner,
       bannerSub:game.bannerSub, bannerT:game.bannerT, snowPhase:game.snowPhase,
       traveled:game.traveled, totalTraveled:game.totalTraveled,
@@ -6422,6 +6592,7 @@ function buildViewState(){
       distance:goSnapshot?goSnapshot.distance:game.totalTraveled,
       stage:goSnapshot?goSnapshot.stage:game.stage,
       score:goSnapshot?goSnapshot.score:game.score,
+      reason:goSnapshot?goSnapshot.reason:(game.overReason||"time"),
       nameValue:$("nameInput").value, listening:listening,
       interim:$("interimText").textContent,
       myRank:$("goMyRank").textContent,
@@ -6449,6 +6620,8 @@ function applyViewState(view){
   game.jumpV=g.jumpV; game.tumble=g.tumble; game.sink=g.sink||0;
   game.respawn=g.respawn||0; game.invuln=g.invuln||0; game.shake=g.shake||0;
   game.fallDir=g.fallDir||1; game.lastHit=g.lastHit||""; game.banner=g.banner;
+  if (typeof g.lives==="number") game.lives=g.lives;
+  if (g.overReason!=null) game.overReason=g.overReason;
   game.bannerSub=g.bannerSub; game.bannerT=g.bannerT; game.snowPhase=g.snowPhase;
   game.traveled=g.traveled; game.totalTraveled=g.totalTraveled;
   game.obstacles=g.obstacles||[]; game.popups=g.popups||[];
@@ -6517,7 +6690,7 @@ function tvDemoView(now){
     game:{phase:"playing",score:Math.floor(t*37)%9000,stage:1,
       rest:1800-((t*26)%1500),timeLeft:Math.max(5,80-(t%72)),
       penguinX:px,jumpH:jumpH,jumpV:0,tumble:0,sink:0,respawn:0,invuln:0,shake:0,
-      fallDir:1,lastHit:"",banner:"",bannerSub:"",bannerT:0,
+      fallDir:1,lastHit:"",lives:5,maxLives:5,overReason:"",banner:"",bannerSub:"",bannerT:0,
       snowPhase:t*26,traveled:(t*26)%1800,totalTraveled:(t*26)%1800,
       obstacles:obstacles,popups:[]},
     go:{visible:false,step:"name",time:0,distance:0,stage:1,score:0,
@@ -6525,8 +6698,20 @@ function tvDemoView(now){
       gestureType:null,gestureProgress:0,gestureConfirmed:null,status:""},
     rankVisible:false,ranking:null};
 }
+var tvPrevLives=null;
 function updateTvOverlay(view){
   var antarctic = view.mode==="antarctic";
+  $("tvLivesHud").style.display=antarctic?"flex":"none";
+  var tvLives=(view.game&&typeof view.game.lives==="number")?view.game.lives:5;
+  if (tvPrevLives===null||tvLives!==tvPrevLives){
+    var animIdx=-1, animCls=null;
+    if (tvPrevLives!==null&&tvLives<tvPrevLives){ animIdx=tvLives; animCls="breaking";
+      floatLives($("tvLivesFloat"),"💔 -1",false); }
+    else if (tvPrevLives!==null&&tvLives>tvPrevLives){ animIdx=tvLives-1; animCls="healed";
+      floatLives($("tvLivesFloat"),"💗 +1",true); }
+    paintHearts($("tvLivesHud"),tvLives,animIdx,animCls);
+    tvPrevLives=tvLives;
+  }
   $("tvScoreBox").style.display = antarctic?"":"none";
   $("tvStatsAntarctic").className="stats"+(antarctic?"":" hidden");
   $("tvStatsSwim").className="stats"+(antarctic?" hidden":"");
@@ -6558,6 +6743,10 @@ function updateTvOverlay(view){
   var go=view.go||{visible:false};
   $("tvGameOver").hidden=!go.visible;
   if (go.visible){
+    $("tvGoTitle").textContent=go.reason==="lives"?"💔 게임오버!":"🏁 게임 종료!";
+    var tvRs=$("tvGoReason");
+    tvRs.textContent=goReasonText(go.reason||"time");
+    tvRs.className="go-reason"+(go.reason==="lives"?"":" time");
     $("tvGoTime").textContent=fmtTime(go.time);
     $("tvGoDist").textContent=fmtDistance(go.distance);
     $("tvGoStage").textContent=go.stage;
