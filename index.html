@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>모션인식 게임 — 슈퍼마리오 / 피카츄 러닝</title>
+<title>모션인식 게임 — 프린세스 피치 / 피카츄 러닝</title>
 <script id="hatch-space-target">
   (() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -338,7 +338,7 @@
     box-shadow:0 10px 30px rgba(0,0,0,.5);
   }
   .pip.hidden{display:none}
-  .pip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+  .pip video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
   .pip canvas{position:absolute;inset:0;width:100%;height:100%}
   .pip .pip-label{
     position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;
@@ -900,7 +900,7 @@
     <span class="arrow" id="tvLatRight">▶</span><span class="zone" id="tvLatZone">중앙</span>
   </div>
   <div class="tv-waiting" id="tvWaiting">
-    <div class="t" id="tvWaitingTitle">🍄 슈퍼마리오 러닝</div>
+    <div class="t" id="tvWaitingTitle">👑 프린세스 피치 러닝</div>
     <div class="d" id="tvWaitingText">폰에서 연결을 기다리는 중입니다.<br>
       폰 창에서 <b>‘TV로 송출’ → 유선(HDMI · DeX)</b> 패널의 🟢 연결을 확인하세요.<br>
       폰 화면과 이 창은 <b>같은 Chrome</b>이어야 동기화됩니다. 이 창이 폰 화면이면 왼쪽 위 버튼으로 개발자 화면에 돌아가세요.</div>
@@ -918,7 +918,7 @@
       <div class="go-title" id="tvGoTitle">🏁 게임 종료!</div>
       <div class="go-main">
         <div class="go-stat"><div class="go-k">⏱️ 플레이 시간</div><div class="go-v" id="tvGoTime">0:00</div></div>
-        <div class="go-stat"><div class="go-k" id="tvGoDistLabel">🍄 총 이동 거리</div><div class="go-v" id="tvGoDist">0 m</div></div>
+        <div class="go-stat"><div class="go-k" id="tvGoDistLabel">👑 총 이동 거리</div><div class="go-v" id="tvGoDist">0 m</div></div>
       </div>
       <div class="go-sub"><span>도달 스테이지 <b id="tvGoStage">1</b></span><span>점수 <b id="tvGoScore">0</b>점</span></div>
       <div id="tvGoName">
@@ -953,10 +953,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-8<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-9<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-8</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-9</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -993,32 +993,43 @@
             <filter id="crayonRough"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
           </defs>
           <g filter="url(#crayonRough)" stroke="#4a3220" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M52 92 L48 110 L66 110 L68 96 L72 96 L74 110 L92 110 L88 92 Z" fill="#2456c8"/>
-            <ellipse cx="52" cy="112" rx="13" ry="5.5" fill="#8a5220"/><ellipse cx="88" cy="112" rx="13" ry="5.5" fill="#8a5220"/>
-            <path d="M46 68 Q70 60 94 68 L97 96 Q70 104 43 96 Z" fill="#2456c8"/>
-            <path d="M44 66 Q42 52 58 50 L82 50 Q98 52 96 66 L84 70 L56 70 Z" fill="#e8382a"/>
-            <path d="M54 50 L62 50 L62 72 L54 72 Z" fill="#2b66d8"/><path d="M78 50 L86 50 L86 72 L78 72 Z" fill="#2b66d8"/>
-            <circle cx="58" cy="74" r="4" fill="#ffd83d"/><circle cx="82" cy="74" r="4" fill="#ffd83d"/>
-            <path d="M46 66 Q30 72 32 86" fill="none" stroke="#e8382a" stroke-width="10"/>
-            <path d="M94 66 Q110 72 108 86" fill="none" stroke="#e8382a" stroke-width="10"/>
-            <circle cx="32" cy="89" r="8.5" fill="#fff8e6"/><circle cx="108" cy="89" r="8.5" fill="#fff8e6"/>
-            <ellipse cx="70" cy="38" rx="30" ry="27" fill="#ffcf9e"/>
-            <circle cx="41" cy="40" r="6" fill="#ffb37e"/><circle cx="99" cy="40" r="6" fill="#ffb37e"/>
-            <path d="M40 34 Q42 8 70 8 Q100 8 100 34 L116 39 Q117 46 104 45 L42 42 Q30 41 40 34Z" fill="#e8382a"/>
-            <circle cx="70" cy="20" r="8" fill="#fff8e6"/><path d="M65.5 25 L65.5 15 L70 20.5 L74.5 15 L74.5 25" fill="none" stroke="#e8382a" stroke-width="2.8"/>
-            <ellipse cx="58" cy="38" rx="5.5" ry="7.5" fill="#fff"/><ellipse cx="82" cy="38" rx="5.5" ry="7.5" fill="#fff"/>
-            <ellipse cx="58.8" cy="39" rx="3" ry="4.8" fill="#33261a" stroke="none"/><ellipse cx="82.8" cy="39" rx="3" ry="4.8" fill="#33261a" stroke="none"/>
-            <circle cx="57.6" cy="36.6" r="1.5" fill="#fff" stroke="none"/><circle cx="81.6" cy="36.6" r="1.5" fill="#fff" stroke="none"/>
-            <path d="M50 29 Q58 26 65 29 M75 29 Q82 26 90 29" fill="none" stroke="#5a3a22" stroke-width="3"/>
-            <ellipse cx="70" cy="46" rx="7.5" ry="5.8" fill="#ffb37e"/>
-            <path d="M52 52 Q60 58 70 54 Q80 58 88 52 Q86 62 70 61 Q54 62 52 52Z" fill="#5a3a22"/>
-            <path d="M62 60 Q70 68 78 60 Q76 68 70 68 Q64 68 62 60Z" fill="#a83226"/>
-            <ellipse cx="70" cy="65.5" rx="4" ry="2.4" fill="#ff8fa3" stroke="none"/>
-            <ellipse cx="47" cy="50" rx="6" ry="3.8" fill="rgba(255,130,160,.75)" stroke="none"/>
-            <ellipse cx="93" cy="50" rx="6" ry="3.8" fill="rgba(255,130,160,.75)" stroke="none"/>
+            <!-- 긴 금발 (뒤) -->
+            <path d="M42 30 Q34 62 40 88 Q46 96 52 86 L54 44 Z" fill="#f7c948"/>
+            <path d="M98 30 Q106 62 100 88 Q94 96 88 86 L86 44 Z" fill="#f7c948"/>
+            <!-- 분홍 드레스 치마 -->
+            <path d="M56 62 L84 62 L104 108 Q70 117 36 108 Z" fill="#f78fb8"/>
+            <path d="M48 92 Q70 100 92 92 L98 106 Q70 114 42 106 Z" fill="#f9a8c9" stroke="none"/>
+            <path d="M62 66 L56 104 M78 66 L84 104" fill="none" stroke="#e56aa0" stroke-width="2.4"/>
+            <!-- 신발 -->
+            <ellipse cx="56" cy="112" rx="10" ry="4.5" fill="#e23b6e"/><ellipse cx="84" cy="112" rx="10" ry="4.5" fill="#e23b6e"/>
+            <!-- 몸통 + 파란 브로치 -->
+            <path d="M54 48 Q70 43 86 48 L84 66 Q70 70 56 66 Z" fill="#f78fb8"/>
+            <ellipse cx="70" cy="55" rx="7" ry="8.5" fill="#3aa7e8"/>
+            <ellipse cx="67.5" cy="52" rx="2.4" ry="3.4" fill="#bfe9ff" stroke="none"/>
+            <!-- 팔 + 흰 장갑 -->
+            <path d="M56 52 Q40 58 38 74" fill="none" stroke="#ffcf9e" stroke-width="9"/>
+            <path d="M84 52 Q100 58 102 74" fill="none" stroke="#ffcf9e" stroke-width="9"/>
+            <circle cx="38" cy="78" r="8" fill="#fff8e6"/><circle cx="102" cy="78" r="8" fill="#fff8e6"/>
+            <!-- 얼굴 -->
+            <ellipse cx="70" cy="34" rx="27" ry="25" fill="#ffe3c2"/>
+            <path d="M43 32 Q44 10 70 9 Q96 10 97 32 Q90 20 78 24 Q84 15 70 15 Q54 15 60 25 Q48 20 43 32Z" fill="#f7c948"/>
+            <!-- 왕관 -->
+            <path d="M58 12 L60 2 L66 9 L70 0 L74 9 L80 2 L82 12 Q70 16 58 12Z" fill="#ffd83d"/>
+            <circle cx="65" cy="10" r="2.2" fill="#e23b6e" stroke="none"/><circle cx="75" cy="10" r="2.2" fill="#3aa7e8" stroke="none"/>
+            <!-- 파란 눈 -->
+            <ellipse cx="59" cy="36" rx="5" ry="7" fill="#fff"/><ellipse cx="81" cy="36" rx="5" ry="7" fill="#fff"/>
+            <ellipse cx="59.6" cy="37" rx="3" ry="4.6" fill="#2b7fd4" stroke="none"/><ellipse cx="81.6" cy="37" rx="3" ry="4.6" fill="#2b7fd4" stroke="none"/>
+            <circle cx="58.4" cy="34.6" r="1.4" fill="#fff" stroke="none"/><circle cx="80.4" cy="34.6" r="1.4" fill="#fff" stroke="none"/>
+            <path d="M52 30 Q57 27 63 30 M77 30 Q83 27 88 30" fill="none" stroke="#8a5a2b" stroke-width="2.6"/>
+            <path d="M70 42 Q68 45 70 46" fill="none" stroke="#e8a06a" stroke-width="2.2"/>
+            <path d="M62 50 Q70 56 78 50 Q76 58 70 58 Q64 58 62 50Z" fill="#e23b6e"/>
+            <ellipse cx="48" cy="46" rx="6" ry="3.8" fill="rgba(255,130,160,.8)" stroke="none"/>
+            <ellipse cx="92" cy="46" rx="6" ry="3.8" fill="rgba(255,130,160,.8)" stroke="none"/>
+            <!-- 귀걸이 -->
+            <circle cx="44" cy="44" r="3" fill="#3aa7e8"/><circle cx="96" cy="44" r="3" fill="#3aa7e8"/>
           </g>
         </svg>
-        <span class="char-name">🍄 슈퍼마리오 버전</span>
+        <span class="char-name">👑 프린세스 피치 버전</span>
         <span class="char-desc">가시 블록 · 대포 · 용암 구덩이<br>굼바 · 엉금엉금 · 식인꽃</span>
         <span class="char-pick">이 캐릭터로 달리기</span>
       </button>
@@ -1061,7 +1072,7 @@
         <div class="go-title">🏁 게임 종료!</div>
         <div class="go-main">
           <div class="go-stat"><div class="go-k">⏱️ 플레이 시간</div><div class="go-v" id="goTime">0:00</div></div>
-          <div class="go-stat"><div class="go-k" id="goDistLabel">🍄 총 이동 거리</div><div class="go-v" id="goDist">0 m</div></div>
+          <div class="go-stat"><div class="go-k" id="goDistLabel">👑 총 이동 거리</div><div class="go-v" id="goDist">0 m</div></div>
         </div>
         <div class="go-sub">
           <span>도달 스테이지 <b id="goStage">1</b></span>
@@ -1171,7 +1182,7 @@
   <p class="msg" id="msg">캐릭터를 고르고 달려서 제한시간 안에 목표 지점에 도착하세요. <b>제자리 달리기</b>로 전진, <b>몸을 좌우로 이동</b>해 장애물을 피하고, <b>양발로 점프</b>해 구덩이를 뛰어넘으세요.</p>
   <div class="char-bar" role="group" aria-label="캐릭터 선택 (개발자 패널)">
     <span class="char-bar-label">🎨 캐릭터 선택</span>
-    <button type="button" class="mario" data-character="mario" aria-pressed="true">🍄 슈퍼마리오</button>
+    <button type="button" class="mario" data-character="mario" aria-pressed="true">👑 프린세스 피치</button>
     <button type="button" class="pikachu" data-character="pikachu" aria-pressed="false">⚡ 피카츄</button>
     <span class="char-status" id="charStatus"></span>
   </div>
@@ -1179,7 +1190,7 @@
 
     <section class="panel" aria-label="카메라와 인식 상태">
       <h2>📷 카메라 · 포즈 인식</h2>
-      <p class="desc">기본은 <b style="color:var(--ink)">뒷면 카메라</b>입니다. 휴대폰을 앞에 세우고 뒷면 카메라가 플레이어를 향하게 두세요. 전신이 화면에 들어오도록 2~3m 떨어지는 것이 좋습니다.</p>
+      <p class="desc">기본은 <b style="color:var(--ink)">뒷면 카메라</b>입니다. 휴대폰을 앞에 세우고 뒷면 카메라가 플레이어를 향하게 두세요. 머리부터 발끝까지 <b style="color:var(--ink)">점선 가이드 박스</b> 안에 들어오도록 2~3m 떨어져 서세요. 손·발이 박스 밖으로 나가면 인식이 약해집니다.</p>
     <div class="pip in-panel" id="pip">
       <span class="pip-label" id="pipLabel">카메라</span>
       <video id="cam" playsinline muted></video>
@@ -1206,7 +1217,7 @@
     </section>
 
     <section class="panel" aria-label="조작 방법">
-      <h2 id="howtoTitle">🍄 조작 방법</h2>
+      <h2 id="howtoTitle">👑 조작 방법</h2>
       <p class="desc">세 가지 동작을 정확히 인식하는 것이 이번 단계의 목표입니다. 아래 연습 모드에서 하나씩 확인해보세요.</p>
       <div class="howto">
         <div class="row"><div class="ico">🏃</div><div><b>달리기 = 전진 속도</b><br>제자리에서 무릎을 높이 올리고 팔을 크게 흔들수록 캐릭터가 빨라집니다. 멈추면 감속합니다.</div></div>
@@ -1237,13 +1248,13 @@
       <p class="desc">인식이 둔하거나 과하게 반응하면 여기서 맞춰보세요. 조정값은 즉시 반영됩니다.</p>
       <div class="slider-group">↔️ 좌우 이동</div>
       <div class="slider-row">
-        <label>좌우 민감도 <output id="latSensOut">1.10×</output></label>
-        <input type="range" id="latSens" min="0.4" max="2.5" step="0.05" value="1.1">
+        <label>좌우 민감도 <output id="latSensOut">2.20×</output></label>
+        <input type="range" id="latSens" min="0.4" max="3.5" step="0.05" value="2.2">
         <div class="hint">몸을 옮긴 거리에 비해 캐릭터가 얼마나 멀리 움직이는지입니다.</div>
       </div>
       <div class="slider-row">
-        <label>데드존 <output id="deadzoneOut">0.12</output></label>
-        <input type="range" id="deadzone" min="0" max="0.4" step="0.01" value="0.12">
+        <label>데드존 <output id="deadzoneOut">0.05</output></label>
+        <input type="range" id="deadzone" min="0" max="0.4" step="0.01" value="0.05">
         <div class="hint">중앙 부근의 작은 흔들림을 무시하는 범위입니다. 캐릭터가 자꾸 떨리면 올려보세요.</div>
       </div>
       <div class="slider-group">⬆️ 점프</div>
@@ -1264,13 +1275,13 @@
         <div class="hint">무릎을 높이·빠르게 올릴수록 속도에 크게 반영됩니다.</div>
       </div>
       <div class="slider-row">
-        <label>팔 가중치 <output id="armWOut">0.70</output></label>
-        <input type="range" id="armW" min="0" max="2" step="0.05" value="0.7">
+        <label>팔 가중치 <output id="armWOut">1.00</output></label>
+        <input type="range" id="armW" min="0" max="2" step="0.05" value="1">
         <div class="hint">팔 흔들기(달리기) / 팔 돌리기(수영)의 반영 비율입니다.</div>
       </div>
       <div class="slider-row">
         <label>감쇠 속도 <output id="decayOut">보통</output></label>
-        <input type="range" id="decay" min="0.4" max="3" step="0.1" value="1.2">
+        <input type="range" id="decay" min="0.4" max="3" step="0.1" value="0.9">
         <div class="hint">동작을 멈췄을 때 속도가 줄어드는 빠르기입니다.</div>
       </div>
     </section>
@@ -1297,6 +1308,13 @@
         <div class="d"><div class="v" id="dbgSpeed">0.0 m/s</div><div class="k">달리기 속도</div></div>
         <div class="d"><div class="v" id="dbgGesture">—</div><div class="k">O/X 판정 (게임오버에서만)</div></div>
         <div class="d"><div class="v" id="dbgWristSep">—</div><div class="k">손목 간격 (어깨너비 배)</div></div>
+        <div class="d"><div class="v" id="dbgKneeContrib">0.0</div><div class="k">무릎 기여 (km/h)</div></div>
+        <div class="d"><div class="v" id="dbgArmContrib">0.0</div><div class="k">팔 기여 (km/h)</div></div>
+        <div class="d"><div class="v" id="dbgBounceContrib">0.0</div><div class="k">바운스 기여 (km/h)</div></div>
+        <div class="d"><div class="v" id="dbgTargetSpeed">0.0</div><div class="k">목표 속도 (km/h)</div></div>
+        <div class="d"><div class="v" id="dbgCadence">0</div><div class="k">무릎 교대 (회/분)</div></div>
+        <div class="d"><div class="v" id="dbgLegConf">—</div><div class="k">다리 인식 신뢰도</div></div>
+        <div class="d" style="grid-column:1/-1"><div class="v" id="dbgJoints" style="font-size:15px">얼굴 — · 손 — · 팔꿈치 — · 허리 — · 무릎 — · 발 —</div><div class="k">관절별 인식 상태 (✓ 잘 잡힘 · △ 약함 · ✗ 안 잡힘)</div></div>
       </div>
       <ul class="jump-log" id="jumpLog">
         <li class="none">아직 감지된 점프가 없습니다 — 양발로 점프해보세요</li>
@@ -1621,18 +1639,31 @@ var state = {
   landmarks: null, confidence: 0, fps: 0, lastPoseAt: 0,
   wakeLock: null
 };
-var tuning = { sens:1, kneeW:1, armW:0.7, decay:1.2, latSens:1.1, deadzone:0.12, jumpSens:1 };
+var tuning = { sens:1, kneeW:1, armW:1, decay:0.9, latSens:2.2, deadzone:0.05, jumpSens:1 };
 var metrics = {
   kneeLift:0, armHz:0, cadence:0,
   leftHand:null, rightHand:null, leftHandSpeed:0, rightHandSpeed:0,
-  hipOffset:0, hipUpVel:0, ankUpVel:0, wristSep:0
+  hipOffset:0, hipUpVel:0, ankUpVel:0, wristSep:0,
+  kneeContrib:0, armContrib:0, bounceContrib:0, activity:0,
+  legConf:0, upperConf:0, kneeAmp:0, armAmp:0, bounceAmp:0, tilt:0,
+  joints:{face:0,hand:0,elbow:0,waist:0,knee:0,foot:0}
 };
-var LM = { nose:0, lSh:11, rSh:12, lEl:13, rEl:14, lWr:15, rWr:16,
-           lHip:23, rHip:24, lKnee:25, rKnee:26, lAnk:27, rAnk:28 };
-var BONES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],
-             [23,25],[25,27],[24,26],[26,28]];
+var LM = { nose:0, lEye:2, rEye:5, lEar:7, rEar:8, mouthL:9, mouthR:10,
+           lSh:11, rSh:12, lEl:13, rEl:14, lWr:15, rWr:16,
+           lPinky:17, rPinky:18, lIndex:19, rIndex:20, lThumb:21, rThumb:22,
+           lHip:23, rHip:24, lKnee:25, rKnee:26, lAnk:27, rAnk:28,
+           lHeel:29, rHeel:30, lToe:31, rToe:32 };
+/* 부위별 뼈대: 얼굴/왼팔/오른팔/몸통/왼다리/오른다리 색 구분, 손가락·발끝까지 연결 */
+var BONE_GROUPS=[
+  {color:"#ffd83d",bones:[[0,2],[0,5],[2,7],[5,8],[0,9],[0,10],[9,10]]},
+  {color:"#38bdf8",bones:[[11,13],[13,15],[15,17],[15,19],[15,21],[17,19]]},
+  {color:"#fb7185",bones:[[12,14],[14,16],[16,18],[16,20],[16,22],[18,20]]},
+  {color:"#f8fafc",bones:[[11,12],[11,23],[12,24],[23,24]]},
+  {color:"#2dd4bf",bones:[[23,25],[25,27],[27,29],[27,31],[29,31]]},
+  {color:"#a78bfa",bones:[[24,26],[26,28],[28,30],[28,32],[30,32]]}
+];
 
-/* ================= 캐릭터 테마 (슈퍼마리오 / 피카츄) =================
+/* ================= 캐릭터 테마 (프린세스 피치 / 피카츄) =================
    공식 이미지·스프라이트·음원은 쓰지 않는다. 캐릭터·장애물·배경은 전부
    캔버스 코드로 직접 그린 크레용 종이 그림이다.
    selectedCharacter=사용자가 고른 캐릭터(기억됨), activeCharacter=지금 화면/게임의 캐릭터.
@@ -1640,9 +1671,9 @@ var BONES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],
 var CHARACTER_KEY="motion-game-character-v1";
 var CHARACTERS={
   mario:{
-    id:"mario", name:"슈퍼마리오", icon:"🍄", title:"🍄 슈퍼마리오 러닝",
+    id:"mario", name:"프린세스 피치", icon:"👑", title:"👑 프린세스 피치 러닝",
     goal:"성", goalIcon:"🏰", arrive:"🏰 성 도착!",
-    intro:"<b>슈퍼마리오</b>가 되어 초록 언덕을 달려 제한시간 안에 <b>성</b>에 도착하세요. "+
+    intro:"<b>프린세스 피치</b>가 되어 초록 언덕을 달려 제한시간 안에 <b>성</b>에 도착하세요. "+
       "<b>제자리 달리기</b>로 전진, <b>몸을 좌우로 이동</b>해 가시 블록·대포·굼바를 피하고, "+
       "<b>양발로 점프</b>해 용암 구덩이를 뛰어넘으세요. 코인과 버섯을 모으면 점수가 올라갑니다.",
     spawn:[["lava",0.20],["spike",0.18],["cannon",0.14],["goomba",0.14],
@@ -1682,7 +1713,7 @@ var activeCharacter=selectedCharacter;
 function themeOf(id){ return CHARACTERS[id]||CHARACTERS.mario; }
 function activeTheme(){ return themeOf(activeCharacter); }
 function characterIcon(id){
-  return id==="mario"?"🍄":id==="pikachu"?"⚡":"🐧";
+  return id==="mario"?"👑":id==="pikachu"?"⚡":"🐧";
 }
 function syncCharacterUI(){
   document.querySelectorAll("[data-character]").forEach(function(b){
@@ -2167,52 +2198,76 @@ function unwrapDelta(a,b){
   return d;
 }
 
+function visOf(lm,k){ return lm[k].visibility==null?1:lm[k].visibility; }
 function processPose(lm, now){
   var keys=[LM.lSh,LM.rSh,LM.lWr,LM.rWr,LM.lHip,LM.rHip,LM.lKnee,LM.rKnee,LM.lAnk,LM.rAnk];
   var conf=0;
-  keys.forEach(function(k){ conf += (lm[k].visibility==null?1:lm[k].visibility); });
+  keys.forEach(function(k){ conf += visOf(lm,k); });
   conf/=keys.length;
+  /* 부위별 신뢰도: 다리가 잘리거나 신뢰도가 낮아도 상체(팔+바운스)로 속도를 낸다 */
+  var upperConf=(visOf(lm,LM.lSh)+visOf(lm,LM.rSh)+visOf(lm,LM.lWr)+visOf(lm,LM.rWr)+
+                 visOf(lm,LM.lHip)+visOf(lm,LM.rHip))/6;
+  var legConf=(visOf(lm,LM.lKnee)+visOf(lm,LM.rKnee)+visOf(lm,LM.lAnk)+visOf(lm,LM.rAnk))/4;
+  metrics.legConf=legConf; metrics.upperConf=upperConf;
+  metrics.joints={
+    face:(visOf(lm,LM.nose)+visOf(lm,LM.lEye)+visOf(lm,LM.rEye)+visOf(lm,LM.lEar)+visOf(lm,LM.rEar))/5,
+    hand:(visOf(lm,LM.lWr)+visOf(lm,LM.rWr)+visOf(lm,LM.lIndex)+visOf(lm,LM.rIndex))/4,
+    elbow:(visOf(lm,LM.lEl)+visOf(lm,LM.rEl))/2,
+    waist:(visOf(lm,LM.lHip)+visOf(lm,LM.rHip))/2,
+    knee:(visOf(lm,LM.lKnee)+visOf(lm,LM.rKnee))/2,
+    foot:(visOf(lm,LM.lAnk)+visOf(lm,LM.rAnk)+visOf(lm,LM.lToe)+visOf(lm,LM.rToe))/4
+  };
   state.confidence=conf;
   state.landmarks=lm;
   state.lastPoseAt=now;
-  if (conf<0.35) return;   // 신뢰도 낮은 프레임은 입력에 쓰지 않음
+  if (conf<0.18 && upperConf<0.30) return;   // 거의 못 잡은 프레임만 버린다
 
   var hipX=(lm[LM.lHip].x+lm[LM.rHip].x)/2;
   var hipY=(lm[LM.lHip].y+lm[LM.rHip].y)/2;
-  var shoulderW=Math.max(0.05, Math.abs(lm[LM.lSh].x-lm[LM.rSh].x));
+  var shX=(lm[LM.lSh].x+lm[LM.rSh].x)/2;
+  var shY=(lm[LM.lSh].y+lm[LM.rSh].y)/2;
+  /* 몸통 중심: 골반 랜드마크가 몸통에 몰려 둔하게 움직이는 경우 어깨 중심이 보완한다 */
+  var torsoX=hipX*0.55+shX*0.45;
+  var shoulderW=Math.max(0.04, Math.abs(lm[LM.lSh].x-lm[LM.rSh].x));
 
   /* 이상치 필터: 골반이 한 프레임에 비정상적으로 튀면 무시 */
   if (prevHip && now-prevHip.t<200 &&
-      (Math.abs(hipX-prevHip.x)>0.22 || Math.abs(hipY-prevHip.y)>0.22)){
+      (Math.abs(torsoX-prevHip.x)>0.30 || Math.abs(hipY-prevHip.y)>0.30)){
     return;
   }
-  prevHip={x:hipX,y:hipY,t:now};
+  prevHip={x:torsoX,y:hipY,t:now};
 
-  /* 캘리브레이션 샘플 수집 */
+  /* 캘리브레이션 샘플 수집 (중심은 몸통 중심 기준) */
   if (calib.active){
-    calib.samples.push({hipX:hipX,hipY:hipY,shoulderW:shoulderW});
+    calib.samples.push({hipX:torsoX,hipY:hipY,shoulderW:shoulderW});
     var remain=calib.until-now;
     $("calibBar").style.width=clamp((1-remain/2000)*100,0,100)+"%";
     if (remain<=0) finishCalibration();
   }
 
   /* ---- 좌우 이동 ---- */
-  var scaleW = calib.done ? calib.shoulderW : shoulderW;
-  /* 카메라가 사람을 마주 보므로, 플레이어의 왼쪽 이동 = 이미지 x 증가 = 펭귄 왼쪽(-) */
-  var offsetNorm=(calib.hipX-hipX)/scaleW;
+  var scaleW = clamp(calib.done ? calib.shoulderW : shoulderW, 0.04, 0.45);
+  /* 카메라가 사람을 마주 보므로, 플레이어의 왼쪽 이동 = 이미지 x 증가 = 캐릭터 왼쪽(-).
+     어깨너비 1배 이동이면 최대 이동을 넘어서고, 기본 게인(2.2)에서는
+     어깨너비 약 0.5배(한 걸음)만 옮겨도 길 가장자리까지 간다. */
+  var offsetNorm=(calib.hipX-torsoX)/scaleW;
   metrics.hipOffset=offsetNorm;
   var dz=tuning.deadzone, adj=0;
   if (Math.abs(offsetNorm)>dz){
     adj=(Math.abs(offsetNorm)-dz)/(1-dz)*Math.sign(offsetNorm);
   }
-  input.lateralRaw=clamp(adj*tuning.latSens,-1,1);
+  /* 어깨 기울기 보조 신호: 몸을 기울이기만 해도 조금 따라간다 */
+  var tiltRaw=clamp(-(lm[LM.lSh].y-lm[LM.rSh].y)/scaleW,-1,1);
+  metrics.tilt+=(tiltRaw-metrics.tilt)*0.25;
+  input.lateralRaw=clamp(adj*tuning.latSens+metrics.tilt*0.18,-1,1);
   /* EMA 스무딩: 떨림 제거 + 짧은 시정수로 지연 최소화 */
-  input.lateral += (input.lateralRaw-input.lateral)*0.45;
+  input.lateral += (input.lateralRaw-input.lateral)*0.65;
   if (Math.abs(input.lateral)<0.01 && input.lateralRaw===0) input.lateral=0;
   input.zone=zoneOf(input.lateral);
 
   /* ---- 점프 감지 ---- */
-  hipHist.push({t:now,hipY:hipY,lAnkY:lm[LM.lAnk].y,rAnkY:lm[LM.rAnk].y});
+  var lFootY=(lm[LM.lAnk].y+lm[LM.lToe].y)/2, rFootY=(lm[LM.rAnk].y+lm[LM.rToe].y)/2;
+  hipHist.push({t:now,hipY:hipY,lAnkY:lFootY,rAnkY:rFootY});
   while (hipHist.length && now-hipHist[0].t>600) hipHist.shift();
   var old=null;
   for (var i=hipHist.length-2;i>=0;i--){
@@ -2223,15 +2278,20 @@ function processPose(lm, now){
   if (old){
     var dtv=(now-old.t)/1000;
     hipUpVel=((old.hipY-hipY)/dtv)/scaleW;                       // 어깨너비/초
-    var ankL=((old.lAnkY-lm[LM.lAnk].y)/dtv)/scaleW;
-    var ankR=((old.rAnkY-lm[LM.rAnk].y)/dtv)/scaleW;
+    var ankL=((old.lAnkY-lFootY)/dtv)/scaleW;
+    var ankR=((old.rAnkY-rFootY)/dtv)/scaleW;
     ankUpVel=Math.min(ankL,ankR);                                 // 양발 중 느린 쪽 기준
-    var ankLevel=Math.abs(lm[LM.lAnk].y-lm[LM.rAnk].y)/scaleW;    // 양발 높이 차이
+    var ankLevel=Math.abs(lFootY-rFootY)/scaleW;    // 양발 높이 차이
     var hipAbove=(baselineHipY-hipY)/scaleW;                      // 기준보다 골반이 위
     var js=tuning.jumpSens;
-    if (now-input.lastJumpAt>800 &&
-        hipUpVel>1.5/js && ankUpVel>1.1/js &&
-        ankLevel<0.9 && hipAbove>0.18){
+    /* 낮은 점프도 인정: 골반+양발 동시 상승이 약해도 되고,
+       다리가 잘려 발목 신호가 약하면 강한 골반 상승+양발 수평으로 인정한다.
+       달리기 바운스는 양발이 번갈아 올라 ankUpVel(느린 쪽)이 음수라 걸러진다. */
+    var jumpA = hipUpVel>0.80/js && ankUpVel>0.45/js &&
+                ankLevel<1.25 && hipAbove>0.06;
+    var jumpB = hipUpVel>1.25/js && hipAbove>0.13 && ankLevel<0.65 &&
+                (ankUpVel>-0.25 || legConf<0.45);
+    if (now-input.lastJumpAt>800 && (jumpA||jumpB)){
       input.lastJumpAt=now;
       triggerJump("motion", hipUpVel);
     }
@@ -2247,8 +2307,21 @@ function processPose(lm, now){
   }
 
   /* ---- 달리기/수영 속도 (기존 로직) ---- */
+  function jointAngle(a,b,c){
+    var v1x=lm[a].x-lm[b].x, v1y=lm[a].y-lm[b].y;
+    var v2x=lm[c].x-lm[b].x, v2y=lm[c].y-lm[b].y;
+    var d=Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y);
+    return d>0?Math.acos(clamp((v1x*v2x+v1y*v2y)/d,-1,1)):0;
+  }
   samples.push({t:now,lKneeY:lm[LM.lKnee].y,rKneeY:lm[LM.rKnee].y,
-                lWrY:lm[LM.lWr].y,rWrY:lm[LM.rWr].y});
+                lWrY:(lm[LM.lWr].y+lm[LM.lIndex].y)/2,
+                rWrY:(lm[LM.rWr].y+lm[LM.rIndex].y)/2,
+                lAnkY:lFootY,rAnkY:rFootY,hipY:hipY,shY:shY,
+                lElAng:jointAngle(LM.lSh,LM.lEl,LM.lWr),
+                rElAng:jointAngle(LM.rSh,LM.rEl,LM.rWr),
+                lKneeAng:jointAngle(LM.lHip,LM.lKnee,LM.lAnk),
+                rKneeAng:jointAngle(LM.rHip,LM.rKnee,LM.rAnk),
+                kneeRel:(Math.min(lm[LM.lKnee].y,lm[LM.rKnee].y)-hipY)/scaleW});
   while (samples.length && now-samples[0].t>2500) samples.shift();
   var kneeVel=(velOf("lKneeY",now)+velOf("rKneeY",now))/2;
   var wristVel=(velOf("lWrY",now)+velOf("rWrY",now))/2;
@@ -2257,7 +2330,8 @@ function processPose(lm, now){
   metrics.kneeLift=Math.max(0,hipY-Math.min(lm[LM.lKnee].y,lm[LM.rKnee].y));
 
   var kneeDiff=lm[LM.lKnee].y-lm[LM.rKnee].y;
-  var sign=kneeDiff>0.02?1:(kneeDiff<-0.02?-1:0);
+  var kneeThresh=0.12*scaleW;
+  var sign=kneeDiff>kneeThresh?1:(kneeDiff<-kneeThresh?-1:0);
   if (sign!==0 && prevKneeDiffSign!==0 && sign!==prevKneeDiffSign){
     state.steps++; stepTimes.push(now);
   }
@@ -2271,7 +2345,7 @@ function processPose(lm, now){
   }
 
   var wristDiff=lm[LM.lWr].y-lm[LM.rWr].y;
-  var wsign=wristDiff>0.02?1:(wristDiff<-0.02?-1:0);
+  var wsign=wristDiff>kneeThresh?1:(wristDiff<-kneeThresh?-1:0);
   if (wsign!==0 && prevWristDiffSign!==0 && wsign!==prevWristDiffSign){
     armCrossTimes.push(now);
   }
@@ -2303,19 +2377,60 @@ function processPose(lm, now){
   }
   prevAngles={t:now,l:aL,r:aR};
 
-  var kneeTerm, armTerm;
-  if (state.mode==="swim"){
-    armTerm=smoothAngVel*0.85+wristRange*0.6;
-    kneeTerm=kneeVel*0.9;
-  } else {
-    kneeTerm=kneeVel*2.0+kneeRange*3.0;
-    armTerm=wristVel*1.5+wristRange*2.0;
+  /* 속도 산출 (전면 조정):
+     모든 진폭/속도를 어깨너비(scaleW)로 나눠 몸 크기·거리와 무관하게 만든다.
+     예전에는 화면 좌표 그대로 써서 멀리 선 아이의 움직임이 작게 잡혀
+     속도가 0.7~0.9km/h에 고정됐다. 무릎 들기+교대 빈도, 팔 흔들기,
+     골반/어깨 바운스를 합산하고 낮은 구간 게인을 키운 곡선으로 변환한다.
+     보통 제자리 달리기 8~15km/h, 세게 뛰면 20km/h 이상. */
+  var kneeAmp=kneeRange/scaleW, wristAmp=wristRange/scaleW;
+  var kneeVelN=kneeVel/scaleW, wristVelN=wristVel/scaleW;
+  var bounceAmp=Math.max(rangeOf("hipY",now,1000),rangeOf("shY",now,1000)*0.85)/scaleW;
+  metrics.kneeAmp=kneeAmp; metrics.armAmp=wristAmp; metrics.bounceAmp=bounceAmp;
+  var minKneeRel=9;
+  for (var si=samples.length-1;si>=0;si--){
+    if (now-samples[si].t>900) break;
+    if (samples[si].kneeRel<minKneeRel) minKneeRel=samples[si].kneeRel;
   }
-  var confFactor=clamp(conf/0.75,0.25,1);
-  targetSpeed=clamp(tuning.sens*(tuning.kneeW*kneeTerm+tuning.armW*armTerm)*confFactor,0,12);
+  var liftScore=clamp((1.15-minKneeRel)/0.9,0,1.2);   // 무릎을 골반 높이까지 들수록 큼
+  var cadFactor=metrics.cadence>0?clamp(metrics.cadence/135,0.45,1.25):0.65;
+  var armFactor=metrics.armHz>0?clamp(metrics.armHz/1.6,0.5,1.2):0.7;
+  var kneeAngRange=(rangeOf("lKneeAng",now,1200)+rangeOf("rKneeAng",now,1200))/2;
+  var ankAmp=((rangeOf("lAnkY",now,1200)+rangeOf("rAnkY",now,1200))/2)/scaleW;
+  var kneeScore=clamp(0.38*(kneeAmp/0.80)+0.34*(kneeVelN/3.0)+
+                      0.28*clamp(kneeAngRange/1.1,0,1.3),0,1.45)*cadFactor;
+  kneeScore=0.62*kneeScore+0.20*liftScore*cadFactor+
+            0.18*clamp(ankAmp/0.9,0,1.3)*cadFactor;
+  var elAngRange=(rangeOf("lElAng",now,1200)+rangeOf("rElAng",now,1200))/2;
+  var armScore=clamp(0.42*(wristAmp/0.75)+0.36*(wristVelN/2.8)+
+                     0.22*clamp(elAngRange/1.0,0,1.3),0,1.45)*armFactor;
+  var bounceScore=clamp(bounceAmp/0.30,0,1.35)*cadFactor;
+  var confFactor=clamp(0.55+conf*0.6,0.60,1);
+  if (state.mode==="swim"){
+    var swimArm=smoothAngVel*0.55+wristAmp*0.8;
+    var swimKnee=kneeVelN*0.35;
+    targetSpeed=clamp(tuning.sens*(tuning.kneeW*swimKnee+tuning.armW*swimArm)*confFactor,0,7.6);
+    metrics.kneeContrib=tuning.kneeW*swimKnee*3.6;
+    metrics.armContrib=tuning.armW*swimArm*3.6;
+    metrics.bounceContrib=0; metrics.activity=targetSpeed/6.9;
+  } else {
+    /* 다리 신뢰도가 낮으면 무릎 비중을 줄이고 팔+바운스 비중을 늘린다 */
+    var legWgt=clamp(legConf/0.7,0.15,1);
+    var wK=0.52*legWgt*tuning.kneeW;
+    var wA=0.30*tuning.armW;
+    var wB=0.18+0.25*(1-legWgt);
+    var activity=(wK*kneeScore+wA*armScore+wB*bounceScore)*confFactor;
+    metrics.activity=activity;
+    var aEff=Math.max(0,activity-0.05);
+    targetSpeed=clamp(tuning.sens*7.3*(1-Math.exp(-1.35*aEff)),0,7.6);
+    var wSum=(wK*kneeScore+wA*armScore+wB*bounceScore)||1;
+    metrics.kneeContrib=targetSpeed*3.6*(wK*kneeScore)/wSum;
+    metrics.armContrib=targetSpeed*3.6*(wA*armScore)/wSum;
+    metrics.bounceContrib=targetSpeed*3.6*(wB*bounceScore)/wSum;
+  }
 
   graphHist.push({t:now,offset:offsetNorm,hipY:hipY,
-                  thresh:(baselineHipY===null?hipY:baselineHipY)-0.18*scaleW});
+                  thresh:(baselineHipY===null?hipY:baselineHipY)-0.08*scaleW});
   while (graphHist.length && now-graphHist[0].t>8500) graphHist.shift();
 }
 
@@ -2361,6 +2476,20 @@ function demoPose(dt){
     set(LM.lWr,0.38,0.50+0.14*swL); set(LM.rWr,0.62,0.50+0.14*swR);
     set(LM.lEl,0.36,0.40+0.05*swL); set(LM.rEl,0.64,0.40+0.05*swR);
   }
+  /* 얼굴·손가락·발끝 랜드마크도 채워 뼈대가 전신으로 그려지게 한다 */
+  var nx=lm[LM.nose].x-ox, ny=lm[LM.nose].y-oy;
+  set(LM.lEye,nx+0.025,ny-0.008); set(LM.rEye,nx-0.025,ny-0.008);
+  set(LM.lEar,nx+0.045,ny); set(LM.rEar,nx-0.045,ny);
+  set(LM.mouthL,nx+0.018,ny+0.028); set(LM.mouthR,nx-0.018,ny+0.028);
+  [[LM.lWr,LM.lPinky,LM.lIndex,LM.lThumb],[LM.rWr,LM.rPinky,LM.rIndex,LM.rThumb]]
+    .forEach(function(h){
+      var hx=lm[h[0]].x-ox, hy=lm[h[0]].y-oy;
+      set(h[1],hx+0.018,hy+0.035); set(h[2],hx,hy+0.045); set(h[3],hx-0.02,hy+0.02);
+    });
+  [[LM.lAnk,LM.lHeel,LM.lToe],[LM.rAnk,LM.rHeel,LM.rToe]].forEach(function(f){
+    var fx=lm[f[0]].x-ox, fy=lm[f[0]].y-oy;
+    set(f[1],fx,fy+0.015); set(f[2],fx+0.01,fy+0.03);
+  });
   return lm;
 }
 
@@ -2369,7 +2498,7 @@ function demoPose(dt){
    - 모델이 실패해도 카메라 미리보기는 켜진다 (인식만 안 됨).
    - 카메라가 실패해도 데모 모드/키보드는 그대로 동작한다.
    - 모델은 jsDelivr → unpkg 순으로 대체 CDN을 자동 재시도하고,
-     모델 파일도 lite(버전 고정) → lite(latest) → full 순으로 바꿔 시도한다. */
+     모델 파일은 팔다리 정확도가 높은 full을 먼저 쓰고, 실패하면 lite로 폴백한다. */
 var MODEL_SOURCES=[
   {name:"jsDelivr",
    bundle:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
@@ -2379,12 +2508,12 @@ var MODEL_SOURCES=[
    wasm:"https://unpkg.com/@mediapipe/tasks-vision@0.10.14/wasm"}
 ];
 var MODEL_ASSETS=[
+  {name:"full",
+   url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"},
   {name:"lite",
    url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"},
   {name:"lite(latest)",
-   url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"},
-  {name:"full",
-   url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"}
+   url:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"}
 ];
 var poseLandmarker=null, modelPromise=null, stream=null, lastVideoTime=-1;
 var modelState="idle";           // idle | loading | ready | failed
@@ -2628,7 +2757,7 @@ function queryCameraPermission(){
 }
 function requestCameraStream(){
   var primary={video:{facingMode:{ideal:state.facing},
-    width:{ideal:1280},height:{ideal:720}},audio:false};
+    width:{ideal:720},height:{ideal:1280}},audio:false};
   return navigator.mediaDevices.getUserMedia(primary)
     .catch(function(err){
       var name=err&&err.name;
@@ -2832,7 +2961,7 @@ var game={
   /* 충돌 연출 상태: tumble=막대/가장자리에 걸려 넘어짐, sink=구멍·크레바스에 빠짐,
      respawn=물개 충돌 후 중앙 재시작, invuln=재시작 직후 무적(깜빡임), shake=화면 흔들림 */
   sink:0, respawn:0, invuln:0, shake:0, fallDir:1, lastHit:"",
-  obstacles:[], popups:[], spawnIn:120, traveled:0, totalTraveled:0,
+  obstacles:[], popups:[], spawnIn:120, nextGap:310, traveled:0, totalTraveled:0,
   banner:"", bannerSub:"", bannerT:0, clearT:0, snowPhase:0
 };
 var TRIP_DUR=1.4, SINK_DUR=1.9, RESPAWN_DUR=1.7;
@@ -2858,6 +2987,11 @@ function resetStage(n, keepScore){
   game.penguinX=0; game.jumpH=0; game.jumpV=0; clearHitEffects();
   if (!keepScore) game.score=0;
   game.phase="playing";
+  /* 스테이지마다 다른 시드로 패턴을 새로 섞고, 첫 장애물이 너무 늦게
+     오지 않도록 길 위에 미리 두 개를 배치한다 (간격은 충분히 벌린다) */
+  resetSpawnPattern(n);
+  spawnObstacle(150);
+  spawnObstacle(430);
 }
 function addPopup(text,x,color){
   game.popups.push({text:text,x:x,y:0,t:0,color:color||"#fff"});
@@ -2866,7 +3000,7 @@ function addPopup(text,x,color){
    need=통과에 필요한 점프 높이, kind=충돌 종류(trip 넘어짐/sink 빠짐/respawn 중앙 재시작/collect 수집).
    착지 지점이 이 깊이 안이면 충돌한다. 테마가 달라도 충돌 3종은 같다. */
 var OBSTACLE_SPEC={
-  /* 슈퍼마리오 테마 */
+  /* 프린세스 피치 테마 (내부 id는 mario 유지) */
   spike:   {w:0.36,depth:5, need:0.30,kind:"trip",   label:"가시 블록",
             hit:"가시에 찔렸어요!", sub:"가시 블록에 걸렸어요 · 일어나서 다시 달려요"},
   cannon:  {w:0.40,depth:6, need:0.34,kind:"trip",   label:"대포",
@@ -2910,35 +3044,94 @@ var OBSTACLE_SPEC={
   fish:    {w:0.30,depth:5, need:0,   kind:"collect",label:"물고기", icon:"🐟", pts:200}
 };
 function obstacleSpec(type){ return OBSTACLE_SPEC[type]||OBSTACLE_SPEC.trap; }
-var lastObstacleX=null;
+/* 장애물 패턴: 실행마다 다른 시드 + 스테이지별 시드로 섞는 셔플 백.
+   같은 종류 연속 반복 금지, 좌우 위치는 직전 위치·등차 패턴을 피해 고르고,
+   간격은 매번 다르게 뽑는다. 최소 간격(MIN_GAP) 안에는 절대 겹쳐 만들지 않는다. */
+var MIN_OBSTACLE_GAP=170;
+var spawnSeedBase=(Date.now()^Math.floor(Math.random()*0xffffff))>>>0;
+var spawnRng=Math.random, spawnBag=[], lastSpawnType=null, spawnXHist=[];
+function mulberry32(seed){
+  var a=seed>>>0;
+  return function(){
+    a|=0; a=(a+0x6D2B79F5)|0;
+    var t=Math.imul(a^(a>>>15),1|a);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function resetSpawnPattern(stage){
+  spawnRng=mulberry32((spawnSeedBase^(stage*7919)^(activeCharacter==="pikachu"?0x9e37:0x51f7))>>>0);
+  spawnBag=[]; lastSpawnType=null; spawnXHist=[];
+  game.nextGap=stageConfig(stage).spacing;
+}
+function nextSpawnType(){
+  var table=activeTheme().spawn;
+  if (!spawnBag.length){
+    /* 가중치만큼 담은 백을 섞는다 (순서가 매번 달라진다) */
+    table.forEach(function(sp){
+      var n=Math.max(1,Math.round(sp[1]*20));
+      for (var i=0;i<n;i++) spawnBag.push(sp[0]);
+    });
+    for (var i=spawnBag.length-1;i>0;i--){
+      var j=Math.floor(spawnRng()*(i+1));
+      var tmp=spawnBag[i]; spawnBag[i]=spawnBag[j]; spawnBag[j]=tmp;
+    }
+  }
+  var type=spawnBag.pop();
+  if (type===lastSpawnType){
+    /* 같은 종류 연속 반복 금지: 백 안에서 다른 종류와 바꾼다 */
+    for (var k=spawnBag.length-1;k>=0;k--){
+      if (spawnBag[k]!==type){ var t2=spawnBag[k]; spawnBag[k]=type; type=t2; break; }
+    }
+  }
+  lastSpawnType=type;
+  return type;
+}
 function createObstacle(type,x,z){
   var spec=obstacleSpec(type);
   var o={type:type,x:x,w:spec.w,depth:spec.depth,need:spec.need,
          z:(z==null?VIEW_Z:z),passed:false,resolved:false,clearedAir:false,
-         hit:false,seed:Math.random()*100};
+         hit:false,seed:spawnRng()*100};
   game.obstacles.push(o);
   return o;
 }
-function spawnObstacle(){
+function spawnObstacle(z){
+  if (z==null) z=VIEW_Z;
+  /* 겹침 금지: 만들 위치 근처(최소 간격 안)에 이미 있으면 만들지 않는다.
+     수집 아이템도 같은 스트림이라 장애물과 겹치지 않는다. */
+  for (var i=0;i<game.obstacles.length;i++){
+    if (Math.abs(game.obstacles[i].z-z)<MIN_OBSTACLE_GAP) return null;
+  }
   var cfg=stageConfig(game.stage);
-  var table=activeTheme().spawn;
-  var r=Math.random(), acc=0, type=table[table.length-1][0];
-  for (var i=0;i<table.length;i++){ acc+=table[i][1]; if (r<acc){ type=table[i][0]; break; } }
+  var type=nextSpawnType();
   var spec=obstacleSpec(type);
-  var x=(Math.random()*2-1)*0.72;
-  /* 좌우로 피할 공간을 항상 남긴다: 넓은 장애물은 중앙 쪽에만 배치 */
-  if (spec.w>=0.5) x=clamp(x,-0.34,0.34);
-  else if (spec.w>=0.42) x=clamp(x,-0.5,0.5);
-  /* 직전 장애물과 반대쪽 끝으로 갑자기 튀지 않게 해 이동으로 피할 수 있게 한다 */
-  if (lastObstacleX!==null) x=clamp(x,lastObstacleX-1.15,lastObstacleX+1.15);
-  x=clamp(x,-0.78,0.78);
-  createObstacle(type,x,VIEW_Z);
-  lastObstacleX=x;
-  /* 다음 장애물까지의 거리: 기본 간격(약 2배)과 속도 비례 간격 중 큰 쪽.
-     최소 간격도 기본 간격의 0.9배 아래로 내려가지 않는다. */
-  var bySpacing=cfg.spacing*(0.9+Math.random()*0.45);
+  var xLim=spec.w>=0.5?0.34:(spec.w>=0.42?0.5:0.72);
+  var x=0, best=null, bestScore=-1;
+  for (var tries=0;tries<10;tries++){
+    var cand=(spawnRng()*2-1)*xLim;
+    var score=spawnRng()*0.35;
+    var n=spawnXHist.length;
+    if (n>=1) score+=Math.min(Math.abs(cand-spawnXHist[n-1]),0.9);
+    if (n>=2){
+      /* 좌-중-우 같은 등차 패턴이면 벌점 */
+      var predicted=spawnXHist[n-1]+(spawnXHist[n-1]-spawnXHist[n-2]);
+      if (Math.abs(cand-predicted)<0.16) score-=0.8;
+      /* 같은 쪽 세 번 연속도 벌점 */
+      if (Math.sign(cand)===Math.sign(spawnXHist[n-1]) &&
+          Math.sign(cand)===Math.sign(spawnXHist[n-2]) && Math.abs(cand)>0.25) score-=0.6;
+    }
+    if (score>bestScore){ bestScore=score; best=cand; }
+    if (score>0.75) break;
+  }
+  x=clamp(best,-0.78,0.78);
+  spawnXHist.push(x); if (spawnXHist.length>4) spawnXHist.shift();
+  var o=createObstacle(type,x,z);
+  /* 다음 간격: 기본 간격의 0.85~1.55배로 매번 다르게, 속도 비례 최소 반응거리 보장 */
+  var bySpacing=cfg.spacing*(0.85+spawnRng()*0.70);
   var bySpeed=forwardRate()*cfg.reactSec;
-  game.spawnIn=Math.max(bySpacing,bySpeed);
+  game.nextGap=Math.max(bySpacing,bySpeed,MIN_OBSTACLE_GAP+60);
+  game.spawnIn=game.nextGap;
+  return o;
 }
 function forwardRate(){
   /* 몸 속도 -> 게임 전진 속도(게임 m/s).
@@ -2982,6 +3175,15 @@ function applyHit(o,kind){
   }
 }
 function updateGame(dt){
+  /* 낮은 FPS에서도 충돌 구간을 건너뛰지 않도록 잘게 나눠 처리한다 */
+  if (dt>0.034){
+    var steps=Math.ceil(dt/0.034), sub=dt/steps;
+    for (var i=0;i<steps;i++) updateGameStep(sub);
+    return;
+  }
+  updateGameStep(dt);
+}
+function updateGameStep(dt){
   if (state.mode!=="antarctic" || practice.mode!=="game") return;
   /* 점프 물리 (연습 모드에서도 펭귄이 뛰도록 아래에서 별도 처리) */
   if (game.jumpH>0 || game.jumpV>0){
@@ -3029,8 +3231,11 @@ function updateGame(dt){
   var rate=forwardRate();
   var move=rate*dt;
   game.rest-=move; game.traveled+=move; game.totalTraveled+=move; game.snowPhase+=move;
-  game.spawnIn-=move;
-  if (game.spawnIn<=0 && game.rest>VIEW_Z+40) spawnObstacle();
+  /* 가장 먼 장애물이 다음 간격만큼 멀어졌을 때만 새로 만든다 (겹침 원천 차단) */
+  var maxZ=-1e9;
+  game.obstacles.forEach(function(o){ if (o.z>maxZ) maxZ=o.z; });
+  game.spawnIn=Math.max(0,maxZ-(VIEW_Z-(game.nextGap||310)));
+  if (maxZ<=VIEW_Z-(game.nextGap||310) && game.rest>VIEW_Z+40) spawnObstacle();
 
   if (game.rest<=0){
     game.rest=0;
@@ -3067,18 +3272,21 @@ function updateGame(dt){
      검사하므로 착지 지점이 겹쳐도 충돌하고, 충돌하면 전진이 멈춘다.
      resolved 표시로 같은 장애물에 두 번 부딪히지 않는다. */
   game.obstacles.forEach(function(o){
+    var prevZ=o.z;
     o.z-=move;
     if (o.z<=0) o.passed=true;
     var spec=obstacleSpec(o.type);
     var depth=(o.depth!=null?o.depth:spec.depth);
     var need=(o.need!=null?o.need:spec.need);
-    var inZone=(o.z<=1.5 && o.z>=-depth);
+    /* 스윕 판정: 이번 프레임에 캐릭터 평면을 지나쳤으면(낮은 FPS 포함) 검사한다 */
+    var inZone=(o.z<=1.5 && prevZ>=-depth);
     if (!o.resolved && inZone){
       var dx=Math.abs(game.penguinX-o.x);
-      /* 캐릭터 몸 반너비(0.10, 축소된 크기에 맞춤)를 더한 겹침 판정: 화면에서 몸이 닿으면 닿은 것으로 본다 */
-      var overlap=dx < (o.w/2+0.10);
+      /* 캐릭터 몸 반너비(0.14)를 더한 겹침 판정: 화면에서 몸이 닿으면 닿은 것으로 본다.
+         장애물 폭 판정은 넉넉하게 잡아 스치기만 해도 걸린다. */
+      var overlap=dx < (o.w/2+0.14);
       if (spec.kind==="collect"){
-        if (overlap){
+        if (dx < (o.w/2+0.16)){
           o.resolved=true; o.hit=true;
           var pts=(spec.pts||200)+(game.jumpH>0.18?100:0);
           game.score+=pts;
@@ -3086,14 +3294,16 @@ function updateGame(dt){
         }
       } else if (overlap){
         if (game.invuln>0||hitActive()){
-          o.resolved=true;   /* 무적/연출 중에는 연속 충돌 없이 지나간다 */
+          /* 무적/연출 중에는 판정을 미룬다. 구간을 완전히 벗어나면 아래에서
+             resolved 처리되지만, 연출이 끝나도 구간 안이면 그때 충돌한다.
+             (예전에는 여기서 resolved로 만들어 장애물을 그냥 통과했다) */
         } else if (game.jumpH>need){
           o.clearedAir=true; /* 충분히 높이 떠 있는 동안은 통과 중 */
         } else if (spec.kind==="respawn"){
           applyHit(o,"respawn");
         } else if (spec.kind==="trip"){
           applyHit(o,"trip");
-        } else if (dx < o.w/2+0.02){
+        } else if (dx < o.w/2+0.04){
           applyHit(o,"sink");   /* 몸 중심이 구덩이 위: 빠짐 */
         } else {
           applyHit(o,"trip");   /* 가장자리에 걸침: 넘어짐 */
@@ -3496,115 +3706,128 @@ function drawPikachuArm(ctx,s,arm,seed){
       "#d99a00",s*0.016,seed+8+k*3);
   });
 }
-function drawMarioArm(ctx,s,arm,seed){
+function drawPeachArm(ctx,s,arm,seed){
   var dx=arm.hx-arm.sx, dy=arm.hy-arm.sy, len=Math.hypot(dx,dy)||1;
   var ux=dx/len, uy=dy/len, px=-uy, py=ux, sc=arm.sc;
   var ang=Math.atan2(dy,dx);
   var wx=arm.hx-ux*s*0.10*sc, wy=arm.hy-uy*s*0.10*sc; /* 손목 */
-  /* 빨간 소매: 어깨에서 손목까지 물방울 모양 */
-  crayonShape(ctx,armPts(arm.sx,arm.sy,wx,wy,s*0.105*sc,s*0.12*sc),
-              "#e8382a",CRAYON_INK,seed,s*0.027,ang);
-  /* 장갑 커프: 소매 끝을 가로지르는 흰 띠 */
-  crayonEllipse(ctx,wx+ux*s*0.025*sc,wy+uy*s*0.025*sc,
-                s*0.108*sc,s*0.062*sc,"#fff8e6",CRAYON_INK,seed+24,s*0.02,
-                ang+Math.PI/2);
-  /* 흰 장갑 주먹: 커프에 겹쳐 붙어 팔 끝에 연결돼 보인다 */
-  crayonEllipse(ctx,arm.hx,arm.hy,s*0.125*sc,s*0.15*sc,
+  /* 분홍 퍼프 소매: 어깨 쪽이 통통한 물방울 */
+  crayonShape(ctx,armPts(arm.sx,arm.sy,wx,wy,s*0.13*sc,s*0.085*sc),
+              "#f78fb8",CRAYON_INK,seed,s*0.027,ang);
+  /* 흰 장갑: 손목에서 손끝까지 길게 */
+  crayonShape(ctx,armPts(wx,wy,arm.hx,arm.hy,s*0.075*sc,s*0.10*sc),
+              "#fff8e6",CRAYON_INK,seed+24,s*0.024,ang);
+  crayonEllipse(ctx,arm.hx,arm.hy,s*0.105*sc,s*0.13*sc,
                 "#fff8e6",CRAYON_INK,seed+30,s*0.026,ang-Math.PI/2);
-  /* 손가락 굽은 선 */
-  crayonLine(ctx,arm.hx+px*s*0.07*sc-ux*s*0.08*sc,
-                 arm.hy+py*s*0.07*sc-uy*s*0.08*sc,
-                 arm.hx+px*s*0.10*sc+ux*s*0.03*sc,
-                 arm.hy+py*s*0.10*sc+uy*s*0.03*sc,
+  crayonLine(ctx,arm.hx+px*s*0.06*sc-ux*s*0.07*sc,
+                 arm.hy+py*s*0.06*sc-uy*s*0.07*sc,
+                 arm.hx+px*s*0.09*sc+ux*s*0.03*sc,
+                 arm.hy+py*s*0.09*sc+uy*s*0.03*sc,
              "#c9b894",s*0.02,seed+36);
-  crayonLine(ctx,arm.hx-px*s*0.02*sc+ux*s*0.05*sc,
-                 arm.hy-py*s*0.02*sc+uy*s*0.05*sc,
-                 arm.hx+px*s*0.08*sc+ux*s*0.09*sc,
-                 arm.hy+py*s*0.08*sc+uy*s*0.09*sc,
-             "#d8cbb2",s*0.02,seed+42);
 }
-/* 치비 마리오 뒷모습: 큰 빨간 모자 뒷면 + 갈색 머리 + 멜빵 끈 뒷면.
-   얼굴은 안 보이고, 통통한 몸·큰 장갑·신발 밑창으로 귀여움을 낸다. */
-function drawMarioBody(ctx,s,runPhase,jumpH){
+/* 치비 프린세스 피치 뒷모습: 등까지 내려오는 긴 금발 + 작은 왕관 +
+   분홍 드레스. 치맛자락은 달릴 때 펄럭이고 점프하면 부풀어 오르며,
+   넘어질 때는 치마가 펄럭이며 구른다 (회전은 drawCharacter가 담당).
+   드레스 아래로 분홍 신발이 번갈아 보인다. */
+function drawPeachBody(ctx,s,runPhase,jumpH){
   var air=jumpH>0||hitActive();
   var swing=air?0:Math.sin(runPhase);
   var squash=air?1.04:1+Math.sin(runPhase*2)*0.05;
+  var tumble=game.tumble>0;
+  /* 치마 부풀기: 점프 높이 비례 + 넘어질 때 펄럭임 */
+  var puff=jumpH>0?clamp(jumpH,0,0.8)*0.55:(tumble?0.35+Math.sin(performance.now()/70)*0.12:0);
+  var flutter=air?Math.sin(performance.now()/90)*0.03:Math.sin(runPhase*2)*0.045;
   ctx.save();
   ctx.scale(2-squash,squash);
-  /* 짧은 다리 + 큰 신발: 좌우 교대로 크게 들리고, 들린 발은 밑창이 또렷이 보임 */
+  /* 드레스 아래 신발: 좌우 교대로 들리며 밑창이 보임 */
   [[-1,swing],[1,-swing]].forEach(function(leg,i){
-    var lift=air?0.24:Math.max(0,leg[1])*0.30;
-    var fx=air?leg[0]*s*0.13:leg[0]*s*0.22+leg[1]*s*0.06; /* 점프 땐 두 발 모음 */
+    var lift=air?0.20:Math.max(0,leg[1])*0.26;
+    var fx=air?leg[0]*s*0.14:leg[0]*s*0.24+leg[1]*s*0.07;
     var fy=-lift*s;
-    crayonLine(ctx,leg[0]*s*0.15,-s*0.36,fx,fy-s*0.10,"#2456c8",s*0.21,300+i*17);
-    crayonEllipse(ctx,fx,fy-s*0.06,s*0.20,s*0.11,"#8a5220",CRAYON_INK,330+i*17,s*0.028);
+    crayonLine(ctx,leg[0]*s*0.13,-s*0.30,fx,fy-s*0.08,"#ffe3c2",s*0.13,300+i*17);
+    crayonEllipse(ctx,fx,fy-s*0.05,s*0.17,s*0.095,"#e23b6e",CRAYON_INK,330+i*17,s*0.028);
     if (lift>0.04){
-      /* 신발 밑창 (뒤에서 보이는 면) */
-      crayonEllipse(ctx,fx,fy-s*0.055,s*0.165,s*0.088,"#e8b878",CRAYON_INK,338+i*17,s*0.022);
-      crayonLine(ctx,fx-s*0.11,fy-s*0.085,fx+s*0.11,fy-s*0.085,"#b98d55",s*0.03,344+i*17);
-      crayonLine(ctx,fx-s*0.12,fy-s*0.03,fx+s*0.12,fy-s*0.03,"#b98d55",s*0.03,348+i*17);
-    } else {
-      crayonEllipse(ctx,fx-s*0.05,fy-s*0.11,s*0.10,s*0.045,"#a86a30",null,338+i*17,s*0.014);
+      crayonEllipse(ctx,fx,fy-s*0.045,s*0.135,s*0.07,"#f9a8c9",CRAYON_INK,338+i*17,s*0.02);
+      crayonEllipse(ctx,fx,fy-s*0.12,s*0.05,s*0.04,"#ffd83d",null,344+i*17,s*0.014);
     }
   });
-  /* 팔: 어깨에서 바깥쪽 아래로 뻗는 소매+장갑. 다리와 반대로 스윙하며,
-     앞으로 간 팔은 몸통 뒤 레이어에서 가려지고 뒤로 온 팔은 몸통 앞에 나온다 */
-  var arms=armPoses(s,swing,jumpH,{shX:0.30,shY:-0.74,runX:0.62,runY:-0.54,
-                                   swingX:0.08,swingY:0.18,jumpX:0.72,jumpY:-1.16});
+  /* 팔: 퍼프 소매 + 흰 장갑. 다리와 반대로 스윙 */
+  var arms=armPoses(s,swing,jumpH,{shX:0.30,shY:-0.76,runX:0.62,runY:-0.56,
+                                   swingX:0.08,swingY:0.18,jumpX:0.72,jumpY:-1.18});
   arms.forEach(function(arm,i){
-    if (!arm.front) drawMarioArm(ctx,s,arm,360+i*19);
+    if (!arm.front) drawPeachArm(ctx,s,arm,360+i*19);
   });
-  /* 통통한 몸통: 파란 멜빵 뒷면 + 빨간 셔츠 */
-  crayonShape(ctx,curvePts([
-                   [[-s*0.38,-s*0.86],[0,-s*0.92],[s*0.38,-s*0.86]],
-                   [[s*0.38,-s*0.86],[s*0.47,-s*0.55],[s*0.45,-s*0.30]],
-                   [[s*0.45,-s*0.30],[s*0.43,-s*0.13],[s*0.26,-s*0.09]],
-                   [[s*0.26,-s*0.09],[0,-s*0.05],[-s*0.26,-s*0.09]],
-                   [[-s*0.26,-s*0.09],[-s*0.43,-s*0.13],[-s*0.45,-s*0.30]],
-                   [[-s*0.45,-s*0.30],[-s*0.47,-s*0.55],[-s*0.38,-s*0.86]]],6),
-              "#2456c8",CRAYON_INK,410,s*0.03,0.65);
-  crayonShape(ctx,[[-s*0.38,-s*0.88],[s*0.38,-s*0.88],[s*0.41,-s*0.66],[-s*0.41,-s*0.66]],
-              "#e8382a",null,420,s*0.02);
-  /* 멜빵 끈 두 줄 + 노란 단추 */
+  /* 드레스 치마: 허리에서 넓게 퍼지는 종 모양. 밑단이 물결치며 펄럭인다 */
+  var hemW=s*(0.52+puff*0.28), hemY=-s*(0.10+puff*0.16);
+  var waistY=-s*0.72;
+  var hemPts=[];
+  for (var hi=0;hi<=8;hi++){
+    var hf=hi/8, hx=-hemW+hemW*2*hf;
+    var hy=hemY+Math.sin(hf*Math.PI*4+runPhase*2)*s*(0.028+puff*0.05)
+           -Math.sin(hf*Math.PI)*s*0.05*(1+puff);
+    hemPts.push([hx,hy]);
+  }
+  var skirtPts=[[-s*0.27,waistY],[-hemW*0.92,hemY-s*0.30]].concat(hemPts)
+    .concat([[hemW*0.92,hemY-s*0.30],[s*0.27,waistY]]);
+  crayonShape(ctx,skirtPts,"#f78fb8",CRAYON_INK,410,s*0.03,0.65);
+  /* 치마 주름 + 밑단 레이스 띠 */
+  [-0.62,-0.30,0,0.30,0.62].forEach(function(f,i){
+    crayonLine(ctx,f*s*0.30,waistY+s*0.06,f*hemW*0.94,hemY-s*0.06,
+               "rgba(214,84,140,.65)",s*0.028,420+i*7);
+  });
+  var lacePts=hemPts.map(function(pt){ return [pt[0]*0.97,pt[1]-s*0.075]; });
+  crayonShape(ctx,lacePts.concat(hemPts.slice().reverse()),
+              "#fbd0e2",null,460,s*0.018);
+  /* 허리 리본 (뒷면) */
   [[-1],[1]].forEach(function(a,i){
-    crayonRect(ctx,a[0]*s*0.20-s*0.082,-s*0.88,s*0.164,s*0.34,"#2b66d8",CRAYON_INK,430+i*7,s*0.022);
-    crayonEllipse(ctx,a[0]*s*0.20,-s*0.57,s*0.058,s*0.058,"#ffd83d",CRAYON_INK,445+i*7,s*0.02);
+    crayonEllipse(ctx,a[0]*s*0.13,waistY-s*0.01,s*0.13,s*0.075,
+                  "#e23b6e",CRAYON_INK,470+i*7,s*0.022,a[0]*0.45);
   });
-  /* 뒷주머니 + 스티치 */
-  crayonRect(ctx,-s*0.15,-s*0.46,s*0.30,s*0.21,"#1d47a8",CRAYON_INK,452,s*0.02);
-  crayonLine(ctx,-s*0.15,-s*0.40,s*0.15,-s*0.40,"#ffd83d",s*0.022,456);
-  /* 뒤로 스윙한 팔·점프해 벌린 팔·휘젓는 팔은 몸통 앞 레이어 */
+  crayonEllipse(ctx,0,waistY-s*0.01,s*0.06,s*0.06,"#c92f5e",CRAYON_INK,486,s*0.02);
+  /* 몸통 뒷면 (금발에 대부분 가려짐) */
+  crayonShape(ctx,[[-s*0.30,-s*0.92],[s*0.30,-s*0.92],[s*0.27,waistY],[-s*0.27,waistY]],
+              "#f78fb8",CRAYON_INK,492,s*0.026);
+  /* 뒤로 스윙한 팔·점프해 벌린 팔·휘젓는 팔은 앞 레이어 */
   arms.forEach(function(arm,i){
-    if (arm.front) drawMarioArm(ctx,s,arm,360+i*19);
+    if (arm.front) drawPeachArm(ctx,s,arm,360+i*19);
   });
-  /* 큰 머리 뒷면: 갈색 머리 + 귀 */
-  [[-1],[1]].forEach(function(a,i){
-    crayonEllipse(ctx,a[0]*s*0.45,-s*1.04,s*0.085,s*0.115,"#ffcf9e",CRAYON_INK,462+i*7,s*0.024);
-    crayonEllipse(ctx,a[0]*s*0.46,-s*1.04,s*0.04,s*0.065,"#ffb37e",null,466+i*7,s*0.014);
+  /* 긴 금발 뒷면: 머리에서 등(허리)까지 물결치며 내려온다.
+     달릴 때 좌우로 흔들리고 점프/넘어질 때 더 크게 펄럭인다 */
+  var sway=air?Math.sin(performance.now()/110)*s*0.06:Math.sin(runPhase)*s*0.045;
+  var hairPts=curvePts([
+    [[0,-s*1.52],[s*0.34,-s*1.52],[s*0.47,-s*1.24]],
+    [[s*0.47,-s*1.24],[s*0.50,-s*0.98],[s*0.42+sway,-s*0.78]],
+    [[s*0.42+sway,-s*0.78],[s*0.34+sway*1.4,-s*0.66],[s*0.20+sway*1.6,-s*0.70]],
+    [[s*0.20+sway*1.6,-s*0.70],[s*0.10+sway,-s*0.60],[0+sway,-s*0.68]],
+    [[0+sway,-s*0.68],[-s*0.10+sway,-s*0.60],[-s*0.20+sway*1.6,-s*0.70]],
+    [[-s*0.20+sway*1.6,-s*0.70],[-s*0.34+sway*1.4,-s*0.66],[-s*0.42+sway,-s*0.78]],
+    [[-s*0.42+sway,-s*0.78],[-s*0.50,-s*0.98],[-s*0.47,-s*1.24]],
+    [[-s*0.47,-s*1.24],[-s*0.34,-s*1.52],[0,-s*1.52]]
+  ],7);
+  crayonShape(ctx,hairPts,"#f7c948",CRAYON_INK,500,s*0.032,-0.45);
+  /* 금발 결: 위에서 아래로 흐르는 물결선 */
+  [-0.30,-0.15,0,0.15,0.30].forEach(function(f,i){
+    crayonLine(ctx,f*s,-s*1.44,(f*s)+sway*1.3,-s*0.76,
+               i%2?"rgba(214,150,20,.55)":"rgba(255,226,130,.8)",s*0.032,520+i*7);
   });
-  crayonEllipse(ctx,0,-s*1.07,s*0.46,s*0.42,"#7a4a22",CRAYON_INK,472,s*0.03);
-  /* 머리 결 소용돌이 */
-  crayonLine(ctx,-s*0.26,-s*0.92,-s*0.05,-s*0.84,"#5a3416",s*0.04,480);
-  crayonLine(ctx,s*0.04,-s*0.86,s*0.28,-s*0.94,"#5a3416",s*0.04,484);
-  crayonLine(ctx,-s*0.30,-s*1.10,-s*0.12,-s*1.02,"#96602e",s*0.035,488);
-  crayonLine(ctx,s*0.14,-s*1.04,s*0.32,-s*1.12,"#96602e",s*0.035,492);
-  /* 큰 빨간 모자 뒷면 */
-  crayonShape(ctx,ellipsePts(0,-s*1.28,s*0.50,s*0.36,0,Math.PI,Math.PI*2)
-                  .concat([[s*0.50,-s*1.22],[-s*0.50,-s*1.22]]),
-              "#e8382a",CRAYON_INK,500,s*0.032,-0.5);
-  /* 모자 챙 양끝이 살짝 보임 */
-  [[-1],[1]].forEach(function(a,i){
-    crayonEllipse(ctx,a[0]*s*0.52,-s*1.25,s*0.11,s*0.05,"#c92f23",CRAYON_INK,510+i*7,s*0.022,a[0]*0.25);
-  });
-  /* 모자 밴드 + 뒷 스트랩 구멍(머리가 비침) */
-  crayonEllipse(ctx,0,-s*1.24,s*0.50,s*0.095,"#c92f23",CRAYON_INK,522,s*0.024);
-  crayonEllipse(ctx,0,-s*1.27,s*0.17,s*0.075,"#7a4a22",CRAYON_INK,530,s*0.02);
-  crayonLine(ctx,-s*0.17,-s*1.27,s*0.17,-s*1.27,"#8a1f16",s*0.045,536);
-  /* 모자 솔기 + 꼭지 단추 */
-  crayonLine(ctx,0,-s*1.62,-s*0.31,-s*1.32,"#c92f23",s*0.032,542);
-  crayonLine(ctx,0,-s*1.62,s*0.31,-s*1.32,"#c92f23",s*0.032,546);
-  crayonEllipse(ctx,0,-s*1.63,s*0.07,s*0.05,"#c92f23",CRAYON_INK,552,s*0.02);
-  crayonEllipse(ctx,-s*0.20,-s*1.50,s*0.13,s*0.07,"rgba(255,255,255,.35)",null,558,s*0.014,-0.5);
+  crayonEllipse(ctx,-s*0.20,-s*1.38,s*0.15,s*0.07,"rgba(255,255,255,.35)",null,560,s*0.014,-0.5);
+  /* 작은 왕관: 머리 꼭대기에 살짝 기울어 얹힘 (점프 때 더 기울어짐) */
+  ctx.save();
+  ctx.translate(s*0.05,-s*1.50);
+  ctx.rotate(0.10+(jumpH>0?Math.sin(performance.now()/130)*0.10:Math.sin(runPhase)*0.04));
+  crayonShape(ctx,[[-s*0.17,0],[-s*0.15,-s*0.16],[-s*0.06,-s*0.05],
+                   [0,-s*0.20],[s*0.06,-s*0.05],[s*0.15,-s*0.16],[s*0.17,0],
+                   [s*0.10,s*0.045],[-s*0.10,s*0.045]],
+              "#ffd83d",CRAYON_INK,570,s*0.026);
+  crayonEllipse(ctx,-s*0.085,-s*0.045,s*0.032,s*0.032,"#e23b6e",null,580,s*0.014);
+  crayonEllipse(ctx,s*0.085,-s*0.045,s*0.032,s*0.032,"#3aa7e8",null,586,s*0.014);
+  crayonEllipse(ctx,0,-s*0.075,s*0.036,s*0.036,"#e23b6e",null,592,s*0.014);
+  ctx.restore();
+  /* 점프 때 반짝이 */
+  if (jumpH>0){
+    crayonSparkle(ctx,-s*0.66,-s*1.30,s*0.085,"#ffd0e2",596);
+    crayonSparkle(ctx,s*0.68,-s*1.42,s*0.07,"#fff3b0",598);
+  }
   ctx.restore();
 }
 /* 피카츄 뒷모습 재설계: 머리와 몸이 목선 없이 하나의 통통한 배 모양.
@@ -3749,7 +3972,7 @@ function drawCharacter(ctx,cx,groundY,size,tilt,tumble,runPhase,jumpH){
   var bob=(jumpH>0||hitActive())?0:Math.abs(Math.sin(runPhase))*size*0.10;
   ctx.translate(0,-bob);
   if (activeCharacter==="pikachu") drawPikachuBody(ctx,size,runPhase,jumpH);
-  else drawMarioBody(ctx,size,runPhase,jumpH);
+  else drawPeachBody(ctx,size,runPhase,jumpH);
   /* 충돌 직후 어지럼 별 */
   if (hitActive()){
     var starT=performance.now()/220;
@@ -4622,15 +4845,15 @@ function drawAntarctic(){
 function drawStick(ctx,pts,scale,color){
   ctx.lineCap="round"; ctx.lineJoin="round";
   ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=scale*0.075;
-  BONES.forEach(function(b){
+  BONE_GROUPS.forEach(function(g){ g.bones.forEach(function(b){
     ctx.beginPath(); ctx.moveTo(pts[b[0]].x,pts[b[0]].y+4);
     ctx.lineTo(pts[b[1]].x,pts[b[1]].y+4); ctx.stroke();
-  });
+  }); });
   ctx.strokeStyle=color; ctx.lineWidth=scale*0.055;
-  BONES.forEach(function(b){
+  BONE_GROUPS.forEach(function(g){ g.bones.forEach(function(b){
     ctx.beginPath(); ctx.moveTo(pts[b[0]].x,pts[b[0]].y);
     ctx.lineTo(pts[b[1]].x,pts[b[1]].y); ctx.stroke();
-  });
+  }); });
   ctx.beginPath();
   ctx.arc(pts[LM.nose].x,pts[LM.nose].y-scale*0.02,scale*0.085,0,Math.PI*2);
   ctx.fillStyle="#ffd9a0"; ctx.fill();
@@ -4689,19 +4912,53 @@ function drawSwim(){
   ctx.fillStyle="rgba(56,189,248,.16)"; ctx.fillRect(0,H*0.52,W,H*0.48);
 }
 
+/* PIP 좌표 매핑: 비디오는 object-fit:contain이라 원본 비율 그대로
+   레터박스 안에 들어간다. 랜드마크도 같은 사각형에 매핑해야 뼈대가
+   몸에 정확히 겹친다. (예전 cover 크롭 + 전체 매핑이 뼈대를 몸통에
+   짧게 압축해 보이게 만든 원인이었다) */
+function pipViewRect(W,H){
+  var video=$("cam");
+  var vw=video&&video.videoWidth, vh=video&&video.videoHeight;
+  if (!vw||!vh||state.source==="demo") return {x:0,y:0,w:W,h:H};
+  var scale=Math.min(W/vw,H/vh);
+  var dw=vw*scale, dh=vh*scale;
+  return {x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh};
+}
 function drawSkeleton(){
   var size=fitCanvas(skel), W=size.w, H=size.h, ctx=stx;
   ctx.clearRect(0,0,W,H);
   if (state.source==="demo"){ ctx.fillStyle="#0a1425"; ctx.fillRect(0,0,W,H); }
+  var vr=pipViewRect(W,H);
+  /* 전신 가이드 박스: 머리~발끝이 이 안에 들어오게 서라는 안내 */
+  if (state.source==="camera"||state.source==="demo"){
+    ctx.save();
+    ctx.strokeStyle="rgba(255,216,61,.85)"; ctx.lineWidth=Math.max(1.5,W*0.006);
+    ctx.setLineDash([8,6]);
+    ctx.strokeRect(vr.x+vr.w*0.28,vr.y+vr.h*0.03,vr.w*0.44,vr.h*0.94);
+    ctx.setLineDash([]);
+    ctx.fillStyle="rgba(255,216,61,.95)"; ctx.textAlign="center";
+    ctx.font="700 "+Math.max(10,W*0.04)+"px 'Noto Sans KR',sans-serif";
+    ctx.fillText("전신이 이 안에",vr.x+vr.w*0.5,vr.y+vr.h*0.03+Math.max(12,W*0.045));
+    ctx.restore();
+  }
   if (!state.landmarks) return;
   var lm=state.landmarks;
-  var pts=lm.map(function(p){ return {x:(1-p.x)*W,y:p.y*H}; });
-  ctx.lineCap="round";
-  ctx.strokeStyle="rgba(45,212,191,.95)"; ctx.lineWidth=Math.max(2,W*0.012);
-  BONES.forEach(function(b){
-    ctx.beginPath(); ctx.moveTo(pts[b[0]].x,pts[b[0]].y);
-    ctx.lineTo(pts[b[1]].x,pts[b[1]].y); ctx.stroke();
+  var pts=lm.map(function(p){
+    return {x:vr.x+(1-p.x)*vr.w, y:vr.y+p.y*vr.h,
+            v:(p.visibility==null?1:p.visibility)};
   });
+  ctx.lineCap="round";
+  /* 부위별 색 뼈대 33개 전부: 신뢰도가 낮아도 제외하지 않고 옅게 그린다 */
+  BONE_GROUPS.forEach(function(g){
+    g.bones.forEach(function(b){
+      var a=pts[b[0]], c=pts[b[1]];
+      if (!a||!c) return;
+      ctx.globalAlpha=0.22+0.78*Math.min(a.v,c.v);
+      ctx.strokeStyle=g.color; ctx.lineWidth=Math.max(2,W*0.011);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(c.x,c.y); ctx.stroke();
+    });
+  });
+  ctx.globalAlpha=1;
   /* 골반 중심 + 캘리브레이션 기준선 */
   var hipCx=(pts[LM.lHip].x+pts[LM.rHip].x)/2;
   var hipCy=(pts[LM.lHip].y+pts[LM.rHip].y)/2;
@@ -4709,22 +4966,32 @@ function drawSkeleton(){
     ctx.strokeStyle="rgba(255,176,32,.8)"; ctx.lineWidth=2;
     ctx.setLineDash([6,5]);
     ctx.beginPath();
-    ctx.moveTo((1-calib.hipX)*W,0); ctx.lineTo((1-calib.hipX)*W,H); ctx.stroke();
+    ctx.moveTo(vr.x+(1-calib.hipX)*vr.w,vr.y);
+    ctx.lineTo(vr.x+(1-calib.hipX)*vr.w,vr.y+vr.h); ctx.stroke();
     ctx.setLineDash([]);
   }
+  /* 관절 점 전부 표시 (얼굴·손가락·발끝 포함) */
+  pts.forEach(function(pt,i){
+    var big=[LM.lSh,LM.rSh,LM.lEl,LM.rEl,LM.lHip,LM.rHip,LM.lKnee,LM.rKnee].indexOf(i)>=0;
+    ctx.globalAlpha=0.3+0.7*pt.v;
+    ctx.beginPath();
+    ctx.arc(pt.x,pt.y,big?Math.max(3.5,W*0.016):Math.max(2.2,W*0.010),0,Math.PI*2);
+    ctx.fillStyle="#fff"; ctx.fill();
+    ctx.lineWidth=1.2; ctx.strokeStyle="rgba(10,20,37,.8)"; ctx.stroke();
+  });
+  ctx.globalAlpha=1;
   ctx.beginPath(); ctx.arc(hipCx,hipCy,Math.max(6,W*0.028),0,Math.PI*2);
   ctx.fillStyle="#ffb020"; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle="#fff"; ctx.stroke();
-  [LM.nose,LM.lSh,LM.rSh,LM.lEl,LM.rEl,LM.lKnee,LM.rKnee,LM.lAnk,LM.rAnk]
-    .forEach(function(k){
-      ctx.beginPath(); ctx.arc(pts[k].x,pts[k].y,Math.max(3,W*0.014),0,Math.PI*2);
-      ctx.fillStyle="#fff"; ctx.fill();
-    });
-  [[LM.lWr,"#38bdf8","왼손"],[LM.rWr,"#fb7185","오른손"]].forEach(function(a){
-    ctx.beginPath(); ctx.arc(pts[a[0]].x,pts[a[0]].y,Math.max(7,W*0.032),0,Math.PI*2);
+  [[LM.lWr,"#38bdf8","왼손"],[LM.rWr,"#fb7185","오른손"],
+   [LM.lAnk,"#2dd4bf","왼발"],[LM.rAnk,"#a78bfa","오른발"]].forEach(function(a){
+    var pt=pts[a[0]];
+    ctx.globalAlpha=0.35+0.65*pt.v;
+    ctx.beginPath(); ctx.arc(pt.x,pt.y,Math.max(6,W*0.028),0,Math.PI*2);
     ctx.fillStyle=a[1]; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle="#fff"; ctx.stroke();
     ctx.fillStyle="#fff"; ctx.textAlign="center";
-    ctx.font="700 "+Math.max(11,W*0.045)+"px 'Noto Sans KR',sans-serif";
-    ctx.fillText(a[2],pts[a[0]].x,pts[a[0]].y-Math.max(11,W*0.05));
+    ctx.font="700 "+Math.max(10,W*0.042)+"px 'Noto Sans KR',sans-serif";
+    ctx.fillText(a[2],pt.x,pt.y-Math.max(10,W*0.045));
+    ctx.globalAlpha=1;
   });
 }
 
@@ -4854,6 +5121,19 @@ function updateTexts(now){
     gesture.confirmedType ? gesture.confirmedType+" 확정!" :
     gesture.type ? gesture.type+" 유지 "+Math.round(gesture.progress*100)+"%" : "대기 (O/X 없음)";
   $("dbgWristSep").textContent=state.landmarks?metrics.wristSep.toFixed(2):"—";
+  $("dbgKneeContrib").textContent=metrics.kneeContrib.toFixed(1);
+  $("dbgArmContrib").textContent=metrics.armContrib.toFixed(1);
+  $("dbgBounceContrib").textContent=metrics.bounceContrib.toFixed(1);
+  $("dbgTargetSpeed").textContent=(targetSpeed*3.6).toFixed(1);
+  $("dbgCadence").textContent=metrics.cadence||0;
+  $("dbgLegConf").textContent=state.landmarks?Math.round(metrics.legConf*100)+"%":"—";
+  (function(){
+    function mark(v){ return !state.landmarks?"—":(v>0.5?"✓":(v>0.3?"△":"✗")); }
+    var j=metrics.joints;
+    $("dbgJoints").textContent="얼굴 "+mark(j.face)+" · 손 "+mark(j.hand)+
+      " · 팔꿈치 "+mark(j.elbow)+" · 허리 "+mark(j.waist)+
+      " · 무릎 "+mark(j.knee)+" · 발 "+mark(j.foot);
+  })();
   function handText(h,spd){
     if (!h) return "x — · y —<br>손 속도 —";
     return "x "+h.x.toFixed(2)+" · y "+h.y.toFixed(2)+
@@ -5192,6 +5472,7 @@ function beginRun(){
   $("countdown").classList.remove("show");
   if (state.mode==="antarctic"){
     activeCharacter=selectedCharacter;   /* 게임 중 바꾼 캐릭터는 여기서부터 적용 */
+    spawnSeedBase=(Date.now()^Math.floor(Math.random()*0xffffff))>>>0;   /* 매 판 다른 패턴 */
     applyThemeTexts(false);
     state.elapsed=0; state.distance=0; game.totalTraveled=0;
     resetStage(1,false);
@@ -5525,11 +5806,20 @@ function tvDemoView(now){
   var demoTheme=themeOf(selectedCharacter);
   var types=demoTheme.spawn.map(function(sp){ return [sp[0],obstacleSpec(sp[0]).w]; });
   var obstacles=[];
-  for (var i=0;i<6;i++){
-    var z=185-((t*26+i*118)%360);
-    if (z<-10) continue;
-    obstacles.push({type:types[i][0],w:types[i][1],z:z,passed:z<0,
-      x:Math.sin(i*2.3+1)*0.58,seed:i*17+3});
+  /* 대기 화면 장애물도 고정 패턴이 아니라 인덱스 해시로 종류·위치·간격을 섞는다 */
+  var dist=t*26, n0=Math.floor((dist-200)/150);
+  for (var i=0;i<7;i++){
+    var n=n0+i;
+    var jitter=pseudoRand(n*13+7)*55;
+    var z=n*150+jitter-dist+200;
+    if (z<-12||z>460) continue;
+    var ti=Math.floor(pseudoRand(n*29+3)*types.length)%types.length;
+    var prevTi=Math.floor(pseudoRand((n-1)*29+3)*types.length)%types.length;
+    if (ti===prevTi) ti=(ti+1)%types.length;
+    var specW=types[ti][1];
+    var xLim=specW>=0.5?0.34:(specW>=0.42?0.5:0.68);
+    obstacles.push({type:types[ti][0],w:specW,z:z,passed:z<0,
+      x:(pseudoRand(n*41+11)*2-1)*xLim,seed:pseudoRand(n*7+1)*100});
   }
   var jp=t%4.5, jumpH=jp<0.55?Math.sin(jp/0.55*Math.PI)*0.55:0;
   var px=Math.sin(t*0.55)*0.55;
@@ -5538,7 +5828,7 @@ function tvDemoView(now){
     countdownText:"",countdownShow:false,calibActive:false,calibProgress:0,
     stateText:"폰에서 연결을 기다리는 중",source:"none",
     speed:4.6+Math.sin(t*0.8)*1.1,distance:(t*26)%1800,elapsed:t%80,cadence:150,
-    lateral:px,zone:zoneOf(px),deadzone:0.12,idlePhase:t*9,practiceMode:"game",
+    lateral:px,zone:zoneOf(px),deadzone:0.05,idlePhase:t*9,practiceMode:"game",
     landmarks:null,
     game:{phase:"playing",score:Math.floor(t*37)%9000,stage:1,
       rest:1800-((t*26)%1500),timeLeft:Math.max(5,80-(t%72)),
@@ -6450,7 +6740,7 @@ if (!TV_MODE) initSenderUI();
 var lastFrame=performance.now(), fpsCount=0, fpsAt=lastFrame;
 function frame(now){
   requestAnimationFrame(frame);
-  var dt=clamp((now-lastFrame)/1000,0.001,0.05);
+  var dt=clamp((now-lastFrame)/1000,0.001,0.12);   /* 낮은 FPS에서도 게임 시간이 실제와 크게 벌어지지 않게 */
   lastFrame=now;
   if (receiverActive){ drawTvFrame(now); return; }
   totalElapsed+=dt;
@@ -6491,9 +6781,9 @@ function frame(now){
   if (input.keySpeed!==null&&state.source==="none"){
     target=input.keySpeed;
   } else {
-    target=(now-state.lastPoseAt<600)?targetSpeed:0;
+    target=(now-state.lastPoseAt<1200)?targetSpeed:0;
   }
-  var rate=target>state.speed?2.6:tuning.decay;
+  var rate=target>state.speed?3.0:tuning.decay;   /* 감속 기본 0.9: 멈추면 2~3초에 걸쳐 줄어든다 */
   state.speed+=(target-state.speed)*(1-Math.exp(-rate*dt));
   if (state.speed<0.01&&target===0) state.speed=0;
 
@@ -6547,6 +6837,8 @@ window.__motionGame={game:game,state:state,input:input,
   character:function(){ return activeCharacter; },
   selectedCharacter:function(){ return selectedCharacter; },
   applyHit:applyHit, setIdlePhase:function(v){idlePhase=v;}, idlePhase:function(){return idlePhase;},
+  processPose:processPose, tuning:tuning, metrics:metrics, calib:calib,
+  targetSpeed:function(){return targetSpeed;}, updateGame:updateGame,
   OBSTACLE_SPEC:OBSTACLE_SPEC};
 requestAnimationFrame(frame);
 </script>
