@@ -446,6 +446,12 @@
   .status-list .k{color:var(--muted);font-weight:700}
   .status-list .v{font-weight:700;text-align:right}
   .v.ok{color:var(--ok)} .v.bad{color:var(--danger)} .v.wait{color:var(--accent)}
+  .cam-select-row{display:grid;gap:8px;margin:14px 0 0}
+  .cam-select-row label{font-size:14px;font-weight:900;color:var(--ink)}
+  .cam-select-row select{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:10px 12px}
+  .cam-lens-note{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);font-weight:700}
+  .cam-lens-note b{color:var(--ink)}
   .model-detail{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted);font-weight:700}
   .model-detail:empty{display:none}
   .last-error{margin-top:10px;border:1px solid #5b2b2b;background:#241016;border-radius:12px;
@@ -1032,10 +1038,10 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-13<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2026.12.30-14<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2026.12.30-13</div>
+    <div class="version-chip" aria-label="게임 버전">v2026.12.30-14</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -1271,7 +1277,7 @@
 
     <section class="panel" aria-label="카메라와 인식 상태">
       <h2>📷 카메라 · 포즈 인식</h2>
-      <p class="desc">기본은 <b style="color:var(--ink)">뒷면 카메라</b>입니다. 휴대폰을 앞에 세우고 뒷면 카메라가 플레이어를 향하게 두세요. 머리부터 발끝까지 <b style="color:var(--ink)">점선 가이드 박스</b> 안에 들어오도록 2~3m 떨어져 서세요. 손·발이 박스 밖으로 나가면 인식이 약해집니다.</p>
+      <p class="desc">기본은 <b style="color:var(--ink)">뒷면 초광각(0.5x) 렌즈</b>입니다. 카메라를 켜면 렌즈 목록에서 초광각을 찾아 자동으로 바꾸고, 줌이 있으면 최소로 맞춥니다. 휴대폰을 <b style="color:var(--ink)">가로로 눕혀</b> 앞에 세우고 뒷면 카메라가 플레이어를 향하게 두세요. 머리부터 발끝까지 <b style="color:var(--ink)">점선 전신 가이드 박스</b> 안에 들어오게 서세요. 손·발이 박스 밖으로 나가면 인식이 약해집니다.</p>
     <div class="pip in-panel" id="pip">
       <span class="pip-label" id="pipLabel">카메라</span>
       <video id="cam" playsinline muted></video>
@@ -1286,6 +1292,13 @@
         <div class="row"><span class="k">실행 환경</span><span class="v" id="envStatus">확인 중…</span></div>
         <div class="row"><span class="k">캘리브레이션</span><span class="v" id="calibStatus">아직 안 함 — 시작 전에 자동 측정</span></div>
       </div>
+      <div class="cam-select-row">
+        <label for="camSelect">📷 카메라 렌즈 선택 (초광각 · USB 웹캠)</label>
+        <select id="camSelect" aria-label="카메라 렌즈 선택">
+          <option value="">자동 (후면 초광각 우선)</option>
+        </select>
+      </div>
+      <p class="cam-lens-note" id="camLensNote">카메라를 한 번 켜면 이 기기의 렌즈 목록이 여기에 나타납니다. <b>폰에 USB-C 웹캠</b>을 연결하면 목록에 뜨는 경우 선택할 수 있어요. TV에 USB 카메라를 꽂는 방식은 TV 브라우저가 그 카메라를 인식하지 못하면 쓸 수 없고, 이 게임의 카메라는 폰(게임을 실행하는 기기)에 연결돼야 합니다.</p>
       <p class="model-detail" id="modelDetail" role="status"></p>
       <div class="btn-row">
         <button class="tbtn primary" id="camBtn">카메라 켜기</button>
@@ -1486,7 +1499,7 @@
           <b>배치 방법</b><br>
           ① TV는 플레이어 <b>정면</b>에 둡니다.<br>
           ② 휴대폰은 플레이어 앞에 세우고, <b>뒷면 카메라가 플레이어를 향하게</b> 합니다. (화면은 TV 쪽을 보게 됩니다)<br>
-          ③ 전신이 카메라에 들어오도록 <b>2~3m</b> 거리를 두고, 좌우로 한 걸음씩 움직일 공간을 확보하세요. 밝은 곳에서 플레이하세요.
+          ③ 전신이 카메라에 들어오도록 거리를 두고, 좌우로 한 걸음씩 움직일 공간을 확보하세요. 전신이 안 들어오면 <b>초광각(0.5x) 렌즈</b>를 고르고 휴대폰을 <b>가로로 눕혀</b> 보세요. 밝은 곳에서 플레이하세요.
         </div>
       </div>
     </section>
@@ -1713,6 +1726,10 @@ var state = {
   running: false, paused: false, counting: false,
   source: "none",         // none | camera | demo
   facing: "environment",
+  deviceId: null,         // 선택한 카메라 장치 id (null=자동: 후면 초광각 우선)
+  lensLabel: "",          // 지금 쓰는 렌즈 이름 표시용
+  lensManual: false,      // 사용자가 목록에서 직접 골랐는지 (자동 전환 금지)
+  autoLensTried: false,   // 초광각 자동 전환을 이미 시도했는지
   speed: 0,               // 몸 달리기 속도 m/s
   distance: 0, elapsed: 0, steps: 0,
   landmarks: null, confidence: 0, fps: 0, renderFps: 0, frameMs: 0, lastPoseAt: 0,
@@ -1760,8 +1777,8 @@ var CHARACTERS={
            ["koopa",0.10],["piranha",0.08],["coin",0.11],["mushroom",0.05]],
     rules:
       '<div class="row"><div class="ico">🌋</div><div><b>용암 구덩이</b> — 점프로 뛰어넘거나 좌우로 피하세요. 가운데로 빠지면 용암에 가라앉았다가 기어 나와야 하고, 가장자리에 걸치면 넘어집니다.</div></div>'+
-      '<div class="row"><div class="ico">🔺</div><div><b>가시 블록 · 대포 · 식인꽃</b> — 닿으면 넘어집니다. 점프로 뛰어넘으면 +100점.</div></div>'+
-      '<div class="row"><div class="ico">🍄</div><div><b>굼바 · 엉금엉금</b> — 부딪치면 트랙 가운데로 돌아가 속도를 처음부터 다시 올려야 합니다. 키가 커서 점프로 넘기 어려우니 좌우로 피하는 게 안전합니다.</div></div>'+
+      '<div class="row"><div class="ico">🔺</div><div><b>가시 블록 · 대포 · 식인꽃</b> — 식인꽃은 파이프째 좌우로 움직입니다. 닿으면 넘어집니다. 점프로 뛰어넘으면 +100점.</div></div>'+
+      '<div class="row"><div class="ico">🍄</div><div><b>굼바 · 엉금엉금</b> — 길 위에서 <b>좌우로 왔다 갔다</b> 움직입니다. 부딪치면 트랙 가운데로 돌아가 속도를 처음부터 다시 올려야 합니다. 키가 커서 점프로 넘기 어려우니 좌우로 피하는 게 안전합니다.</div></div>'+
       '<div class="row"><div class="ico">🪙</div><div><b>코인 +200점 · 버섯 +500점</b> — 지나가며 먹거나, 점프해서 잡으면 보너스까지.</div></div>'+
       '<div class="row"><div class="ico">🏰</div><div><b>성 도착</b> — 제한시간 안에 깃발이 걸린 성에 도착하면 남은 시간 보너스와 함께 다음 스테이지로. 거리가 길어지고 장애물이 늘어납니다.</div></div>'
   },
@@ -1775,8 +1792,8 @@ var CHARACTERS={
            ["wildmon",0.12],["berry",0.14],["pokeball",0.08]],
     rules:
       '<div class="row"><div class="ico">🕳️</div><div><b>함정 구덩이</b> — 점프로 뛰어넘거나 좌우로 피하세요. 가운데로 빠지면 구덩이에 가라앉았다가 기어 나와야 하고, 가장자리에 걸치면 넘어집니다.</div></div>'+
-      '<div class="row"><div class="ico">🌿</div><div><b>덤불 · 넘어진 나무 · 작은 야생 포켓몬</b> — 걸리면 넘어지고 속도가 확 줄어듭니다. 점프로 뛰어넘으면 +100점.</div></div>'+
-      '<div class="row"><div class="ico">💤</div><div><b>잠만보</b> — 길 한가운데서 자고 있어요. 부딪치면 트랙 가운데로 돌아가 속도를 처음부터 다시 올려야 합니다. 몸집이 커서 점프로 넘기 어려우니 좌우로 피하세요.</div></div>'+
+      '<div class="row"><div class="ico">🌿</div><div><b>덤불 · 넘어진 나무 · 작은 야생 포켓몬</b> — 야생 포켓몬은 좌우로 돌아다닙니다. 걸리면 넘어지고 속도가 확 줄어듭니다. 점프로 뛰어넘으면 +100점.</div></div>'+
+      '<div class="row"><div class="ico">💤</div><div><b>잠만보</b> — 자면서 데굴데굴 좌우로 굴러다녀요. 부딪치면 트랙 가운데로 돌아가 속도를 처음부터 다시 올려야 합니다. 몸집이 커서 점프로 넘기 어려우니 좌우로 피하세요.</div></div>'+
       '<div class="row"><div class="ico">🫐</div><div><b>열매 +200점 · 몬스터볼 +500점</b> — 지나가며 먹거나, 점프해서 잡으면 보너스까지.</div></div>'+
       '<div class="row"><div class="ico">🏥</div><div><b>포켓몬센터 도착</b> — 제한시간 안에 도착하면 남은 시간 보너스와 함께 다음 스테이지로. 거리가 길어지고 장애물이 늘어납니다.</div></div>'
   }
@@ -2664,21 +2681,24 @@ function demoAutopilot(){
     if (idx===2||(idx>2&&(idx-2)%5===0)) next.demoPlan="hit";
     else if (spec.need<=0.44&&idx%2===1) next.demoPlan="jump";
     else next.demoPlan="dodge";
-    var threshold=next.w/2+0.14;
-    var safe=next.x>=0?next.x-(threshold+0.30):next.x+(threshold+0.30);
-    if (Math.abs(safe-next.x)<threshold+0.18) safe=next.x>=0?-0.85:0.85;
-    next.demoSafeX=clamp(safe,-0.85,0.85);
   }
-  if (next.demoPlan==="dodge") return {targetX:next.demoSafeX};
+  /* 움직이는 적은 도착 시점 위치를 예측해서 피하거나 맞춘다 */
+  var rate=Math.max(1,forwardRate());
+  var tTo=Math.max(0,next.z/rate);
+  var predX=next.moveAmp?obstacleXAt(next,game.clock+tTo):next.x;
+  if (next.demoPlan==="dodge"){
+    var threshold=next.w/2+0.14;
+    var safe=predX>=0?predX-(threshold+0.30):predX+(threshold+0.30);
+    if (Math.abs(safe-predX)<threshold+0.18) safe=predX>=0?-0.85:0.85;
+    return {targetX:clamp(safe,-0.85,0.85)};
+  }
   /* jump/hit: 장애물 정중앙으로 정렬한다. jump는 도착 0.46초 전에
      점프를 시작해 정점 부근에서 장애물을 넘는다. */
-  var rate=Math.max(1,forwardRate());
-  var tTo=next.z/rate;
   if (next.demoPlan==="jump"&&!next.demoJumped&&tTo<=0.46&&tTo>0){
     next.demoJumped=true;
-    return {targetX:clamp(next.x,-0.85,0.85), startJump:true};
+    return {targetX:clamp(predX,-0.85,0.85), startJump:true};
   }
-  return {targetX:clamp(next.x,-0.85,0.85)};
+  return {targetX:clamp(predX,-0.85,0.85)};
 }
 function demoPose(dt){
   demoT+=dt;
@@ -3351,16 +3371,101 @@ function queryCameraPermission(){
   }catch(e){}
   return Promise.resolve(null);
 }
+
+/* ===== 카메라 렌즈 선택 (v14): 초광각 우선 + USB 웹캠 =====
+   4m에서도 전신이 안 들어오는 문제 대응.
+   - enumerateDevices로 비디오 장치 목록을 채운다 (권한 전에는 이름이 비어 있음).
+   - 이름에 ultra/0.5/초광각이 있으면 후면 초광각으로 보고 기본 선택한다.
+   - USB/외장 웹캠이 목록에 뜨면 사용자가 직접 고를 수 있다.
+   - 줌 제약(capabilities.zoom)이 있으면 최소 줌을 적용한다. */
+var cameraDevices=[];
+function lensKindOf(label){
+  var t=(label||"").toLowerCase();
+  if (/usb|webcam|external|외장|웹캠|uvc/.test(t)) return "usb";
+  if (/ultra|0\.5|초광각|super.?wide/.test(t)) return "ultra";
+  if (/front|facing front|전면|selfie/.test(t)) return "front";
+  if (/back|rear|facing back|environment|후면/.test(t)) return "back";
+  return "other";
+}
+function lensDisplayName(dev,index){
+  var label=(dev&&dev.label)||"";
+  var kind=lensKindOf(label);
+  var tag=kind==="ultra"?"초광각(0.5x)":kind==="usb"?"USB/외장 웹캠":
+          kind==="front"?"전면":kind==="back"?"후면":"카메라";
+  return label?tag+" — "+label:tag+" "+(index+1)+" (이름은 카메라를 켜면 표시)";
+}
+function findUltraWideDevice(){
+  for (var i=0;i<cameraDevices.length;i++)
+    if (lensKindOf(cameraDevices[i].label)==="ultra") return cameraDevices[i];
+  return null;
+}
+function refreshCameraDevices(){
+  if (!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)
+    return Promise.resolve([]);
+  return navigator.mediaDevices.enumerateDevices().then(function(list){
+    cameraDevices=list.filter(function(d){ return d.kind==="videoinput"; });
+    var sel=$("camSelect");
+    if (sel){
+      var current=state.deviceId||"";
+      sel.innerHTML="";
+      var auto=document.createElement("option");
+      auto.value=""; auto.textContent="자동 (후면 초광각 우선)";
+      sel.appendChild(auto);
+      cameraDevices.forEach(function(dev,i){
+        var opt=document.createElement("option");
+        opt.value=dev.deviceId;
+        opt.textContent=lensDisplayName(dev,i);
+        sel.appendChild(opt);
+      });
+      sel.value=current;
+      if (sel.value!==current){ sel.value=""; }
+    }
+    return cameraDevices;
+  }).catch(function(){ return cameraDevices; });
+}
+function updateLensNote(extra){
+  var el=$("camLensNote"); if (!el) return;
+  var parts=[];
+  if (state.lensLabel) parts.push("사용 중인 렌즈: <b>"+escapeHtml(state.lensLabel)+"</b>");
+  if (extra) parts.push(extra);
+  parts.push("전신이 안 들어오면 <b>초광각(0.5x)</b>을 고르고 휴대폰을 <b>가로로 눕혀</b> 점선 전신 가이드 박스 안에 머리·발끝이 들어오게 서세요.");
+  parts.push("<b>폰에 USB-C 웹캠</b>을 연결하면 목록에 뜨는 경우 선택할 수 있어요. TV에 USB 카메라를 꽂는 방식은 TV 브라우저가 인식하지 못하면 쓸 수 없고, 카메라는 폰(게임 실행 기기)에 연결돼야 합니다.");
+  el.innerHTML=parts.join(" ");
+}
+function applyMinZoom(track){
+  try{
+    var caps=track&&track.getCapabilities?track.getCapabilities():null;
+    if (caps&&caps.zoom&&typeof caps.zoom.min==="number"){
+      return track.applyConstraints({advanced:[{zoom:caps.zoom.min}]})
+        .then(function(){ return caps.zoom.min; })
+        .catch(function(){ return null; });
+    }
+  }catch(e){}
+  return Promise.resolve(null);
+}
 function requestCameraStream(){
-  /* 카메라 입력은 480p급(세로 360×640)으로 낮춘다. 미리보기와 추론
-     모두 이 해상도면 충분하고, 디코딩·합성 부하가 크게 준다. */
-  var primary={video:{facingMode:{ideal:state.facing},
-    width:{ideal:360,max:480},height:{ideal:640,max:854},
-    frameRate:{ideal:30,max:30}},audio:false};
-  return navigator.mediaDevices.getUserMedia(primary)
+  /* 특정 렌즈(초광각/USB)를 골랐으면 센서 원래 방향인 가로 854×480으로
+     요청해 화각을 최대한 넓게 쓴다. 자동(방향만 지정)이면 세로 360×640.
+     어느 쪽이든 480p급이라 디코딩·추론 부하가 크지 않다. */
+  var video=state.deviceId?
+    {deviceId:{exact:state.deviceId},
+     width:{ideal:854,max:1280},height:{ideal:480,max:720},
+     frameRate:{ideal:30,max:30}}:
+    {facingMode:{ideal:state.facing},
+     width:{ideal:360,max:480},height:{ideal:640,max:854},
+     frameRate:{ideal:30,max:30}};
+  return navigator.mediaDevices.getUserMedia({video:video,audio:false})
     .catch(function(err){
       var name=err&&err.name;
-      /* 해상도/방향 조건 문제면 조건을 풀어 한 번 더, 사용 중이면 낮은 해상도로 한 번 더 */
+      /* 고른 장치가 사라졌거나(USB 분리) 조건이 안 맞으면 방향 지정으로 재시도 */
+      if (state.deviceId&&(name==="OverconstrainedError"||name==="NotFoundError"||
+          name==="NotReadableError"||name==="AbortError")){
+        state.deviceId=null; state.lensManual=false;
+        return navigator.mediaDevices.getUserMedia({
+          video:{facingMode:{ideal:state.facing},
+            width:{ideal:360,max:480},height:{ideal:640,max:854},
+            frameRate:{ideal:30,max:30}},audio:false});
+      }
       if (name==="OverconstrainedError"||name==="NotFoundError")
         return navigator.mediaDevices.getUserMedia({video:true,audio:false});
       if (name==="NotReadableError"||name==="AbortError")
@@ -3435,12 +3540,36 @@ function startCamera(){
       $("calibStatus").textContent="아직 안 함 — 시작 전에 자동 측정";
       $("calibStatus").className="v";
       $("pipEmpty").style.display="none";
-      var actual=track&&track.getSettings?track.getSettings().facingMode:null;
+      var settings=track&&track.getSettings?track.getSettings():{};
+      var actual=settings.facingMode;
       var label=actual==="user"?"전면":actual==="environment"?"후면":
         (state.facing==="user"?"전면":"후면");
+      var devLabel=(track&&track.label)||"";
+      var kind=lensKindOf(devLabel);
+      state.lensLabel=devLabel?
+        (kind==="ultra"?"초광각(0.5x) — ":kind==="usb"?"USB/외장 웹캠 — ":"")+devLabel:
+        label+" 카메라";
+      if (kind==="ultra") label="초광각";
+      else if (kind==="usb") label="USB 웹캠";
       $("camStatus").textContent="켜짐"; $("camStatus").className="v ok";
-      $("facingStatus").textContent=label+" 카메라 사용 중";
+      $("facingStatus").textContent=state.lensLabel;
       $("pipLabel").textContent=label+" 카메라";
+      /* 줌이 있으면 최소로 (화각 최대) + 렌즈 목록 갱신.
+         자동 모드인데 초광각이 따로 있으면 한 번만 자동으로 바꾼다. */
+      applyMinZoom(track).then(function(zoomMin){
+        updateLensNote(zoomMin!=null?"줌 최소("+zoomMin+") 적용됨.":"");
+      });
+      refreshCameraDevices().then(function(){
+        if (state.lensManual||state.autoLensTried||state.facing!=="environment") return;
+        var ultra=findUltraWideDevice();
+        if (!ultra) return;
+        if (settings.deviceId&&ultra.deviceId===settings.deviceId) return;
+        if (state.deviceId===ultra.deviceId) return;
+        state.autoLensTried=true;
+        state.deviceId=ultra.deviceId;
+        setMsg("초광각(0.5x) 렌즈를 찾아 자동으로 바꿉니다. 전신이 더 넓게 들어와요.");
+        startCamera();
+      });
       $("camBtn").textContent="카메라 끄기"; $("camBtn").disabled=false;
       if (modelReady()){
         $("poseStatus").textContent="인식 시작 중…"; $("poseStatus").className="v wait";
@@ -3553,7 +3682,7 @@ function updateStateChip(){
 /* ================= 남극탐험 게임 로직 =================
    유사 3D: 장애물이 z(앞쪽 거리)에서 다가옴. 펭귄 x는 -1..1 자유 좌우. */
 /* 전방 시야 거리: 예전 170의 약 2.7배. 장애물이 지평선 근처에서 아주 작게
-   등장해 원근으로 점점 커지며 다가온다 (간격 310보다 길어 다음 장애물까지 미리 보임) */
+   등장해 원근으로 점점 커지며 다가온다 (간격 207보다 길어 다음 장애물까지 미리 보임) */
 var VIEW_Z=460;
 var game={
   phase:"ready",           // ready | playing | clear | over
@@ -3563,7 +3692,7 @@ var game={
      respawn=물개 충돌 후 중앙 재시작, invuln=재시작 직후 무적(깜빡임), shake=화면 흔들림 */
   sink:0, respawn:0, invuln:0, shake:0, fallDir:1, lastHit:"",
   lives:5, maxLives:5, lifeGuard:0, overReason:"",
-  obstacles:[], popups:[], spawnIn:120, nextGap:310, traveled:0, totalTraveled:0,
+  obstacles:[], popups:[], spawnIn:120, nextGap:207, traveled:0, totalTraveled:0, clock:0,
   banner:"", bannerSub:"", bannerT:0, clearT:0, snowPhase:0
 };
 var TRIP_DUR=1.4, SINK_DUR=1.9, RESPAWN_DUR=1.7;
@@ -3641,16 +3770,17 @@ function stageConfig(n){
   return {
     rest: Math.min(1800+(n-1)*350, 3400),
     time: Math.min(80+(n-1)*8, 120),
-    /* 장애물 간격(게임 m): 예전 150m의 약 2배에서 시작해 스테이지마다 조금씩 좁아짐 */
-    spacing: Math.max(310-(n-1)*26, 175),
-    /* 속도가 빠를수록 간격을 더 넓혀 반응 시간(초)을 보장 */
-    reactSec: Math.max(6.8-(n-1)*0.55, 4.2)
+    /* 장애물 간격(게임 m): v14에서 밀도 1.5배 (310->207m)로 좁히고
+       스테이지마다 조금씩 더 좁아진다. 겹침 금지·피할 공간은 그대로 유지 */
+    spacing: Math.max(207-(n-1)*18, 125),
+    /* 속도가 빠를수록 간격을 더 넓혀 반응 시간(초)을 보장 (6.8->4.6초) */
+    reactSec: Math.max(4.6-(n-1)*0.4, 3.0)
   };
 }
 function resetStage(n, keepScore){
   var cfg=stageConfig(n);
   game.stage=n; game.rest=cfg.rest; game.timeLeft=cfg.time;
-  game.obstacles=[]; game.popups=[]; game.spawnIn=110; game.traveled=0;
+  game.obstacles=[]; game.popups=[]; game.spawnIn=110; game.traveled=0; game.clock=0;
   game.penguinX=0; game.jumpH=0; game.jumpV=0; clearHitEffects();
   if (!keepScore) game.score=0;
   game.phase="playing";
@@ -3658,7 +3788,8 @@ function resetStage(n, keepScore){
      오지 않도록 길 위에 미리 두 개를 배치한다 (간격은 충분히 벌린다) */
   resetSpawnPattern(n);
   spawnObstacle(150);
-  spawnObstacle(430);
+  spawnObstacle(330);
+  spawnObstacle(460);
 }
 function addPopup(text,x,color){
   game.popups.push({text:text,x:x,y:0,t:0,color:color||"#fff"});
@@ -3672,14 +3803,14 @@ var OBSTACLE_SPEC={
             hit:"가시에 찔렸어요!", sub:"가시 블록에 걸렸어요 · 일어나서 다시 달려요"},
   cannon:  {w:0.40,depth:6, need:0.34,kind:"trip",   label:"대포",
             hit:"대포알에 맞았어요!", sub:"대포알에 맞아 넘어졌어요 · 일어나서 다시 달려요"},
-  piranha: {w:0.32,depth:5, need:0.44,kind:"trip",   label:"식인꽃",
+  piranha: {w:0.32,depth:5, need:0.44,kind:"trip",   label:"식인꽃", move:{amp:[0.14,0.28],spd:[0.9,1.5]},
             hit:"식인꽃에 물렸어요!", sub:"파이프에서 나온 식인꽃에 걸렸어요 · 일어나서 다시 달려요"},
   lava:    {w:0.60,depth:10,need:0.32,kind:"sink",   label:"용암 구덩이",
             hit:"용암에 빠졌어요!", sub:"용암 구덩이에 빠졌어요 · 기어 나와서 다시 달려요",
             edgeHit:"용암 가장자리에 걸렸어요!", edgeSub:"가장자리에 걸려 넘어졌어요 · 일어나서 다시 달려요"},
-  goomba:  {w:0.36,depth:7, need:0.55,kind:"respawn",label:"굼바",
+  goomba:  {w:0.36,depth:7, need:0.55,kind:"respawn",label:"굼바", move:{amp:[0.20,0.36],spd:[0.8,1.3]},
             hit:"굼바와 충돌!", sub:"트랙 가운데에서 다시 시작해요"},
-  koopa:   {w:0.36,depth:7, need:0.55,kind:"respawn",label:"엉금엉금",
+  koopa:   {w:0.36,depth:7, need:0.55,kind:"respawn",label:"엉금엉금", move:{amp:[0.18,0.32],spd:[0.7,1.1]},
             hit:"엉금엉금과 충돌!", sub:"트랙 가운데에서 다시 시작해요"},
   coin:    {w:0.30,depth:5, need:0,   kind:"collect",label:"코인", icon:"🪙", pts:200},
   mushroom:{w:0.32,depth:5, need:0,   kind:"collect",label:"버섯", icon:"🍄", pts:500},
@@ -3688,13 +3819,13 @@ var OBSTACLE_SPEC={
             hit:"덤불에 걸렸어요!", sub:"덤불에 걸려 넘어지고 속도가 줄었어요 · 일어나서 다시 달려요"},
   log:     {w:0.56,depth:5, need:0.30,kind:"trip",   label:"넘어진 나무",
             hit:"넘어진 나무에 걸렸어요!", sub:"통나무에 걸려 넘어졌어요 · 일어나서 다시 달려요"},
-  wildmon: {w:0.34,depth:6, need:0.36,kind:"trip",   label:"작은 야생 포켓몬",
+  wildmon: {w:0.34,depth:6, need:0.36,kind:"trip",   label:"작은 야생 포켓몬", move:{amp:[0.22,0.38],spd:[1.0,1.6]},
             hit:"야생 포켓몬과 부딪쳤어요!", sub:"작은 야생 포켓몬에 걸려 넘어졌어요 · 일어나서 다시 달려요"},
   trap:    {w:0.50,depth:11,need:0.30,kind:"sink",   label:"함정 구덩이",
             hit:"함정 구덩이에 빠졌어요!", sub:"함정에 빠졌어요 · 기어 나와서 다시 달려요",
             edgeHit:"함정 가장자리에 걸렸어요!", edgeSub:"가장자리에 걸려 넘어졌어요 · 일어나서 다시 달려요"},
-  snorlax: {w:0.52,depth:8, need:0.60,kind:"respawn",label:"잠만보",
-            hit:"잠만보와 충돌!", sub:"자고 있는 잠만보에 부딪쳤어요 · 트랙 가운데에서 다시 시작해요"},
+  snorlax: {w:0.52,depth:8, need:0.60,kind:"respawn",label:"잠만보", move:{amp:[0.12,0.22],spd:[0.5,0.8]},
+            hit:"잠만보와 충돌!", sub:"굴러다니는 잠만보에 부딪쳤어요 · 트랙 가운데에서 다시 시작해요"},
   berry:   {w:0.30,depth:5, need:0,   kind:"collect",label:"열매", icon:"🫐", pts:200},
   pokeball:{w:0.32,depth:5, need:0,   kind:"collect",label:"몬스터볼", icon:"🔴", pts:500},
   /* 예전 타입 (호환용) */
@@ -3704,7 +3835,7 @@ var OBSTACLE_SPEC={
   hole:    {w:0.36,depth:11,need:0.30,kind:"sink",   label:"구멍",
             hit:"빠졌어요!", sub:"구멍에 빠졌어요 · 기어 나와서 다시 달려요",
             edgeHit:"넘어졌어요!", edgeSub:"가장자리에 걸렸어요 · 일어나서 다시 달려요"},
-  seal:    {w:0.34,depth:7, need:0.55,kind:"respawn",label:"물개",
+  seal:    {w:0.34,depth:7, need:0.55,kind:"respawn",label:"물개", move:{amp:[0.18,0.30],spd:[0.8,1.2]},
             hit:"물개와 충돌!", sub:"트랙 가운데에서 다시 시작해요"},
   flag:    {w:0.20,depth:4, need:0.30,kind:"trip",   label:"깃발 막대",
             hit:"넘어졌어요!", sub:"깃발 막대기에 걸렸어요 · 일어나서 다시 달려요"},
@@ -3714,7 +3845,7 @@ function obstacleSpec(type){ return OBSTACLE_SPEC[type]||OBSTACLE_SPEC.trap; }
 /* 장애물 패턴: 실행마다 다른 시드 + 스테이지별 시드로 섞는 셔플 백.
    같은 종류 연속 반복 금지, 좌우 위치는 직전 위치·등차 패턴을 피해 고르고,
    간격은 매번 다르게 뽑는다. 최소 간격(MIN_GAP) 안에는 절대 겹쳐 만들지 않는다. */
-var MIN_OBSTACLE_GAP=170;
+var MIN_OBSTACLE_GAP=115;
 var spawnSeedBase=(Date.now()^Math.floor(Math.random()*0xffffff))>>>0;
 var spawnRng=Math.random, spawnBag=[], lastSpawnType=null, spawnXHist=[];
 function mulberry32(seed){
@@ -3754,13 +3885,27 @@ function nextSpawnType(){
   lastSpawnType=type;
   return type;
 }
-function createObstacle(type,x,z){
+function createObstacle(type,x,z,moveAmp){
   var spec=obstacleSpec(type);
-  var o={type:type,x:x,w:spec.w,depth:spec.depth,need:spec.need,
+  var o={type:type,x:x,baseX:x,w:spec.w,depth:spec.depth,need:spec.need,
          z:(z==null?VIEW_Z:z),passed:false,resolved:false,clearedAir:false,
-         hit:false,seed:spawnRng()*100};
+         hit:false,seed:spawnRng()*100,
+         /* 방해 캐릭터 좌우 왕복: 진폭·속도·위상은 개체마다 랜덤 */
+         moveAmp:0,moveSpeed:0,movePhase:spawnRng()*Math.PI*2};
+  if (spec.move){
+    o.moveAmp=(moveAmp!=null?moveAmp:
+      spec.move.amp[0]+spawnRng()*(spec.move.amp[1]-spec.move.amp[0]));
+    var stageBoost=1+Math.min(Math.max(game.stage-1,0),5)*0.08;
+    o.moveSpeed=(spec.move.spd[0]+spawnRng()*(spec.move.spd[1]-spec.move.spd[0]))*stageBoost;
+    o.x=obstacleXAt(o,game.clock);
+  }
   game.obstacles.push(o);
   return o;
+}
+/* 시각 t에서의 장애물 좌우 위치 (움직이는 적은 baseX를 중심으로 왕복) */
+function obstacleXAt(o,t){
+  if (!o.moveAmp) return o.baseX!=null?o.baseX:o.x;
+  return clamp(o.baseX+Math.sin(o.movePhase+t*o.moveSpeed)*o.moveAmp,-0.84,0.84);
 }
 function spawnObstacle(z){
   if (z==null) z=VIEW_Z;
@@ -3772,7 +3917,12 @@ function spawnObstacle(z){
   var cfg=stageConfig(game.stage);
   var type=nextSpawnType();
   var spec=obstacleSpec(type);
+  /* 움직이는 적은 진폭만큼 중심 범위를 좁혀, 왕복해도 길 밖으로 나가지 않고
+     반대쪽에 피할 공간이 항상 남는다 */
+  var moveAmp=spec.move?
+    spec.move.amp[0]+spawnRng()*(spec.move.amp[1]-spec.move.amp[0]):0;
   var xLim=spec.w>=0.5?0.34:(spec.w>=0.42?0.5:0.72);
+  if (moveAmp) xLim=Math.max(0.06,xLim-moveAmp);
   var x=0, best=null, bestScore=-1;
   for (var tries=0;tries<10;tries++){
     var cand=(spawnRng()*2-1)*xLim;
@@ -3792,11 +3942,11 @@ function spawnObstacle(z){
   }
   x=clamp(best,-0.78,0.78);
   spawnXHist.push(x); if (spawnXHist.length>4) spawnXHist.shift();
-  var o=createObstacle(type,x,z);
+  var o=createObstacle(type,x,z,moveAmp);
   /* 다음 간격: 기본 간격의 0.85~1.55배로 매번 다르게, 속도 비례 최소 반응거리 보장 */
   var bySpacing=cfg.spacing*(0.85+spawnRng()*0.70);
   var bySpeed=forwardRate()*cfg.reactSec;
-  game.nextGap=Math.max(bySpacing,bySpeed,MIN_OBSTACLE_GAP+60);
+  game.nextGap=Math.max(bySpacing,bySpeed,MIN_OBSTACLE_GAP+35);
   game.spawnIn=game.nextGap;
   return o;
 }
@@ -3901,6 +4051,7 @@ function updateGameStep(dt){
   }
   if (game.phase!=="playing") return;
 
+  game.clock+=dt;   /* 방해 캐릭터 좌우 왕복의 시간 기준 */
   game.timeLeft-=dt;
   if (game.timeLeft<=0){
     game.timeLeft=0;
@@ -3914,8 +4065,8 @@ function updateGameStep(dt){
   /* 가장 먼 장애물이 다음 간격만큼 멀어졌을 때만 새로 만든다 (겹침 원천 차단) */
   var maxZ=-1e9;
   game.obstacles.forEach(function(o){ if (o.z>maxZ) maxZ=o.z; });
-  game.spawnIn=Math.max(0,maxZ-(VIEW_Z-(game.nextGap||310)));
-  if (maxZ<=VIEW_Z-(game.nextGap||310) && game.rest>VIEW_Z+40) spawnObstacle();
+  game.spawnIn=Math.max(0,maxZ-(VIEW_Z-(game.nextGap||207)));
+  if (maxZ<=VIEW_Z-(game.nextGap||207) && game.rest>VIEW_Z+40) spawnObstacle();
 
   if (game.rest<=0){
     game.rest=0;
@@ -3956,8 +4107,9 @@ function updateGameStep(dt){
      라이프가 연속으로 닳지 않게 한다. */
   game.obstacles.forEach(function(o){
     if (game.phase!=="playing") return;   /* 라이프 소진으로 게임오버된 뒤 추가 판정 금지 */
-    var prevZ=o.z;
+    var prevZ=o.z, prevOx=o.x;
     o.z-=move;
+    if (o.moveAmp) o.x=obstacleXAt(o,game.clock);   /* 좌우 왕복 (판정도 현재 위치 기준) */
     if (o.z<=0) o.passed=true;
     var spec=obstacleSpec(o.type);
     var depth=(o.depth!=null?o.depth:spec.depth);
@@ -3975,12 +4127,14 @@ function updateGameStep(dt){
       }
       var threshold=spec.kind==="collect"?(o.w/2+0.16):(o.w/2+0.14);
       var xLo=0,xHi=1,xOk=true;
-      var dxStep=game.penguinX-prevPenguinX;
+      /* 캐릭터와 장애물(좌우로 움직임)의 상대 위치로 swept 검사 */
+      var relPrev=prevPenguinX-prevOx, relNow=game.penguinX-o.x;
+      var dxStep=relNow-relPrev;
       if (Math.abs(dxStep)<1e-9){
-        xOk=Math.abs(prevPenguinX-o.x)<threshold;
+        xOk=Math.abs(relPrev)<threshold;
       } else {
-        var xt1=(o.x-threshold-prevPenguinX)/dxStep;
-        var xt2=(o.x+threshold-prevPenguinX)/dxStep;
+        var xt1=(-threshold-relPrev)/dxStep;
+        var xt2=(threshold-relPrev)/dxStep;
         xLo=Math.max(0,Math.min(xt1,xt2));
         xHi=Math.min(1,Math.max(xt1,xt2));
         xOk=xLo<=xHi;
@@ -4003,7 +4157,7 @@ function updateGameStep(dt){
             if (jumpLo>need && Math.abs(game.jumpH-prevJumpH)>1e-9){
               tHit=clamp((need-prevJumpH)/(game.jumpH-prevJumpH),tLo,tHi);
             }
-            var dxAt=Math.abs((prevPenguinX+dxStep*tHit)-o.x);
+            var dxAt=Math.abs(relPrev+dxStep*tHit);
             if (game.invuln>0||hitActive()){
               /* 무적/연출 중 겹친 장애물은 용서한다: 하트가 연속으로 닳지 않게 */
               o.resolved=true; o.passed=true;
@@ -4555,25 +4709,28 @@ function drawPeachBody(ctx,s,runPhase,jumpH){
 }
 /* 피카츄 뒷모습 재설계: 머리와 몸이 목선 없이 하나의 통통한 배 모양.
    귀는 머리 너비의 60% 이하로 짧고 뿌리가 굵으며 바깥쪽으로 처져 흔들리고,
-   빨간 볼은 옆으로 아주 살짝만 비친다. 번개 꼬리는 몸 오른쪽 밖으로 크게. */
+   빨간 볼은 옆으로 아주 살짝만 비친다.
+   번개 꼬리(v14): 뿌리는 몸 아래 뒤에 완전히 숨고, 몸통 실루엣 밖
+   오른쪽 아래로 번개 끝만 나온다. 몸 앞면·배를 가로지르는 부분은 없다. */
 function drawPikachuBody(ctx,s,runPhase,jumpH){
   var air=jumpH>0||hitActive();
   var swing=air?0:Math.sin(runPhase);
-  var wag=Math.sin(runPhase*0.9)*0.09+(air?0.08:0);   /* 꼬리 흔들림: 몸 앞을 가로지르지 않는 작은 각도 */
+  var wag=Math.sin(runPhase*0.9)*0.06+(air?0.05:0);   /* 꼬리 흔들림: 뿌리 기준 작은 각도 */
   var squash=air?1.04:1+Math.sin(runPhase*2)*0.055;
   ctx.save();
   ctx.scale(2-squash,squash);
-  /* 번개 꼬리: 가장 뒤 레이어(몸통·팔·발보다 먼저 그림).
-     뿌리는 등 아래쪽 뒤(몸통 실루엣 안)에 있어 몸에 가려지고,
-     몸 오른쪽 밖으로 나온 번개 끝부분만 옆에서 보인다. 몸 앞을 가리지 않는다. */
+  /* 번개 꼬리: 가장 뒤 레이어(귀·볼·발·팔·몸통보다 먼저 그림).
+     뿌리(왼쪽 끝)는 몸 아래 뒤 실루엣 안에 있어 몸통에 완전히 가려지고,
+     몸 오른쪽 아래 밖으로 나온 번개 끝부분만 옆에서 보인다.
+     끝 높이는 등 줄무늬보다 아래라 배 앞면에 붙은 것처럼 보이지 않는다. */
   ctx.save();
-  ctx.translate(s*0.14,-s*0.14); ctx.rotate(wag);
-  crayonShape(ctx,[[-s*0.14,s*0.09],[s*0.16,s*0.11],[s*0.07,-s*0.05],[s*0.32,-s*0.08],
-                   [s*0.22,-s*0.24],[s*0.58,-s*0.34],[s*0.88,-s*0.72],[s*0.48,-s*0.58],
-                   [s*0.34,-s*0.32],[s*0.08,-s*0.26],[-s*0.06,-s*0.12]],
+  ctx.translate(s*0.10,-s*0.08); ctx.rotate(wag); ctx.translate(-s*0.10,s*0.08);
+  crayonShape(ctx,[[-s*0.06,s*0.03],[s*0.30,s*0.05],[s*0.24,-s*0.09],[s*0.54,-s*0.10],
+                   [s*0.44,-s*0.25],[s*0.82,-s*0.30],[s*0.98,-s*0.64],[s*0.64,-s*0.54],
+                   [s*0.48,-s*0.29],[s*0.16,-s*0.23],[-s*0.04,-s*0.11]],
               "#ffd83d",CRAYON_INK,600,s*0.03);
-  /* 갈색 뿌리 띠: 몸 밖으로 나오는 지점에서만 살짝 보인다 */
-  crayonShape(ctx,[[s*0.20,-s*0.22],[s*0.40,-s*0.27],[s*0.42,-s*0.42],[s*0.26,-s*0.36]],
+  /* 갈색 뿌리 띠: 몸 밖으로 나온 구간에만 그린다 (몸 앞을 가로지르지 않음) */
+  crayonShape(ctx,[[s*0.50,-s*0.12],[s*0.64,-s*0.15],[s*0.58,-s*0.29],[s*0.46,-s*0.25]],
               "#8a5a2b",null,612,s*0.02);
   ctx.restore();
   /* 귀: 짧고 굵은 잎 모양. 곧게 서지 않고 바깥쪽 아래로 처지며,
@@ -5753,11 +5910,12 @@ function drawSkeleton(){
     ctx.save();
     ctx.strokeStyle="rgba(255,216,61,.85)"; ctx.lineWidth=Math.max(1.5,W*0.006);
     ctx.setLineDash([8,6]);
-    ctx.strokeRect(vr.x+vr.w*0.28,vr.y+vr.h*0.03,vr.w*0.44,vr.h*0.94);
+    var gw=vr.w>vr.h?0.34:0.44;   /* 가로 화면이면 박스를 좁혀 전신 높이 기준 */
+    ctx.strokeRect(vr.x+vr.w*(0.5-gw/2),vr.y+vr.h*0.03,vr.w*gw,vr.h*0.94);
     ctx.setLineDash([]);
     ctx.fillStyle="rgba(255,216,61,.95)"; ctx.textAlign="center";
     ctx.font="700 "+Math.max(10,W*0.04)+"px 'Noto Sans KR',sans-serif";
-    ctx.fillText("전신이 이 안에",vr.x+vr.w*0.5,vr.y+vr.h*0.03+Math.max(12,W*0.045));
+    ctx.fillText("전신 가이드 — 머리·발끝이 이 안에",vr.x+vr.w*0.5,vr.y+vr.h*0.03+Math.max(12,W*0.045));
     ctx.restore();
   }
   if (!state.landmarks) return;
@@ -6074,6 +6232,8 @@ $("camBtn").addEventListener("click",function(){
 });
 $("facingBtn").addEventListener("click",function(){
   state.facing=state.facing==="environment"?"user":"environment";
+  state.deviceId=null; state.lensManual=false; state.autoLensTried=false;
+  refreshCameraDevices();
   $("facingBtn").textContent=state.facing==="environment"
     ?"전면 카메라로 전환":"후면 카메라로 전환";
   $("facingStatus").textContent=(state.facing==="environment"?"후면":"전면")+" (선택됨)";
@@ -6082,6 +6242,37 @@ $("facingBtn").addEventListener("click",function(){
     " 카메라를 선택했습니다. ‘카메라 켜기’를 누르면 적용됩니다."+
     (state.facing==="environment"?" TV 송출 시에는 후면 카메라가 플레이어를 향하게 두세요.":""));
 });
+$("camSelect").addEventListener("change",function(){
+  var v=$("camSelect").value;
+  state.deviceId=v||null;
+  state.lensManual=!!v;
+  state.autoLensTried=!!v;
+  var dev=null;
+  for (var i=0;i<cameraDevices.length;i++)
+    if (cameraDevices[i].deviceId===v) dev=cameraDevices[i];
+  var name=v?(dev?lensDisplayName(dev,cameraDevices.indexOf(dev)):"선택한 카메라")
+            :"자동 (후면 초광각 우선)";
+  if (stream){
+    setMsg("<b>"+escapeHtml(name)+"</b>(으)로 카메라를 바꿉니다…");
+    startCamera();
+  } else {
+    setMsg("<b>"+escapeHtml(name)+"</b>을(를) 선택했습니다. ‘카메라 켜기’를 누르면 적용됩니다.");
+  }
+});
+/* 렌즈 목록 초기 표시 + USB 연결/분리 감지 */
+refreshCameraDevices();
+if (navigator.mediaDevices&&navigator.mediaDevices.addEventListener){
+  navigator.mediaDevices.addEventListener("devicechange",function(){
+    refreshCameraDevices().then(function(){
+      if (state.deviceId&&!cameraDevices.some(function(d){
+            return d.deviceId===state.deviceId; })){
+        state.deviceId=null; state.lensManual=false;
+        updateLensNote("선택했던 카메라가 분리돼 자동 선택으로 돌아갔습니다.");
+        refreshCameraDevices();
+      }
+    });
+  });
+}
 syncModelQualityUI();
 $("modelQualityBtn").addEventListener("click",function(){
   selectedModelQuality=selectedModelQuality==="full"?"lite":"full";
@@ -6579,12 +6770,13 @@ function buildViewState(){
       jumpV:game.jumpV, tumble:game.tumble, sink:game.sink, respawn:game.respawn,
       invuln:game.invuln, shake:game.shake, fallDir:game.fallDir, lastHit:game.lastHit,
       lives:game.lives, maxLives:game.maxLives, overReason:game.overReason,
-      banner:game.banner,
+      banner:game.banner, clock:game.clock,
       bannerSub:game.bannerSub, bannerT:game.bannerT, snowPhase:game.snowPhase,
       traveled:game.traveled, totalTraveled:game.totalTraveled,
       obstacles:game.obstacles.map(function(o){
-        return {type:o.type,x:o.x,w:o.w,z:o.z,passed:o.passed,seed:o.seed,
-                resolved:o.resolved,hit:o.hit,depth:o.depth,need:o.need};
+        return {type:o.type,x:o.x,baseX:o.baseX,w:o.w,z:o.z,passed:o.passed,seed:o.seed,
+                resolved:o.resolved,hit:o.hit,depth:o.depth,need:o.need,
+                moveAmp:o.moveAmp||0,moveSpeed:o.moveSpeed||0,movePhase:o.movePhase||0};
       }),
       popups:game.popups.map(function(p){
         return {text:p.text,x:p.x,y:p.y,t:p.t,color:p.color};
@@ -6628,6 +6820,7 @@ function applyViewState(view){
   if (g.overReason!=null) game.overReason=g.overReason;
   game.bannerSub=g.bannerSub; game.bannerT=g.bannerT; game.snowPhase=g.snowPhase;
   game.traveled=g.traveled; game.totalTraveled=g.totalTraveled;
+  if (typeof g.clock==="number") game.clock=g.clock;
   game.obstacles=g.obstacles||[]; game.popups=g.popups||[];
 }
 /* 폰 미리보기와 TV 수신 화면이 공유하는 렌더러.
@@ -6668,19 +6861,26 @@ function tvDemoView(now){
   var types=demoTheme.spawn.map(function(sp){ return [sp[0],obstacleSpec(sp[0]).w]; });
   var obstacles=[];
   /* 대기 화면 장애물도 고정 패턴이 아니라 인덱스 해시로 종류·위치·간격을 섞는다 */
-  var dist=t*26, n0=Math.floor((dist-200)/150);
-  for (var i=0;i<7;i++){
+  var dist=t*26, n0=Math.floor((dist-200)/100);
+  for (var i=0;i<9;i++){
     var n=n0+i;
-    var jitter=pseudoRand(n*13+7)*55;
-    var z=n*150+jitter-dist+200;
+    var jitter=pseudoRand(n*13+7)*38;
+    var z=n*100+jitter-dist+200;
     if (z<-12||z>460) continue;
     var ti=Math.floor(pseudoRand(n*29+3)*types.length)%types.length;
     var prevTi=Math.floor(pseudoRand((n-1)*29+3)*types.length)%types.length;
     if (ti===prevTi) ti=(ti+1)%types.length;
     var specW=types[ti][1];
+    var mv=obstacleSpec(types[ti][0]).move;
+    var amp=mv?(mv.amp[0]+pseudoRand(n*53+5)*(mv.amp[1]-mv.amp[0])):0;
     var xLim=specW>=0.5?0.34:(specW>=0.42?0.5:0.68);
-    obstacles.push({type:types[ti][0],w:specW,z:z,passed:z<0,
-      x:(pseudoRand(n*41+11)*2-1)*xLim,seed:pseudoRand(n*7+1)*100});
+    if (amp) xLim=Math.max(0.06,xLim-amp);
+    var baseX=(pseudoRand(n*41+11)*2-1)*xLim;
+    var spd=mv?(mv.spd[0]+pseudoRand(n*59+9)*(mv.spd[1]-mv.spd[0])):0;
+    obstacles.push({type:types[ti][0],w:specW,z:z,passed:z<0,baseX:baseX,
+      moveAmp:amp,moveSpeed:spd,movePhase:pseudoRand(n*61+3)*6.283,
+      x:amp?clamp(baseX+Math.sin(pseudoRand(n*61+3)*6.283+t*spd)*amp,-0.84,0.84):baseX,
+      seed:pseudoRand(n*7+1)*100});
   }
   var jp=t%4.5, jumpH=jp<0.55?Math.sin(jp/0.55*Math.PI)*0.55:0;
   var px=Math.sin(t*0.55)*0.55;
