@@ -1057,12 +1057,12 @@
 </div>
 <div class="wrap">
   <div class="dev-left">
-    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2027.01.01-5<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
+    <p class="preview-label" id="previewLabel"><span class="cast-dot"></span>게임 화면 미리보기 (TV에 나가는 화면) · v2027.01.01-6<span class="cast-state" id="castStateLabel">LG TV 미연결</span></p>
   <section class="stage" id="stage" aria-label="게임 화면">
     <canvas id="game"></canvas>
     <canvas id="game3d" hidden></canvas>
     <canvas id="gameOverlay" hidden></canvas>
-    <div class="version-chip" aria-label="게임 버전">v2027.01.01-5</div>
+    <div class="version-chip" aria-label="게임 버전">v2027.01.01-6</div>
     <div class="hud">
       <div class="score" id="scoreBox">
         <div class="k">SCORE</div>
@@ -6814,7 +6814,7 @@ function applyViewState(view){
   if (typeof g.clock==="number") game.clock=g.clock;
   game.obstacles=g.obstacles||[]; game.popups=g.popups||[];
 }
-/* ================= 3D 렌더링 (Three.js / WebGL) v2027.01.01-5 =================
+/* ================= 3D 렌더링 (Three.js / WebGL) v2027.01.01-6 =================
    게임 로직·충돌·모션 인식·TV 동기화는 기존 그대로 두고, 남극(러닝) 모드의
    화면만 코드로 만든 3D 모델로 그린다. 폰 미리보기와 TV 수신 화면이 같은
    렌더러를 쓰며, WebGL을 못 쓰면 기존 2D 크레용 렌더링으로 자동 폴백한다.
@@ -8069,84 +8069,138 @@ function g3PaperCyl(S,rt,rb,h,color,x,y,z,seg,role){
 }
 
 /* ---------- 캐릭터 모델 ---------- */
+/* 캐릭터 재디자인 v2027.01.01-6: 첨부 레퍼런스(후드티 피카츄 피규어 /
+   치비 클레이 피치)를 코드 3D 모델로 재현. 정면은 -Z, 카메라는 뒤(+Z).
+   재질은 텍스처 없이 매끈한 클레이/비닐 피규어 느낌의 단색으로 통일한다. */
+function g3ClaySph(S,r,color,x,y,z,sx,sy,sz){
+  var m=g3Mesh(S,new THREE.SphereGeometry(r,20,14),g3Mat(S,color,0.55),x,y,z);
+  m.scale.set(sx||1,sy||1,sz||1); return m;
+}
 function buildPeach3D(S){
   var root=g3Group(), body=g3Group(); root.add(body);
-  var PINK=0xf78fb8, PINK_D=0xe7548f, PINK_L=0xffc2d9, SKIN=0xffd9b8,
-      HAIR=0xf7c948, GOLD=0xf2b705;
-  /* 드레스 (라테 프로필) */
-  var pts=[[0.92,0.30],[0.86,0.45],[0.66,0.85],[0.45,1.18],[0.34,1.38],[0.31,1.52]]
+  var PINK=0xf78fb8, PINK_D=0xef5b8d, PINK_DD=0xe7548f, PINK_L=0xffb7d1,
+      SKIN=0xffdcC0, HAIR=0xf6c945, HAIR_L=0xffd95e, GOLD=0xe8a90c,
+      BLUE=0x1fa8dd;
+  /* 층층이 드레스 (라테 프로필, 치비 비율이라 짧고 넓게) */
+  var pts=[[0.98,0.26],[0.94,0.46],[0.80,0.82],[0.60,1.12],[0.42,1.32],[0.35,1.46]]
     .map(function(p){ return new THREE.Vector2(p[0],p[1]); });
-  var dress=g3Mesh(S,new THREE.LatheGeometry(pts,28),g3TexMat(S,"dress"),0,0,0);
+  var dress=g3Mesh(S,new THREE.LatheGeometry(pts,30),g3Mat(S,PINK,0.6),0,0,0);
   body.add(dress);
-  var hem=g3Mesh(S,new THREE.TorusGeometry(0.91,0.06,10,32),g3Mat(S,PINK_L,0.6),0,0.32,0);
-  hem.rotation.x=Math.PI/2; body.add(hem);
-  /* 뒷면 오버 스커트 */
-  var over=g3TexSph(S,0.66,"dress",0,0.82,0.34,1.05,1.05,0.55,0xffe0ec); body.add(over);
-  var sash=g3Mesh(S,new THREE.TorusGeometry(0.335,0.06,10,28),g3Mat(S,PINK_D,0.55),0,1.44,0);
+  /* 진분홍 밑단 밴드 + 스캘럽 */
+  var hemPts=[[1.02,0.22],[1.00,0.40],[0.93,0.56]]
+    .map(function(p){ return new THREE.Vector2(p[0],p[1]); });
+  body.add(g3Mesh(S,new THREE.LatheGeometry(hemPts,30),g3Mat(S,PINK_D,0.6),0,0,0));
+  /* 중간 층 밴드 (층층이 드레스) */
+  var tierPts=[[0.855,0.74],[0.815,0.90],[0.695,1.03]]
+    .map(function(p){ return new THREE.Vector2(p[0],p[1]); });
+  body.add(g3Mesh(S,new THREE.LatheGeometry(tierPts,30),g3Mat(S,0xf9a8c4,0.6),0,0,0));
+  /* 진분홍 오버 스커트: 앞 두 장 + 옆/뒤 패널 */
+  [-1,1].forEach(function(sd){
+    var petal=g3ClaySph(S,0.42,PINK_DD,sd*0.30,1.16,-0.34,1.05,0.78,0.42);
+    petal.rotation.z=sd*-0.38; petal.rotation.y=sd*0.35; body.add(petal);
+    var side=g3ClaySph(S,0.40,PINK_DD,sd*0.52,1.14,0.10,0.42,0.78,1.0);
+    side.rotation.z=sd*0.30; body.add(side);
+  });
+  var backPetal=g3ClaySph(S,0.46,PINK_DD,0,1.14,0.40,1.25,0.80,0.42);
+  body.add(backPetal);
+  /* 허리띠 + 몸통 */
+  var sash=g3Mesh(S,new THREE.TorusGeometry(0.36,0.055,10,28),g3Mat(S,PINK_D,0.55),0,1.44,0);
   sash.rotation.x=Math.PI/2; body.add(sash);
-  /* 몸통 */
-  body.add(g3Capsule(S,0.30,0.34,PINK_D,0,1.72,0,0.6));
-  body.add(g3Sph(S,0.30,PINK,0,1.86,0.05,1.05,0.8,0.9,0.6));
-  /* 가슴 파란 브로치 (정면 선택 카드용, 뒷모습에선 안 보인다) */
-  var broochRim=g3Mesh(S,new THREE.TorusGeometry(0.095,0.026,10,24),
-                       g3Mat(S,GOLD,0.3),0,1.80,-0.295);
+  body.add(g3Capsule(S,0.31,0.30,PINK,0,1.66,0,0.55));
+  body.add(g3ClaySph(S,0.31,PINK,0,1.80,0.03,1.08,0.82,0.92));
+  /* 목 칼라 */
+  var collar=g3Mesh(S,new THREE.TorusGeometry(0.17,0.045,10,22),g3Mat(S,PINK_D,0.55),0,1.97,-0.02);
+  collar.rotation.x=Math.PI/2-0.25; body.add(collar);
+  /* 가슴 파란 브로치 (금 테두리, 정면) */
+  var broochRim=g3Mesh(S,new THREE.TorusGeometry(0.10,0.028,10,24),
+                       g3Mat(S,GOLD,0.3),0,1.78,-0.30);
   body.add(broochRim);
-  body.add(g3Sph(S,0.085,0x3d9be9,0,1.80,-0.30,1,1.2,0.5,0.3));
-  body.add(g3Sph(S,0.030,0xbfe9ff,-0.03,1.85,-0.345,1,1.3,0.4,0.25));
-  /* 머리 + 금발 긴 머리 (뒷모습이라 머리카락이 등을 덮는다) */
-  var head=g3Group(0,2.18,0); body.add(head);
-  head.add(g3Sph(S,0.335,SKIN,0,0,-0.03,0.95,1.02,0.95,0.55));
-  head.add(g3TexSph(S,0.39,"hair",0,0.12,0.08,1.0,1.05,0.95));
-  var hairBack=g3TexCapsule(S,0.22,0.44,"hair",0,-0.38,0.33);
-  hairBack.scale.set(0.88,1,0.52); head.add(hairBack);
-  head.add(g3TexSph(S,0.17,"hair",0,-0.74,0.33,1.1,0.8,0.52));
+  body.add(g3ClaySph(S,0.09,BLUE,0,1.78,-0.305,1,1.2,0.5));
+  body.add(g3Sph(S,0.030,0xbfe9ff,-0.03,1.83,-0.35,1,1.3,0.4,0.25));
+  /* 머리 (치비: 크게) + 볼륨 금발 웨이브 */
+  var head=g3Group(0,2.14,0); body.add(head);
+  head.add(g3ClaySph(S,0.50,HAIR,0,0.14,0.12,1.10,1.06,0.96));      /* 머리 뒤 볼륨 */
+  head.add(g3ClaySph(S,0.42,SKIN,0,-0.02,-0.08,1.02,0.96,0.92));    /* 얼굴 */
   [-1,1].forEach(function(sd){
-    var lock=g3TexCapsule(S,0.13,0.42,"hair",sd*0.36,-0.34,0.10);
-    lock.rotation.z=sd*0.16; head.add(lock);
-    head.add(g3Sph(S,0.075,0x3d9be9,sd*0.36,-0.12,0.02,1,1.25,1,0.35)); /* 귀걸이 */
+    head.add(g3ClaySph(S,0.17,SKIN,sd*0.29,-0.18,-0.22,1,0.85,0.75)); /* 볼 */
   });
-  /* 정면 얼굴 (캐릭터 선택 카드에서 정면으로 보인다) */
-  head.add(g3TexSph(S,0.23,"hair",0,0.27,-0.19,1.22,0.60,0.68)); /* 앞머리 */
+  /* 앞머리: 하트 모양 볼륨 + 가운데 뾰족 */
   [-1,1].forEach(function(sd){
-    head.add(g3Sph(S,0.066,0xffffff,sd*0.125,0.015,-0.315,0.85,1.28,0.45,0.35));
-    head.add(g3Sph(S,0.040,0x2b7fd4,sd*0.125,0.005,-0.345,0.85,1.25,0.4,0.3));
-    head.add(g3Sph(S,0.016,0xffffff,sd*0.11,0.045,-0.365,1,1.3,0.4,0.25));
-    var brow=g3Box(S,0.11,0.022,0.03,0x8a5a2b,sd*0.125,0.135,-0.315,0.6);
-    brow.rotation.z=sd*-0.18; head.add(brow);
-    head.add(g3Sph(S,0.056,0xff9fb8,sd*0.205,-0.095,-0.245,1,0.62,0.35,0.6));
+    var fringe=g3ClaySph(S,0.27,HAIR_L,sd*0.21,0.33,-0.28,1.15,0.82,0.72);
+    fringe.rotation.z=sd*-0.35; head.add(fringe);
+    var swoop=g3ClaySph(S,0.22,HAIR,sd*0.44,0.22,-0.16,0.85,1.05,0.8);
+    swoop.rotation.z=sd*0.45; head.add(swoop);
   });
-  head.add(g3Sph(S,0.032,0xf2b98a,0,-0.065,-0.33,0.9,1.1,0.7,0.55)); /* 코 */
-  head.add(g3Sph(S,0.052,0xe23b6e,0,-0.155,-0.295,1.35,0.62,0.45,0.45)); /* 입술 */
-  /* 왕관 */
-  var crown=g3Group(0,0.50,0.02); crown.scale.set(1.25,1.25,1.25); head.add(crown);
-  crown.add(g3Cyl(S,0.23,0.26,0.17,GOLD,0,0,0,20,0.3));
-  for (var ci=0;ci<6;ci++){
-    var ca=ci/6*Math.PI*2;
-    crown.add(g3Cone(S,0.065,0.17,GOLD,Math.cos(ca)*0.21,0.15,Math.sin(ca)*0.21,10,0.3));
-  }
-  crown.add(g3Sph(S,0.075,0xe23b2e,0,0.02,0.245,1,1.15,0.6,0.3));
-  crown.add(g3Sph(S,0.075,0xe23b2e,0,0.02,-0.245,1,1.15,0.6,0.3)); /* 정면 보석 */
-  crown.add(g3Sph(S,0.055,0x3d9be9,-0.17,0.02,-0.18,1,1.1,0.6,0.3));
-  crown.add(g3Sph(S,0.055,0x3d9be9,0.17,0.02,-0.18,1,1.1,0.6,0.3));
-  crown.add(g3Sph(S,0.055,0x3d9be9,-0.17,0.02,0.18,1,1.1,0.6,0.3));
-  crown.add(g3Sph(S,0.055,0x3d9be9,0.17,0.02,0.18,1,1.1,0.6,0.3));
-  /* 팔: 어깨 피벗 -> 퍼프 소매 + 팔 + 흰 장갑, 팔꿈치 피벗 */
+  head.add(g3ClaySph(S,0.20,HAIR_L,0,0.30,-0.36,0.95,0.95,0.65));
+  /* 옆 웨이브 자물쇠 + 뒷머리 (뒷모습에서 긴 금발) */
+  [-1,1].forEach(function(sd){
+    head.add(g3ClaySph(S,0.21,HAIR,sd*0.50,-0.08,0.02,0.9,1.15,0.95));
+    head.add(g3ClaySph(S,0.19,HAIR_L,sd*0.52,-0.42,0.08,0.9,1.15,0.9));
+    head.add(g3ClaySph(S,0.16,HAIR,sd*0.50,-0.74,0.14,0.9,1.1,0.85));
+    head.add(g3ClaySph(S,0.09,BLUE,sd*0.45,-0.24,-0.16,1,1.1,1));   /* 파란 귀걸이 */
+  });
+  var hairBack=g3ClaySph(S,0.44,HAIR,0,-0.52,0.36,1.08,1.55,0.58);
+  head.add(hairBack);
+  [-0.30,0,0.30].forEach(function(hx,i){
+    head.add(g3ClaySph(S,0.19,i%2?HAIR_L:HAIR,hx,-1.12,0.36,1,1.05,0.62));
+  });
+  /* 정면 얼굴: 큰 눈 + 속눈썹 */
+  [-1,1].forEach(function(sd){
+    head.add(g3ClaySph(S,0.095,0xffffff,sd*0.155,0.0,-0.435,0.90,1.32,0.42));
+    head.add(g3ClaySph(S,0.066,0x2b2118,sd*0.155,-0.01,-0.47,0.90,1.30,0.4));
+    head.add(g3Sph(S,0.022,0xffffff,sd*0.135,0.045,-0.50,1,1.3,0.4,0.25));
+    head.add(g3Sph(S,0.012,0xffffff,sd*0.175,-0.055,-0.50,1,1.2,0.4,0.25));
+    for (var li=0;li<3;li++){
+      var lash=g3Box(S,0.075,0.018,0.02,0x2b2118,
+                     sd*(0.225+li*0.018),0.085-li*0.045,-0.44,0.5);
+      lash.rotation.z=sd*(0.75-li*0.38); head.add(lash);
+    }
+    var brow=g3Box(S,0.13,0.024,0.03,0xa8742c,sd*0.155,0.165,-0.43,0.6);
+    brow.rotation.z=sd*-0.14; head.add(brow);
+    head.add(g3ClaySph(S,0.065,0xffa8c0,sd*0.27,-0.17,-0.40,1,0.62,0.35));
+  });
+  head.add(g3ClaySph(S,0.038,0xf2b98a,0,-0.10,-0.47,0.9,1.05,0.7));  /* 코 */
+  var smile=g3Mesh(S,new THREE.TorusGeometry(0.075,0.016,8,18,Math.PI),
+                   g3Mat(S,0xc75b7a,0.5),0,-0.185,-0.45);
+  smile.rotation.z=Math.PI; head.add(smile);
+  /* 금색 왕관: 밴드 + 뾰족 5개, 빨간 중앙·파란 옆 보석 (앞뒤 모두) */
+  var crown=g3Group(0,0.58,0.04); crown.rotation.x=-0.06; crown.scale.set(1.14,1.14,1.14); head.add(crown);
+  crown.add(g3Cyl(S,0.30,0.33,0.17,GOLD,0,0,0,22,0.3));
+  var crownPts=[[0,-0.27,0.30],[-0.24,-0.15,0.24],[0.24,-0.15,0.24],
+                [-0.26,0.16,0.24],[0.26,0.16,0.24],[0,0.29,0.27]];
+  crownPts.forEach(function(cp){
+    var spike=g3Cone(S,0.105,cp[2],GOLD,cp[0],0.08+cp[2]/2,cp[1],4,0.3);
+    spike.rotation.y=Math.PI/4; spike.scale.z=0.62; crown.add(spike);
+  });
+  crown.add(g3ClaySph(S,0.085,0xe23b2e,0,0.01,-0.315,1,1.2,0.55));
+  crown.add(g3ClaySph(S,0.085,0xe23b2e,0,0.01,0.315,1,1.2,0.55));
+  [-1,1].forEach(function(sd){
+    crown.add(g3ClaySph(S,0.062,BLUE,sd*0.25,0.01,-0.20,1,1.15,0.55));
+    crown.add(g3ClaySph(S,0.062,BLUE,sd*0.25,0.01,0.20,1,1.15,0.55));
+  });
+  /* 팔: 퍼프 소매 + 짧은 팔 + 흰 긴 장갑. 어깨를 몸 바깥에 두고
+     애니메이션이 바깥쪽으로 벌려 장갑이 몸통/드레스를 관통하지 않는다. */
   function arm(sd){
-    var sh=g3Group(sd*0.47,1.88,0);
-    sh.add(g3Sph(S,0.17,PINK_L,sd*0.05,-0.04,0,1,0.95,1,0.6));
-    var upper=g3Capsule(S,0.095,0.30,SKIN,0,-0.26,0,0.55); sh.add(upper);
-    var el=g3Group(0,-0.50,0); sh.add(el);
-    el.add(g3Capsule(S,0.085,0.26,SKIN,0,-0.20,0,0.55));
-    el.add(g3Sph(S,0.15,0xffffff,0,-0.44,0,0.95,1.1,0.95,0.5)); /* 장갑 */
-    sh.rotation.z=sd*0.66;   /* 바깥쪽으로 벌림 (왼팔 음수·오른팔 양수) */
+    var sh=g3Group(sd*0.50,1.84,0);
+    sh.add(g3ClaySph(S,0.235,PINK_L,sd*0.06,-0.03,0,1,0.95,1));     /* 퍼프 소매 */
+    sh.add(g3ClaySph(S,0.19,PINK,sd*0.09,-0.16,0,1,0.8,1));
+    sh.add(g3Capsule(S,0.09,0.20,SKIN,sd*0.03,-0.34,0,0.55));       /* 팔 */
+    var el=g3Group(sd*0.03,-0.50,0); sh.add(el);
+    el.add(g3Capsule(S,0.10,0.30,0xffffff,0,-0.20,0,0.5));          /* 긴 장갑 */
+    var cuff=g3Mesh(S,new THREE.TorusGeometry(0.105,0.032,8,18),
+                    g3Mat(S,0xffffff,0.5),0,-0.03,0);
+    cuff.rotation.x=Math.PI/2; el.add(cuff);
+    el.add(g3ClaySph(S,0.135,0xffffff,0,-0.50,0,0.92,1.18,0.62));   /* 손 */
+    el.add(g3ClaySph(S,0.055,0xffffff,-sd*0.11,-0.44,-0.03,0.8,1.25,0.7)); /* 엄지 */
+    sh.rotation.z=sd*0.66;
     body.add(sh);
     return {sh:sh,el:el,side:sd};
   }
-  /* 다리: 드레스 아래로 보이는 흰 스타킹 + 분홍 구두 */
+  /* 다리: 드레스 아래 흰 스타킹 + 진분홍 구두 */
   function leg(sd){
-    var hip=g3Group(sd*0.19,0.62,0);
-    hip.add(g3Capsule(S,0.105,0.34,0xffffff,0,-0.28,0,0.6));
-    var shoe=g3Sph(S,0.14,PINK_D,0,-0.56,-0.07,0.9,0.62,1.45,0.45); hip.add(shoe);
+    var hip=g3Group(sd*0.20,0.58,0);
+    hip.add(g3Capsule(S,0.105,0.30,0xffffff,0,-0.24,0,0.6));
+    hip.add(g3ClaySph(S,0.145,PINK_DD,0,-0.50,-0.07,0.92,0.60,1.5));
     body.add(hip);
     return {hip:hip,side:sd};
   }
@@ -8156,41 +8210,67 @@ function buildPeach3D(S){
 }
 function buildPikachu3D(S){
   var root=g3Group(), body=g3Group(); root.add(body);
-  var YEL=0xffd83d, YEL_D=0xf2b705, BROWN=0x8a5a2b;
-  /* 통통한 몸 + 머리 */
-  body.add(g3TexSph(S,0.62,"fur",0,0.74,0.02,1.0,0.96,0.92,YEL));
-  body.add(g3TexSph(S,0.50,"fur",0,1.40,-0.06,1.02,0.96,0.95,YEL));
-  /* 등 줄무늬 (뒷모습 핵심) */
-  [1.02,0.78].forEach(function(y,i){
-    var stripe=g3Box(S,0.62-i*0.08,0.13,0.10,BROWN,0,y,0.52-i*0.03,0.7);
-    stripe.rotation.x=0.35-i*0.2; body.add(stripe);
-  });
-  /* 볼 전기주머니 */
+  var YEL=0xffd83d, YEL_D=0xf2b705, BLACK=0x26262b, BLACK_L=0x34343c,
+      PANTS=0x1e1e24, BROWN=0x8a5a2b, WHITE=0xffffff;
+  /* 검은 후드티 몸통 */
+  body.add(g3ClaySph(S,0.58,BLACK,0,0.84,0.02,1.04,1.02,0.90));
+  body.add(g3ClaySph(S,0.50,BLACK,0,0.58,-0.08,1.05,0.85,0.92));
+  /* 후드티 밑단 밴드 + 흰 줄 */
+  var hemB=g3Mesh(S,new THREE.TorusGeometry(0.53,0.085,10,28),g3Mat(S,BLACK_L,0.7),0,0.40,0.0);
+  hemB.rotation.x=Math.PI/2; hemB.scale.set(1,0.88,1); body.add(hemB);
+  var hemLine=g3Mesh(S,new THREE.TorusGeometry(0.545,0.022,8,28),g3Mat(S,WHITE,0.6),0,0.47,0.0);
+  hemLine.rotation.x=Math.PI/2; hemLine.scale.set(1,0.88,1); body.add(hemLine);
+  /* 앞주머니 (캥거루 포켓) + 사선 입구 */
+  body.add(g3ClaySph(S,0.34,0x3d3d47,0,0.62,-0.44,1.28,0.78,0.38));
   [-1,1].forEach(function(sd){
-    body.add(g3Sph(S,0.17,0xe23b2e,sd*0.46,1.28,-0.20,0.55,1,1,0.55));
+    var opening=g3Box(S,0.26,0.045,0.05,0x15151a,sd*0.34,0.72,-0.53,0.7);
+    opening.rotation.z=sd*-0.62; body.add(opening);
   });
-  /* 정면 얼굴 (캐릭터 선택 카드용) */
+  /* 흰 후드 끈 */
   [-1,1].forEach(function(sd){
-    body.add(g3Sph(S,0.078,0x2b2118,sd*0.19,1.50,-0.475,0.85,1.22,0.45,0.35));
-    body.add(g3Sph(S,0.030,0xffffff,sd*0.165,1.55,-0.515,1,1.25,0.4,0.25));
-    body.add(g3Sph(S,0.016,0xffffff,sd*0.215,1.45,-0.51,1,1.2,0.4,0.25));
+    var cord=g3Capsule(S,0.034,0.26,WHITE,sd*0.13,1.04,-0.52,0.6);
+    cord.rotation.z=sd*0.10; cord.rotation.x=0.12; body.add(cord);
+    body.add(g3Sph(S,0.045,WHITE,sd*0.145,0.86,-0.555,1,1.25,1,0.5));
+    body.add(g3Sph(S,0.040,0xd7dee8,sd*0.13,1.20,-0.50,1,1,0.6,0.4));
   });
-  body.add(g3Sph(S,0.030,0x2b2118,0,1.385,-0.535,1.25,0.7,0.5,0.5)); /* 코 */
-  body.add(g3Sph(S,0.058,0xa83226,0,1.255,-0.495,1.45,0.78,0.45,0.5)); /* 입 */
-  body.add(g3Sph(S,0.036,0xff8fa3,0,1.225,-0.515,1.3,0.6,0.4,0.5)); /* 혀 */
-  /* 처진 귀: 노란 본체 + 검은 끝 */
+  /* 머리 + 후드 (후드가 얼굴을 감싸고 귀가 후드 위로 솟는다) */
+  body.add(g3ClaySph(S,0.63,BLACK,0,1.60,0.16,1.06,1.08,0.96));     /* 후드 껍데기 */
+  var hoodRim=g3Mesh(S,new THREE.TorusGeometry(0.53,0.105,12,30),
+                     g3Mat(S,BLACK_L,0.7),0,1.56,-0.26);
+  hoodRim.rotation.x=0.10; body.add(hoodRim);
+  /* 후드 뒷면 접힘 (뒷모습 디테일) */
+  body.add(g3ClaySph(S,0.40,BLACK_L,0,1.34,0.58,1.05,0.85,0.42));
+  var hoodSeam=g3Mesh(S,new THREE.TorusGeometry(0.44,0.028,8,26,Math.PI),
+                      g3Mat(S,0x3d3d47,0.7),0,1.72,0.70);
+  body.add(hoodSeam);
+  body.add(g3ClaySph(S,0.52,YEL,0,1.52,-0.10,1.04,0.98,0.95));      /* 얼굴 */
+  /* 빨간 볼 */
+  [-1,1].forEach(function(sd){
+    body.add(g3ClaySph(S,0.165,0xe23b2e,sd*0.44,1.36,-0.30,0.48,1,1));
+  });
+  /* 정면 얼굴 (선택 카드용): 큰 눈, 작은 코, ω 입 */
+  [-1,1].forEach(function(sd){
+    body.add(g3ClaySph(S,0.082,0x2b2118,sd*0.20,1.60,-0.55,0.88,1.22,0.45));
+    body.add(g3Sph(S,0.032,WHITE,sd*0.175,1.65,-0.59,1,1.25,0.4,0.25));
+    body.add(g3Sph(S,0.016,WHITE,sd*0.225,1.545,-0.585,1,1.2,0.4,0.25));
+    var mouthArc=g3Mesh(S,new THREE.TorusGeometry(0.055,0.014,8,16,Math.PI),
+                        g3Mat(S,0x8a5a2b,0.5),sd*0.055,1.375,-0.585);
+    mouthArc.rotation.z=Math.PI; body.add(mouthArc);
+  });
+  body.add(g3Sph(S,0.028,0x2b2118,0,1.475,-0.60,1.3,0.65,0.5,0.5));
+  /* 귀: 후드 위로 솟은 노란 귀 + 검은 끝 */
   function ear(sd){
-    var pivot=g3Group(sd*0.32,1.78,0.02);
-    var e=g3TexCapsule(S,0.13,0.52,"fur",0,0.34,0,YEL);
-    e.scale.set(0.82,1,0.55); pivot.add(e);
-    var tip=g3Cone(S,0.115,0.34,0x2b2118,0,0.78,0,14,0.6);
-    tip.scale.set(0.82,1,0.55); pivot.add(tip);
-    pivot.rotation.z=sd*-0.62; pivot.rotation.x=0.28;
+    var pivot=g3Group(sd*0.34,2.00,0.06);
+    var e=g3Capsule(S,0.135,0.50,YEL,0,0.36,0,0.55);
+    e.scale.set(0.85,1,0.58); pivot.add(e);
+    var tip=g3Cone(S,0.125,0.40,0x1c1c22,0,0.82,0,14,0.6);
+    tip.scale.set(0.85,1,0.58); pivot.add(tip);
+    pivot.rotation.z=sd*-0.55; pivot.rotation.x=0.28;
     body.add(pivot);
     return pivot;
   }
   var earL=ear(-1), earR=ear(1);
-  /* 번개 꼬리: 몸 뒤에서 옆으로 빠져나와 카메라 쪽에서 옆에 보인다 */
+  /* 번개 꼬리: 몸 뒤에서 옆으로 (검은 후드티 옆에서 노랗게 보인다) */
   var tailShape=new THREE.Shape();
   var tp=[[0,0],[0.34,0.02],[0.20,0.26],[0.52,0.30],[0.34,0.58],[0.72,0.66],
           [0.50,1.02],[0.16,0.66],[0.34,0.62],[0.10,0.34],[0.26,0.30],[0,0.10]];
@@ -8199,26 +8279,38 @@ function buildPikachu3D(S){
   tailShape.closePath();
   var tailGeo=new THREE.ExtrudeGeometry(tailShape,{depth:0.13,bevelEnabled:true,
     bevelThickness:0.03,bevelSize:0.03,bevelSegments:1});
-  var tail=g3Group(0.30,0.52,0.46);
-  var tailMesh=g3Mesh(S,tailGeo,g3TexMat(S,"fur",YEL_D),0,0,0);
-  tail.add(tailMesh);
+  var tail=g3Group(0.32,0.54,0.44);
+  tail.add(g3Mesh(S,tailGeo,g3Mat(S,YEL_D,0.55),0,0,0));
   var tailBase=g3Box(S,0.30,0.20,0.16,BROWN,0.02,0.02,0.05,0.7);
   tailBase.rotation.z=0.25; tail.add(tailBase);
   tail.rotation.y=-0.22; tail.rotation.z=-0.10;
   body.add(tail);
-  /* 팔 */
+  /* 팔: 검은 후드티 소매 + 노란 손 */
   function arm(sd){
-    var sh=g3Group(sd*0.54,1.06,0.02);
-    var a=g3TexCapsule(S,0.115,0.26,"fur",sd*0.08,-0.22,0,YEL);
-    a.rotation.z=sd*0.5; sh.add(a);
+    var sh=g3Group(sd*0.56,1.08,0.02);
+    var sleeve=g3Capsule(S,0.165,0.30,BLACK,sd*0.07,-0.24,0,0.7);
+    sleeve.rotation.z=sd*0.42; sh.add(sleeve);
+    var cuff=g3Capsule(S,0.145,0.07,BLACK_L,sd*0.19,-0.46,0,0.7);
+    cuff.rotation.z=sd*0.42; sh.add(cuff);
+    sh.add(g3ClaySph(S,0.125,YEL,sd*0.24,-0.56,0,0.95,1.1,0.95));
     body.add(sh);
     return {sh:sh,el:sh,side:sd};
   }
-  /* 다리 + 긴 발 */
+  /* 다리: 검은 바지 + 검정/흰 운동화 (흰 밑창·토캡·끈·옆줄) */
   function leg(sd){
-    var hip=g3Group(sd*0.32,0.42,0.02);
-    hip.add(g3TexSph(S,0.20,"fur",0,-0.10,0,0.95,1.05,1,YEL));
-    var foot=g3TexSph(S,0.17,"fur",0,-0.32,-0.16,0.85,0.5,1.7,YEL); hip.add(foot);
+    var hip=g3Group(sd*0.29,0.48,0.02);
+    hip.add(g3Capsule(S,0.175,0.20,PANTS,0,-0.14,0,0.7));
+    var shoe=g3Group(0,-0.36,-0.06); hip.add(shoe);
+    shoe.add(g3ClaySph(S,0.20,0x1c1c22,0,0.02,0,0.98,0.72,1.62));    /* 갑피 */
+    shoe.add(g3ClaySph(S,0.205,WHITE,0,-0.10,0.01,1.02,0.42,1.68)); /* 흰 밑창 */
+    shoe.add(g3ClaySph(S,0.16,WHITE,0,-0.03,-0.24,1.02,0.62,0.85)); /* 흰 토캡 */
+    shoe.add(g3Box(S,0.30,0.16,0.06,WHITE,0,0.0,0.30,0.6));         /* 흰 뒤꿈치 */
+    for (var li2=0;li2<3;li2++){
+      var lace=g3Box(S,0.20,0.035,0.055,WHITE,0,0.135-li2*0.028,-0.10-li2*0.085,0.6);
+      lace.rotation.x=0.35; shoe.add(lace);
+    }
+    var swoosh=g3Box(S,0.03,0.07,0.34,WHITE,sd*0.195,0.0,0.02,0.6);
+    swoosh.rotation.x=-0.35; shoe.add(swoosh);
     body.add(hip);
     return {hip:hip,side:sd};
   }
@@ -9221,8 +9313,8 @@ function renderCharSelectSnapshots(S){
       var root=pika?buildPikachu3D(S2):buildPeach3D(S2);
       var parts=root.userData.parts;
       if (pika){
-        parts.armL.sh.rotation.z=-0.85; parts.armR.sh.rotation.z=0.85;
-        parts.armL.sh.rotation.x=-0.25; parts.armR.sh.rotation.x=-0.25;
+        parts.armL.sh.rotation.z=-0.38; parts.armR.sh.rotation.z=0.38;
+        parts.armL.sh.rotation.x=0.45; parts.armR.sh.rotation.x=0.45;
         parts.earL.rotation.x=0.10; parts.earR.rotation.x=0.10;
         root.rotation.y=0.14;
       } else {
